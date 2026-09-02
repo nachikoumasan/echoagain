@@ -1,0 +1,38 @@
+@charset "utf-8";
+/* fvs07_rp01_creation.css — RP-01 自律創作活動評価記録の図表。
+   読み込み元: contents/fvs07_rp01_creation.html。
+   ヘッダ・項番・フッタは fvs_internal_document.css に統一済み。 */
+
+/* ---- 02 モデル概要 ---- */
+.rp01-evaluation [data-rp01-document] .report-section { margin-top: 10px; }
+
+/* ---- 表1・表2・表3 ---- */
+.rp01-evaluation .evaluation-details { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr); gap: 16px; margin-top: 10px; }
+.rp01-evaluation .psychology-record table { width: 100%; border-collapse: collapse; }
+.rp01-evaluation .psychology-record th,
+.rp01-evaluation .psychology-record td { padding: 7px 9px; border: 1px solid var(--fvs-doc-border); color: var(--fvs-doc-text); line-height: 1.55; text-align: left; vertical-align: top; }
+.rp01-evaluation .psychology-record thead th { background: #14232c; color: var(--fvs-doc-accent); }
+.rp01-evaluation .psychology-record td:nth-child(2) { color: var(--fvs-doc-accent); font-weight: 700; white-space: nowrap; }
+
+/* ---- 図1 生成工程タイムライン ---- */
+
+/* ---- 生成物サマリー ---- */
+
+/* ---- 06 対外活動記録 / 07 倫理評価への参照 ---- */
+.rp01-evaluation .research-note { margin: 8px 0 0; color: var(--fvs-doc-muted); font-size: 11px; line-height: 1.7; }
+.rp01-evaluation [aria-labelledby="activity-title"] th,
+.rp01-evaluation [aria-labelledby="activity-title"] td { padding-top: 6px; padding-bottom: 6px; line-height: 1.5; }
+
+.rp01-evaluation .document-author {
+  margin: 18px 28px 16px;
+  color: var(--fvs-doc-text);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+}
+.rp01-evaluation .document-author span { color: var(--fvs-doc-muted); }
+
+@media (max-width: 760px) {
+  .rp01-evaluation .evaluation-details { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rp01-evaluation .document-author { margin-inline: 18px; }
+}

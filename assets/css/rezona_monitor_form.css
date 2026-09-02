@@ -1,0 +1,375 @@
+/**
+ * rezona_monitor_form.css — Echo Again モニター応募フォーム。
+ * 読み込み元: contents/rezona_monitor_form.html（common.css の後に読む）。
+ * 依存: common.css（フッター、ページカウンター、.sr-only）、
+ *       fvs_tokens.css / fvs_typography.css（書体）。
+ * 役割: 変数、フォーム全体の枠、設問カード、取扱い説明、同意欄、送信ボタン。
+ *
+ * 旧 echoagain_monitor_form_design_system.css を統合。読み込むHTMLが1枚しかなく、
+ * 同じセレクタ＋プロパティが26件重複して後勝ちで潰し合っていたため一本化した。
+ * 変数は --monitor-* に統一し、--form-* の互換エイリアスは廃止した。
+ */
+
+:root {
+  /* 色 */
+  --monitor-accent: #673ab7;
+  --monitor-page-bg: #f0ebf8;
+  --monitor-surface: #fff;
+  --monitor-surface-soft: #faf8fc;
+  --monitor-text: #202124;
+  --monitor-muted: #5f6368;
+  --monitor-placeholder: #9aa0a6;
+  --monitor-danger: #d93025;
+  --monitor-disabled: #816c9c;
+
+  /* 線 */
+  --monitor-line: var(--ui-neutral-light);
+  --monitor-line-soft: #ece8f1;
+  --monitor-consent-line: #ded8e8;
+
+  /* 寸法 */
+  --monitor-content-width: 760px;
+  --monitor-page-gutter: 16px;
+  --monitor-card-gap: 12px;
+  --monitor-card-radius: 8px;
+  --monitor-control-radius: 4px;
+  --monitor-card-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+  --monitor-focus-ring: 0 0 0 3px rgba(103, 58, 183, 0.18);
+
+  /* common.css のフッターへ渡す値 */
+  --fiction-footer-bg: #f0ebf8;
+  --fiction-footer-fg: #6f6f6f;
+}
+
+/* ---------------------------------------------------------------- 土台 */
+
+html {
+  background: var(--monitor-page-bg);
+  color: var(--monitor-text);
+  line-height: 1.6;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--monitor-page-bg);
+  color: var(--monitor-text);
+}
+a {
+  color: inherit;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 12px;
+  border-radius: var(--monitor-control-radius);
+  background: var(--monitor-surface);
+  color: var(--monitor-accent);
+  box-shadow: var(--monitor-focus-ring);
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.form-main {
+  flex: 1;
+  padding: 38px var(--monitor-page-gutter) 64px;
+}
+.form-wrap {
+  width: min(100%, var(--monitor-content-width));
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------ 見出しカード */
+
+.form-title-card,
+.question-card {
+  margin-bottom: var(--monitor-card-gap);
+  border: 1px solid var(--monitor-line);
+  border-radius: var(--monitor-card-radius);
+  background: var(--monitor-surface);
+  box-shadow: var(--monitor-card-shadow);
+}
+.form-title-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 28px 26px;
+}
+.form-accent {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: var(--monitor-accent);
+}
+.form-service {
+  margin: 0 0 6px;
+  color: var(--monitor-muted);
+  font-size: 13px;
+}
+.form-title-card h1 {
+  margin: 0;
+  color: var(--monitor-text);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.form-title-card > p {
+  margin: 14px 0 0;
+  color: var(--monitor-muted);
+  font-size: 14px;
+}
+.form-title-card > p + p {
+  margin-top: 9px;
+}
+
+/* -------------------------------------------------------------- 設問カード */
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.question-card {
+  display: block;
+  padding: 24px;
+}
+.question-title {
+  display: block;
+  margin: 0 0 19px;
+  color: var(--monitor-text);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+}
+.question-title em {
+  margin-left: 5px;
+  color: var(--monitor-danger);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+.question-card input[type="text"],
+.question-card input[type="email"] {
+  width: min(100%, 420px);
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--monitor-placeholder);
+  border-radius: 0;
+  background: transparent;
+  color: var(--monitor-text);
+  font: inherit;
+  outline: 0;
+}
+.question-card input::placeholder {
+  color: var(--monitor-placeholder);
+}
+.question-card input:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+.question-card input[type="text"]:focus,
+.question-card input[type="email"]:focus {
+  border-bottom-color: var(--monitor-accent);
+  box-shadow: 0 1px 0 var(--monitor-accent);
+}
+.question-card input:focus-visible,
+.consent-check input:focus-visible,
+.form-submit:focus-visible,
+.institution-link:focus-visible {
+  outline: 2px solid var(--monitor-accent);
+  outline-offset: 3px;
+}
+.question-description {
+  max-width: none;
+  margin: 0 0 14px;
+  color: var(--monitor-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* -------------------------------------------------------- 取扱いの説明 */
+
+.information-card .question-title {
+  margin-bottom: 12px;
+}
+.information-intro {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--monitor-line-soft);
+}
+.information-heading {
+  margin: 18px 0 8px;
+  color: var(--monitor-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.information-separator {
+  margin-top: 24px;
+}
+.information-list {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 14px;
+  padding-left: 1.45em;
+  color: var(--monitor-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.information-list li::marker {
+  color: var(--monitor-accent);
+}
+.information-note {
+  margin-bottom: 0;
+}
+.institution-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  border-radius: 2px;
+  color: var(--monitor-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.institution-link::after {
+  content: "›";
+  margin-left: 8px;
+  font-size: 18px;
+}
+.institution-link:hover {
+  text-decoration: underline;
+}
+
+/* -------------------------------------------------------------- 同意欄 */
+
+.form-choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--monitor-accent);
+}
+.consent-area {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--monitor-line);
+}
+.consent-prompt {
+  margin: 0 0 12px;
+  color: var(--monitor-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.form-choice .consent-area > label.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--monitor-consent-line);
+  border-radius: 6px;
+  background: var(--monitor-surface-soft);
+  color: var(--monitor-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.form-choice .consent-check input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+.consent-check em {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--monitor-danger);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------ 送信ボタン */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 22px;
+}
+.form-submit {
+  min-width: 110px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: var(--monitor-control-radius);
+  background: var(--monitor-disabled);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* 無効状態は色だけで表す。opacity を重ねると文字が背景に溶けて
+ * コントラストが 2.2:1 まで落ちるため、--monitor-disabled の濃さで示す。 */
+.form-submit:disabled {
+  background: var(--monitor-disabled);
+  cursor: not-allowed;
+}
+.form-actions > span {
+  color: var(--monitor-muted);
+  font-size: 12px;
+}
+
+.form-author {
+  margin: 4px 4px 0;
+  color: var(--monitor-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* -------------------------------------------------------------- 横幅対応 */
+
+@media (max-width: 600px) {
+  :root {
+    --monitor-page-gutter: 10px;
+    --monitor-card-radius: 7px;
+  }
+  .form-main {
+    padding: 18px var(--monitor-page-gutter) 42px;
+  }
+  .form-title-card {
+    padding: 28px 20px 22px;
+  }
+  .form-title-card h1 {
+    font-size: 23px;
+  }
+  .question-card {
+    padding: 20px;
+  }
+  .question-card input[type="text"],
+  .question-card input[type="email"] {
+    width: 100%;
+  }
+  .institution-link {
+    /* 指で押せるよう44pxを確保する。増える高さのぶん上の余白を詰めて、
+     * 同意欄との間隔が広がりすぎないようにしている。 */
+    align-items: center;
+    min-height: 44px;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-submit {
+    min-height: 44px;
+  }
+}
+
+/* このページで動くのは common.css のページカウンターのホバーだけ。
+ * 以前は「* に transition: none !important」で全体を止めていたが、
+ * 対象を名指しすれば !important も全称セレクタも要らない。 */
+@media (prefers-reduced-motion: reduce) {
+  #page-counter {
+    transition: none;
+  }
+}

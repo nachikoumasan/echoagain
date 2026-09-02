@@ -1,0 +1,104 @@
+@charset "utf-8";
+/* shared_image_lightbox.css — 画像の拡大表示。
+   読み込み元: contents/rezona_staff.html。依存: assets/js/shared/imageLightbox.js。 */
+
+img[data-zoomable] {
+  cursor: zoom-in;
+}
+
+img[data-zoomable]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+body.is-lightbox-open {
+  overflow: hidden;
+}
+
+/* 拡大中は下のUIを隠す。 */
+body.is-lightbox-open .rezona-chat-launcher,
+body.is-lightbox-open .rezona-chat-panel,
+body.is-lightbox-open .page-counter {
+  visibility: hidden;
+}
+
+.image-lightbox {
+  position: fixed;
+  /* レゾナのチャットランチャー(10021)より前面に出す。 */
+  z-index: 10050;
+  inset: 0;
+  /* iOSはアドレスバーぶん 100vh が実際の表示領域より大きく、
+     inset:0 のままだと画像や説明文の下側が画面外に出てしまう。 */
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #0b0f11;
+}
+
+.image-lightbox[hidden] {
+  display: none;
+}
+
+.image-lightbox-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 14px;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.image-lightbox-button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: 600 14px / 1 var(--rezona-font-body, sans-serif);
+  cursor: pointer;
+}
+
+.image-lightbox-button:hover,
+.image-lightbox-button:focus-visible {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.image-lightbox-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+/* 表示は画面に収まる大きさまで。スマホのピンチ操作はブラウザ側の機能として使える。 */
+.image-lightbox-frame {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-lightbox-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.image-lightbox-figure figcaption {
+  justify-self: center;
+  max-width: 62ch;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.image-lightbox-figure figcaption[hidden] {
+  display: none;
+}

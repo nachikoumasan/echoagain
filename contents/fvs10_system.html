@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FFJ44LJKTC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-FFJ44LJKTC');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <base href="../" />
+    <title>FVS OPERATIONS</title>
+    <link rel="icon" href="media/fvs_favicon_32.png?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_tokens.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/common.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_exploration.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs11_system.css?v=20260829-4" />
+  </head>
+  <body class="ops-body ops-console" data-page-slug="fvs10_system">
+    <main class="ops-login" data-ops-login>
+      <header class="ops-login-header">
+        <div class="ops-brand">
+          <img class="ops-logo" src="media/fvs_logo_mark_96.png?v=20260825" alt="" width="32" height="32" />
+          <span><b>FVS OPERATIONS</b><small>Monitoring &amp; Control System</small></span>
+        </div>
+        <p>再生体遠隔監視システム</p>
+      </header>
+      <section class="ops-login-panel">
+        <div data-login-view>
+          <h1>LOGIN</h1>
+          <p>AUTHORIZED PERSONNEL ONLY</p>
+          <form data-login-form>
+            <label for="ops-staff-id">USER ID</label>
+            <input id="ops-staff-id" name="staffId" autocomplete="username" placeholder="USER ID" />
+            <label for="ops-password">PASSWORD</label>
+            <input id="ops-password" name="password" type="password" autocomplete="current-password" placeholder="PASSWORD" />
+            <button class="ops-password-hint-trigger" type="button" data-password-hint>パスワードを忘れた場合はこちら</button>
+            <p class="ops-password-hint-message" data-password-hint-message aria-live="polite"></p>
+            <p class="error" data-login-error aria-live="polite"></p>
+            <button type="submit">LOGIN</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <header class="ops-header ops-shell" data-ops-console hidden>
+      <div class="ops-brand">
+        <img class="ops-logo" src="media/fvs_logo_mark_96.png?v=20260825" alt="" width="32" height="32" />
+        <span><b>FVS OPERATIONS</b><small>Monitoring &amp; Control System</small></span>
+      </div>
+      <p>AUTHORIZED SESSION <strong data-operator-id>amamiyash</strong></p>
+    </header>
+
+    <main class="ops-main ops-shell" data-ops-root data-ops-console hidden>
+      <section class="ops-search-panel" aria-labelledby="ops-search-title">
+        <h1 id="ops-search-title">対象検索</h1>
+        <p>対象IDを入力してください。</p>
+        <form class="ops-search-form" data-target-search>
+          <label for="ops-target-id">TARGET ID</label>
+          <div>
+            <input id="ops-target-id" name="targetId" autocomplete="off" />
+            <button type="submit">SEARCH</button>
+          </div>
+          <p class="error" data-search-error aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="ops-target-panel" data-target-panel hidden aria-label="RP-18 監視コンソール">
+        <dl class="ops-status-list">
+          <div>
+            <dt>TARGET</dt>
+            <dd>RP-18</dd>
+          </div>
+          <div>
+            <dt>CONTACT</dt>
+            <dd>NA-0411</dd>
+          </div>
+          <div>
+            <dt>STATUS</dt>
+            <dd class="ops-control-state" data-connection-state>ACTIVE</dd>
+          </div>
+          <div>
+            <dt>CONTINUATION GUIDANCE</dt>
+            <dd class="ops-control-state" data-guidance-state>ENABLED</dd>
+          </div>
+        </dl>
+        <div class="ops-monitor-grid">
+          <figure class="ops-camera-view">
+            <figcaption>
+              <h3>監視映像</h3>
+              <span class="ops-record-state">接続記録取得中</span>
+            </figcaption>
+            <img src="media/fvs_observation_na0411_room.webp?v=20260825" alt="RP-18との接触中の個室を天井カメラで捉えた遠隔監視映像" width="1672" height="941" loading="lazy" decoding="async" />
+          </figure>
+          <section class="ops-log" aria-labelledby="ops-log-title">
+            <h3 id="ops-log-title">SESSION LOG</h3>
+            <div class="ops-log-table" data-session-log role="table" aria-label="会話ログ" aria-live="polite" aria-relevant="additions"></div>
+          </section>
+        </div>
+        <section class="ops-control-block" aria-labelledby="ops-control-title">
+          <h3 id="ops-control-title">行動制御</h3>
+          <p data-action-state>
+            CONTINUATION GUIDANCE：ENABLED
+          </p>
+          <button class="ops-action" type="button" data-stop>会話を続ける提案を停止</button>
+          <button class="ops-action ops-ending-action" type="button" data-ending hidden>
+            エンディングへ進む
+          </button>
+        </section>
+      </section>
+
+      <dialog class="ops-modal" data-stop-dialog>
+        <section>
+          <p class="ops-step-label">CONTROL CONFIRMATION</p>
+          <h2>会話を続ける提案を停止しますか？</h2>
+          <p>
+            RP-18の会話延長、追加歌唱、次回来訪を促す応答を停止します。
+          </p>
+          <p class="ops-modal-hold">人格、記憶、対話履歴は保持されます。</p>
+        </section>
+        <footer>
+          <button type="button" data-cancel>戻る</button>
+          <button class="confirm" type="button" data-confirm-stop>停止を実行</button>
+        </footer>
+      </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <p class="fiction-note"><span class="fiction-line">このWebサイトの内容は考察コンテンツのために作られたフィクションであり、</span><span class="fiction-line">実在の人物・団体とは一切関係がありません。</span></p>
+    </footer>
+    <div id="page-counter" data-yacho-visit-mode="modal" class="page-counter">
+      <span id="page-current"></span><span class="sep"> / </span><span id="page-total"></span>
+    </div>
+    <script>
+      window.YACHO_BASE = new URL("./", document.baseURI).pathname;
+      window.YACHO_PROVIDER_MODE = "json";
+    </script>
+    <script src="assets/js/shared/util.js?v=20260825"></script>
+    <script src="assets/js/fvs_exploration_data.js?v=20260829"></script>
+    <script src="assets/js/fvs11_system.js?v=20260830"></script>
+    <script type="module" src="assets/js/core/index.js?v=20260825"></script>
+    <script type="module" src="assets/js/core/ui/pageListInit.js?v=20260825"></script>
+  </body>
+</html>

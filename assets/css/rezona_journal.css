@@ -1,0 +1,204 @@
+@charset "utf-8";
+/**
+ * rezona_journal.css — カラオケレゾナ スタッフブログ。
+ * 読み込み元: contents/rezona_staff.html。
+ * 依存: common.css、rezona_design_system.css
+ *       （ヘッダー、ボタン、フッター、チャット、見出し帯は共通側）。
+ * 役割: 一覧と記事詳細のレイアウト、サイドバー、キャンペーン枠。
+ *
+ * 折り返しは 620px 以下の1カラムだけにする。以前は 960px / 620px / 560px の
+ * 3系統が混在し、後から足した 620px の指定が 960px 側を打ち消していたため、
+ * 620〜960px ではサイドバーが240pxのまま2分割され、キャンペーン枠の見出しと
+ * カードが横に並んで文字が1文字ずつ折り返していた。
+ */
+
+body[data-page-slug="rezona_staff"] main {
+  overflow-x: hidden;
+  background-color: #fff;
+  background-image:
+    radial-gradient(circle at 4% 30%, rgba(0, 158, 153, 0.2) 0 2px, transparent 3px),
+    radial-gradient(circle at 96% 52%, rgba(255, 114, 0, 0.23) 0 2px, transparent 3px);
+  background-size:
+    112px 126px,
+    138px 116px;
+}
+/* ------------------------------------------------------------ 全体の骨組み */
+
+.blog-layout.container {
+  padding: 32px 0 44px;
+}
+.staff-blog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+  gap: var(--rezona-gap-card);
+  align-items: start;
+}
+.staff-featured {
+  min-width: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.staff-featured-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.staff-blog-archive {
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 2;
+}
+.staff-blog-sidebar {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* ------------------------------------------------------------ 見出し */
+
+.staff-index-heading {
+  margin: 0 0 12px;
+}
+.staff-index-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--rezona-ink);
+  line-height: 1.2;
+}
+.staff-index-heading h2 > img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* ------------------------------------------------------------ サイドバー */
+
+.staff-sidebar {
+  display: grid;
+  gap: var(--rezona-gap-card);
+}
+.staff-sidebar-section {
+  min-width: 0;
+}
+.staff-sidebar-card {
+  padding: 13px;
+  border: 1px solid #bededc;
+  border-radius: var(--rezona-radius-lg);
+  background: #fff;
+}
+.staff-sidebar-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: var(--rezona-ink);
+  font-family: var(--rezona-font-display);
+  font-size: var(--rez-h-section);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.staff-sidebar-card h2::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: url("../../media/rezona_icon_staff_latest.png?v=20260825") center/contain no-repeat;
+}
+
+/* 見出しの上にカードを1枚だけ置く。列に分けない。 */
+.staff-campaign-pickup {
+  display: grid;
+  gap: 10px;
+}
+.staff-campaign-pickup h2 {
+  margin: 0;
+}
+.staff-campaign-pickup h2::before {
+  background-image: url("../../media/rezona_icon_nav_campaign.png?v=20260825");
+}
+.staff-campaign-pickup .staff-sidebar-card {
+  display: grid;
+  gap: 10px;
+}
+.staff-campaign-item {
+  display: grid;
+  gap: 5px;
+  color: var(--rezona-ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+body[data-page-slug="rezona_staff"] .staff-campaign-item img {
+  width: 100%;
+  height: 98px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------ 記事詳細ほか */
+
+.staff-blog-hero {
+  --rez-hero-photo: url("../../media/rezona_home_room_projector.webp?v=20260825");
+}
+.pager-next {
+  text-align: right;
+}
+.error-state {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 28px;
+  border: 1px solid var(--rezona-border);
+  border-radius: var(--rezona-radius);
+  background: #fff;
+  text-align: center;
+}
+
+/* スタッフ記事はカード内の利用可能な幅で本文を組む。 */
+.staff-blog-entry-card .blog-body {
+  max-width: none;
+}
+
+/* 記事写真は本文幅いっぱいだと広報素材のように見えるため、
+ * スタッフブログでは幅を抑えて左寄せに置く。共通の .blog-article-visual は
+ * 他ページでも使うので、ここではスタッフ記事だけに限定して上書きする。 */
+.staff-blog-entry-card .blog-article-visual {
+  max-width: 480px;
+  margin: 0 0 22px;
+}
+.staff-blog-entry-card .blog-article-visual img {
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------ 620px以下（1カラム） */
+
+@media (max-width: 620px) {
+  .staff-blog-layout {
+    grid-template-columns: 1fr;
+  }
+  .staff-featured,
+  .staff-blog-archive,
+  .staff-blog-sidebar {
+    grid-column: 1;
+  }
+  .staff-featured {
+    grid-row: 1;
+  }
+  .staff-featured-grid {
+    grid-template-columns: 1fr;
+  }
+  .staff-blog-archive {
+    grid-row: 2;
+  }
+  .staff-blog-sidebar {
+    grid-row: 3;
+  }
+}
+
+/* ---------------------------------------------------------- 560px以下 */
+
+@media (max-width: 560px) {
+  /* 旧 .blog-layout.container { padding: 18px 0 24px } はここにあったが、
+   * 後段の 32px 0 44px に上書きされて一度も効いていなかったため外した。
+   * 狭い画面の余白を詰めるなら、この行を戻すのではなく上の値を見直すこと。 */
+  .pager-next {
+    text-align: left;
+  }
+}

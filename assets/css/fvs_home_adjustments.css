@@ -1,0 +1,1630 @@
+/* 2026-08-24: 公開サイトとしての情報階層と広幅レイアウトを整える最終調整 */
+:where(body[data-page-slug="fvs_home"]){ font-size: 15px; }
+
+
+/* 2026-08-27: セクション見出しは .block-head h2 の基準にそろえる（旧: 24px） */
+
+
+
+
+:where(body[data-page-slug="fvs_home"]) .home-overview-grid{
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 16px 52px;
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile-heading{
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .home-overview-copy .home-profile{ width: 100%; }
+:where(body[data-page-slug="fvs_home"]) .home-profile .section-label{ display: none; }
+:where(body[data-page-slug="fvs_home"]) .home-profile .def{ grid-template-columns: minmax(0, 1fr); }
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div,
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div:nth-child(2n),
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div:nth-last-child(-n + 2){
+  grid-template-columns: 128px minmax(0, 1fr);
+  border-right: 0;
+  border-bottom: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div:last-child{ border-bottom: 0; }
+
+:where(body[data-page-slug="fvs_home"]) .organization-code{
+  display: inline-flex;
+  min-width: 2.3em;
+  margin-right: 0.55em;
+  color: var(--fvs-color-accent-strong);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-director .organization-code{ color: inherit; }
+:where(body[data-page-slug="fvs_home"]) .about-top-grid{ grid-template-columns: minmax(0, 1fr); }
+:where(body[data-page-slug="fvs_home"]) #philosophy-section .about-top-grid{ gap: 42px; }
+:where(body[data-page-slug="fvs_home"]) .about-history{ grid-column: 1 / -1; }
+
+
+
+
+
+@media (min-width: 1440px) {
+  :where(body[data-page-slug="fvs_home"]) .shell,
+  :where(body[data-page-slug="fvs_home"]) .site-header .header-inner{
+    width: min(calc(100% - 96px), 1240px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .hero{ min-height: 380px; }
+  :where(body[data-page-slug="fvs_home"]) .hero h1{ font-size: 48px; }
+  :where(body[data-page-slug="fvs_home"]) .hero .lead{ max-width: 700px; font-size: 15px; }
+}
+
+@media (min-width: 1800px) {
+  :where(body[data-page-slug="fvs_home"]) .shell,
+  :where(body[data-page-slug="fvs_home"]) .site-header .header-inner{
+    width: min(calc(100% - 160px), 1400px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .hero{ min-height: 390px; }
+  :where(body[data-page-slug="fvs_home"]) .hero h1{ font-size: 52px; }
+}
+
+@media (min-width: 2400px) {
+  :where(body[data-page-slug="fvs_home"]) .shell,
+  :where(body[data-page-slug="fvs_home"]) .site-header .header-inner{
+    width: min(calc(100% - 240px), 1520px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .hero{ min-height: 400px; }
+}
+
+@media (min-width: 561px) and (max-width: 960px) {
+  :where(body[data-page-slug="fvs_home"]) #home-fields .public-field-grid,
+  :where(body[data-page-slug="fvs_home"]) .research-area-grid-compact{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-grid{ grid-template-columns: minmax(0, 1fr); }
+  
+  
+}
+
+@media (max-width: 640px) {
+  
+  /* 2026-08-27: 同上（旧: 21px） */
+  
+  :where(body[data-page-slug="fvs_home"]) .home-overview-grid{ grid-template-columns: minmax(0, 1fr); }
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .home-profile .def > div,
+  :where(body[data-page-slug="fvs_home"]) .home-profile .def > div:nth-child(2n),
+  :where(body[data-page-slug="fvs_home"]) .home-profile .def > div:nth-last-child(-n + 2){
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) .page-nav-inner{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    transform: none;
+  }
+  :where(body[data-page-slug="fvs_home"]) .page-nav-inner > a{
+    min-width: 0;
+    padding-inline: 8px;
+    text-align: center;
+  }
+  
+  
+}
+
+/* 2026-08-25: 研究機関の公開情報として、情報種別ごとの見せ方を整理 */
+:where(body[data-page-slug="fvs_home"]) .hero{
+  background-color: #e8eef3;
+}
+:where(body[data-page-slug="fvs_home"]) .hero-copy{
+  max-width: 34em;
+}
+
+
+
+
+
+
+
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact > li{
+  grid-template-rows: auto auto auto;
+  align-content: start;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-photo{
+  filter: saturate(0.78) contrast(0.94) brightness(1.03);
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact > li:nth-child(1) .research-area-photo{
+  object-position: center 54%;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact > li:nth-child(2) .research-area-photo{
+  object-position: center 47%;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact > li:nth-child(3) .research-area-photo{
+  object-position: center 43%;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-details{
+  grid-area: 3 / 1 / 4 / 4;
+  margin: 12px 18px 16px;
+  border-top: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-details > div{
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--fvs-color-line-soft);
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-details > div:last-child{
+  border-bottom: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-details dt,
+:where(body[data-page-slug="fvs_home"]) .research-area-details dd{
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.65;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-details dt{
+  color: var(--fvs-color-muted);
+  font-family: var(--fvs-font-sans-ui);
+  font-weight: 600;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-details dd{
+  color: var(--fvs-color-heading);
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid{
+  gap: 24px 18px;
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid li{
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid img,
+:where(body[data-page-slug="fvs_home"]) .director-photo{
+  border-radius: 0;
+  filter: saturate(0.74) contrast(0.94) brightness(1.03);
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid li:nth-child(2) img{
+  filter: saturate(0.68) contrast(0.92) brightness(1.05);
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid li:nth-child(4) img{
+  filter: sepia(0.11) saturate(0.62) contrast(0.92) brightness(1.08);
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid img{
+  border: 0;
+}
+
+:where(body[data-page-slug="fvs_home"]) .mimoria-layout{
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-intro{
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-intro > p:not(.section-label){
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-research-photo{
+  width: 100%;
+  margin: 12px 0 0;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-research-photo img{
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(0.96) brightness(1.03);
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  list-style: none;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li{
+  position: relative;
+  min-height: 0;
+  padding: 17px 16px;
+  border-top: 3px solid var(--fvs-color-accent);
+  border-bottom: 1px solid var(--fvs-color-line);
+  background: var(--fvs-color-surface);
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li:nth-child(2)::after{
+  display: none;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li:not(:last-child)::after{
+  position: absolute;
+  top: 50%;
+  right: -21px;
+  width: 12px;
+  height: 12px;
+  border-top: 1px solid var(--fvs-color-accent-strong);
+  border-right: 1px solid var(--fvs-color-accent-strong);
+  transform: translateY(-50%) rotate(45deg);
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-step-number{
+  display: block;
+  color: var(--fvs-color-accent);
+  font: 700 10px/1 Arial, sans-serif;
+  letter-spacing: 0.12em;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-step-icon{
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin-top: 12px;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram b{
+  display: block;
+  margin-top: 9px;
+  color: var(--fvs-color-navy);
+  font-size: 14px;
+  line-height: 1.5;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram p{
+  margin: 8px 0 0;
+  color: var(--fvs-color-text);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:where(body[data-page-slug="fvs_home"]) .research-project-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .research-project-grid > article{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(248px, 28%);
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--fvs-color-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* 2026-08-27: 左padding 0 でアイコンと文字がカードの左端に貼り付いていたため、
+   他のカード（研究データと安全性など）と同じだけ左の余白を取る。 */
+:where(body[data-page-slug="fvs_home"]) .research-project-grid .stack-body{
+  padding: 24px 34px 24px 24px;
+}
+:where(body[data-page-slug="fvs_home"]) .research-project-grid > article > img{
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+:where(body[data-page-slug="fvs_home"]) .project-record-type{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 7px;
+  color: var(--fvs-color-accent-strong);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+:where(body[data-page-slug="fvs_home"]) .project-type-icon{
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+:where(body[data-page-slug="fvs_home"]) .research-project-grid h3{
+  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+:where(body[data-page-slug="fvs_home"]) .research-project-grid .stack-body > p:not(.project-record-type){
+  color: var(--fvs-color-text);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+:where(body[data-page-slug="fvs_home"]) .field-flow{
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+  border-radius: 0;
+  box-shadow: none;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-icon img{
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-collection{
+  text-align: center;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-collection > b{
+  display: block;
+  margin: 6px 0 0;
+  color: var(--fvs-color-navy);
+  font-size: 13px;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-collection > .field-flow-icon{
+  display: flex;
+  justify-content: center;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-node{
+  border-radius: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel{
+  gap: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel article{
+  padding: 20px 24px;
+  border: 0;
+  border-right: 1px solid var(--fvs-color-line);
+  border-radius: 0;
+  background: transparent;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel article:last-child{
+  border-right: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel h3{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .safety-item-icon{
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+:where(body[data-page-slug="fvs_home"]) .about-structure-grid{
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups{
+  gap: 12px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section > h3{
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  padding-inline: 8px;
+  border-radius: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units article{
+  min-height: 58px;
+  border-radius: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units h4{
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+:where(body[data-page-slug="fvs_home"]) #fields > .block:last-child{
+  min-height: 0;
+  padding-bottom: 28px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #research-areas{
+  padding-bottom: 36px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview{
+  padding-block: 36px 40px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #institute-introduction{
+  padding-top: 38px;
+}
+:where(body[data-page-slug="fvs_home"]) :is(.fields-view, .projects-view) [id]{
+  scroll-margin-top: calc(var(--fvs-sticky-top) + 12px);
+}
+
+@media (max-width: 960px) {
+  :where(body[data-page-slug="fvs_home"]) .mimoria-layout,
+  :where(body[data-page-slug="fvs_home"]) .about-structure-grid{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-intro{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.72fr);
+    gap: 0 28px;
+    align-items: start;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-intro > :not(.mimoria-research-photo){
+    grid-column: 1;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-research-photo{
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-top: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li:nth-child(2)::after{
+    display: none;
+  }
+  
+  
+}
+
+@media (max-width: 640px) {
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .research-area-details{
+    grid-area: 3 / 1 / 4 / 4;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-area-details > div{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li{
+    min-height: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-intro{
+    display: block;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-research-photo{
+    margin-top: 18px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li:not(:last-child)::after,
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram > li:nth-child(2)::after{
+    top: auto;
+    right: 50%;
+    bottom: -17px;
+    display: block;
+    transform: translateX(50%) rotate(135deg);
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .research-project-grid > article{
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 1px solid var(--fvs-color-line);
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-project-grid .stack-body{
+    padding: 18px 18px 14px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-project-grid > article > img{
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  :where(body[data-page-slug="fvs_home"]) .field-flow{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-safety-panel article{
+    border-right: 0;
+    border-bottom: 1px solid var(--fvs-color-line);
+  }
+  :where(body[data-page-slug="fvs_home"]) .organization-groups > section > h3{
+    min-height: 0;
+  }
+}
+
+/* 2026-08-25: 「研究所について」の図版と読み取り精度を調整 */
+:where(body[data-page-slug="fvs_home"]) .about-philosophy{
+  display: block;
+  padding: 0;
+  border-left: 0;
+  background: transparent;
+}
+:where(body[data-page-slug="fvs_home"]) .about-philosophy > h2{
+  margin-bottom: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .about-philosophy > .block-lead{
+  max-width: 58em;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+:where(body[data-page-slug="fvs_home"]) .director-photo{
+  filter: sepia(0.035) saturate(0.96) hue-rotate(-2deg) brightness(1.04) contrast(1.05);
+}
+
+:where(body[data-page-slug="fvs_home"]) .organization-groups{
+  gap: 18px;
+  margin-top: 16px;
+  padding-top: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .about-structure-grid{
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+:where(body[data-page-slug="fvs_home"]) .about-director,
+:where(body[data-page-slug="fvs_home"]) .about-organization{
+  width: 100%;
+}
+:where(body[data-page-slug="fvs_home"]) .about-organization .block-head{
+  margin-bottom: 12px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups::before{
+  top: -10px;
+  height: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section::before{
+  top: -10px;
+  height: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section > h3{
+  display: flex;
+  min-height: 52px;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section > h3 img{
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units{
+  gap: 10px !important;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units article{
+  box-sizing: border-box;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-left-width: 1px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units h4{
+  font-size: 12px;
+  line-height: 1.6;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units small{
+  line-height: 1.55;
+}
+
+:where(body[data-page-slug="fvs_home"]) .about-timeline > div{
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 0 24px;
+  align-items: first baseline;
+  padding-block: 13px;
+}
+:where(body[data-page-slug="fvs_home"]) .about-timeline time{
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75;
+}
+:where(body[data-page-slug="fvs_home"]) .about-timeline p{
+  line-height: 1.75;
+}
+
+@media (max-width: 780px) {
+  :where(body[data-page-slug="fvs_home"]) .about-philosophy{
+    display: block;
+    padding: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .about-philosophy > .block-lead{
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  :where(body[data-page-slug="fvs_home"]) .organization-groups > section > h3{
+    justify-content: flex-start;
+    min-height: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .about-timeline > div{
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 0 12px;
+    padding-block: 12px;
+  }
+}
+
+/* Mimoria section layout */
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview.block{
+  padding-block: 0;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-layout{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-intro{
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: max-content 1fr;
+  gap: 0 32px;
+  align-content: start;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-title{
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  #mimoria-overview
+  .mimoria-intro
+  > p:not(.section-label){
+  grid-column: 2;
+  grid-row: 2;
+  max-width: 560px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-research-photo{
+  width: 280px;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-research-photo img{
+  display: block;
+  width: 100%;
+  height: 160px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-diagram{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  list-style: none;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-diagram > li{
+  position: relative;
+  min-height: 120px;
+  padding: 8px 14px;
+}
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  #mimoria-overview
+  .mimoria-diagram
+  > li:not(:last-child)::after,
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  #mimoria-overview
+  .mimoria-diagram
+  > li:nth-child(2)::after{
+  top: 50%;
+  right: -13px;
+  bottom: auto;
+  display: block;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%) rotate(45deg);
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-step-number{
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-step-icon{
+  width: 24px;
+  height: 24px;
+  margin: 0 0 4px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-diagram b{
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-diagram p{
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-intro{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-title,
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    #mimoria-overview
+    .mimoria-intro
+    > p:not(.section-label),
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-research-photo{
+    grid-column: 1;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-title,
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    #mimoria-overview
+    .mimoria-intro
+    > p:not(.section-label){
+    grid-row: auto;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-research-photo{
+    width: 100%;
+    grid-row: auto;
+    margin-top: 16px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-research-photo img{
+    height: 180px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-diagram{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    #mimoria-overview
+    .mimoria-diagram
+    > li:nth-child(2)::after{
+    display: none;
+  }
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    #mimoria-overview
+    .mimoria-diagram
+    > li:not(:last-child)::after{
+    right: -12px;
+  }
+}
+
+@media (max-width: 480px) {
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .mimoria-diagram{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    #mimoria-overview
+    .mimoria-diagram
+    > li:not(:last-child)::after,
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    #mimoria-overview
+    .mimoria-diagram
+    > li:nth-child(2)::after{
+    display: none;
+  }
+}
+
+/* ============================================================
+   PEOPLE / 研究スタッフ
+   ============================================================ */
+:where(body[data-page-slug="fvs_home"]) .people-section{
+  padding-block: calc(var(--fvs-space-5) + var(--fvs-space-4));
+  border-top: 1px solid var(--fvs-color-line-soft);
+  background: #fff;
+}
+:where(body[data-page-slug="fvs_home"]) .people-heading{
+  max-width: 720px;
+  margin-bottom: var(--fvs-space-5);
+}
+:where(body[data-page-slug="fvs_home"]) .people-label{
+  margin: 0;
+  color: var(--fvs-color-accent-strong);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+:where(body[data-page-slug="fvs_home"]) .people-heading h2{
+  margin: 3px 0 0;
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-serif);
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.055em;
+}
+:where(body[data-page-slug="fvs_home"]) .people-lead{
+  margin: 7px 0 0;
+  color: var(--fvs-color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+:where(body[data-page-slug="fvs_home"]) .people-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+  row-gap: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .people-card{
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+  box-shadow: var(--fvs-shadow-soft);
+}
+:where(body[data-page-slug="fvs_home"]) .people-card-head{
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) .people-photo{
+  width: 88px;
+  height: 88px;
+  border: 1px solid #d9e4ee;
+  background: #eaf2f8;
+}
+:where(body[data-page-slug="fvs_home"]) .people-affiliation{
+  margin: 0;
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+:where(body[data-page-slug="fvs_home"]) .people-assignment-label{
+  margin: 8px 0 0;
+  color: #6b7f93;
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 12px;
+  line-height: 1.5;
+}
+:where(body[data-page-slug="fvs_home"]) .people-assignment{
+  margin: 2px 0 0;
+  color: #34495e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+:where(body[data-page-slug="fvs_home"]) .people-qa{
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #d9e4ee;
+}
+:where(body[data-page-slug="fvs_home"]) .people-question{
+  margin: 0 0 6px;
+  color: #0b4f8a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+:where(body[data-page-slug="fvs_home"]) .people-answer{
+  margin: 0;
+  color: #34495e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  :where(body[data-page-slug="fvs_home"]) .people-section{
+    padding-block: calc(var(--fvs-space-5) + 8px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-heading{
+    margin-bottom: var(--fvs-space-4);
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-heading h2{
+    font-size: 20px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-lead{
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-grid{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 16px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-card{
+    display: block;
+    grid-row: auto;
+    width: 100%;
+    padding: 20px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-card-head{
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) .people-photo{
+    width: 72px;
+    height: 72px;
+  }
+}
+
+
+
+
+
+
+
+@media (min-width: 781px) {
+  
+}
+
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-mark{
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: 16px 0 16px 18px;
+  place-items: center;
+  border-radius: 0;
+  background: transparent;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-mark img{
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card{
+  display: grid !important;
+  grid-template-columns: 66px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card h3{
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 15px 18px 0 12px !important;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card p{
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 4px 18px 15px 12px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-photo{
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 0;
+}
+
+@media (min-width: 961px) {
+  :where(body[data-page-slug="fvs_home"]) .home-overview-grid{
+    align-items: stretch;
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-photo,
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy,
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy .home-profile,
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy .def{
+    min-height: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-photo{
+    height: clamp(156px, 13vw, 184px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy,
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy .home-profile,
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy .def{
+    height: 100%;
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy .home-profile{
+    margin-top: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-photo img{
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
+
+:where(body[data-page-slug="fvs_home"]) #home-overview{
+  padding-block: 24px;
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .def dt,
+:where(body[data-page-slug="fvs_home"]) .home-profile .def dd{
+  padding: 5px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  :where(body[data-page-slug="fvs_home"]) .home-overview-photo,
+  :where(body[data-page-slug="fvs_home"]) .home-overview-copy .def{
+    height: 130px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-overview-photo img{
+    height: 100%;
+    aspect-ratio: 16 / 6;
+    object-fit: cover;
+  }
+}
+
+/* ============================================================
+   2026-08-27 fvs_home 表示の統一
+   ============================================================ */
+/* 1. セクション見出し（h2）のサイズをそろえる。
+   .block-head h2 が基準（clamp(22px,2.2vw,27px)／560px以下 20px）だが、
+   独自の見出しブロックを使っている4か所だけ 21〜24px とばらついていた。 */
+:where(body[data-page-slug="fvs_home"]) .about-philosophy > h2,
+:where(body[data-page-slug="fvs_home"]) .about-director > h2,
+:where(body[data-page-slug="fvs_home"]) .field-research-intro > h2,
+:where(body[data-page-slug="fvs_home"]) .block > .shell > h2{
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.45;
+  letter-spacing: 0.055em;
+}
+
+/* 2. 「評価の方法」だけ見出し左・図右の2カラムだったので、
+      他のセクションと同じ「見出し上・内容下」にそろえる。 */
+:where(body[data-page-slug="fvs_home"]) .field-research-layout{
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+:where(body[data-page-slug="fvs_home"]) .field-research-intro{
+  margin-bottom: 0;
+}
+
+/* 3. フロー図のアイコンが、中央の1つだけ中央寄せで他は左寄せだった。
+      3つとも中央にそろえる。 */
+:where(body[data-page-slug="fvs_home"]) .field-flow-icon{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-node > b{
+  display: block;
+  margin: 6px 0 0;
+  color: var(--fvs-color-navy);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 研究プロジェクトの補足（使用資料など）。本文より一段落とす。 */
+:where(body[data-page-slug="fvs_home"]) .research-project-grid .project-source{
+  margin: 6px 0 0;
+  color: var(--fvs-color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* 2026-08-30: 実証研究一覧の情報量を維持したまま、縦方向の一覧性を高める。 */
+body[data-page-slug="fvs_home"].view-projects #featured-projects{
+  padding-block: 40px;
+}
+body[data-page-slug="fvs_home"].view-projects #featured-projects .block-head{
+  margin-bottom: 14px;
+}
+
+@media (min-width: 641px) {
+  body[data-page-slug="fvs_home"].view-projects .research-project-grid > article{
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 22%);
+    align-items: stretch;
+  }
+  body[data-page-slug="fvs_home"].view-projects .research-project-grid .stack-body{
+    justify-content: center;
+    padding: 16px 24px 16px 20px;
+  }
+  body[data-page-slug="fvs_home"].view-projects .research-project-grid > article > img{
+    align-self: stretch;
+    height: 100%;
+    min-height: 124px;
+    aspect-ratio: auto;
+  }
+  body[data-page-slug="fvs_home"].view-projects .research-project-grid h3{
+    margin-bottom: 6px;
+  }
+  body[data-page-slug="fvs_home"].view-projects .project-record-type{
+    margin-bottom: 5px;
+  }
+}
+
+@media (min-width: 961px) {
+  body[data-page-slug="fvs_home"].view-projects .projects-view{
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+  body[data-page-slug="fvs_home"].view-projects .projects-view > :is(.page-head, .page-nav, #featured-projects){
+    grid-column: 1 / -1;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research,
+  body[data-page-slug="fvs_home"].view-projects #research-safety{
+    padding-block: 36px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research{
+    grid-column: 1;
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety{
+    grid-column: 2;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research > .shell,
+  body[data-page-slug="fvs_home"].view-projects #research-safety > .shell{
+    width: 100%;
+    max-width: none;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research > .shell{
+    padding-left: max(24px, calc((100vw - var(--fvs-layout-main)) / 2));
+    padding-right: 20px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety > .shell{
+    padding-right: max(24px, calc((100vw - var(--fvs-layout-main)) / 2));
+    padding-left: 20px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research .field-research-layout{
+    gap: 14px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety .block-head{
+    margin-bottom: 14px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety .research-safety-panel{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety .research-safety-panel article{
+    padding: 16px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--fvs-color-line);
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety .research-safety-panel article:last-child{
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-page-slug="fvs_home"].view-projects #featured-projects{
+    padding-block: 28px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #featured-projects .block-head{
+    margin-bottom: 12px;
+  }
+  body[data-page-slug="fvs_home"].view-projects .research-project-grid h3{
+    margin-bottom: 6px;
+  }
+  body[data-page-slug="fvs_home"].view-projects .project-record-type{
+    margin-bottom: 5px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research,
+  body[data-page-slug="fvs_home"].view-projects #research-safety{
+    padding-block: 28px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #field-research .field-research-layout{
+    gap: 14px;
+  }
+  body[data-page-slug="fvs_home"].view-projects #research-safety .block-head{
+    margin-bottom: 14px;
+  }
+}
+
+/* 2026-08-30: 研究所についての情報を維持したまま、各節の縦方向を整理する。 */
+body[data-page-slug="fvs_home"].view-about #philosophy-section{
+  padding-block: 32px;
+}
+body[data-page-slug="fvs_home"].view-about #philosophy-section .about-top-grid{
+  gap: 0;
+}
+body[data-page-slug="fvs_home"].view-about #philosophy-section .about-philosophy > h2{
+  margin-bottom: 6px;
+}
+body[data-page-slug="fvs_home"].view-about #about-structure{
+  padding-block: 36px;
+}
+body[data-page-slug="fvs_home"].view-about #about-structure .about-structure-grid{
+  gap: 20px;
+}
+body[data-page-slug="fvs_home"].view-about #director > h2{
+  margin: 3px 0 12px;
+}
+body[data-page-slug="fvs_home"].view-about #director .director-panel{
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 2px 20px;
+}
+body[data-page-slug="fvs_home"].view-about #director .director-panel .stack-body h3{
+  margin-bottom: 6px;
+}
+body[data-page-slug="fvs_home"].view-about #director .director-panel .stack-body p{
+  margin-bottom: 6px;
+  line-height: 1.75;
+}
+body[data-page-slug="fvs_home"].view-about #director .director-sign{
+  margin-top: 2px;
+  padding-top: 7px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .block-head,
+body[data-page-slug="fvs_home"].view-about #history .block-head{
+  margin-bottom: 10px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups{
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 8px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups::before,
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups > section::before{
+  top: -8px;
+  height: 8px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups > section > h3{
+  min-height: 44px;
+  margin-bottom: 7px;
+  padding: 5px 8px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups > section > h3 img{
+  width: 27px;
+  height: 27px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups .org-units{
+  gap: 6px !important;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups .org-units article{
+  min-height: 52px;
+  padding: 7px 10px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-groups .org-units small{
+  margin-top: 3px;
+}
+body[data-page-slug="fvs_home"].view-about #organization .organization-note{
+  margin-top: 8px;
+}
+body[data-page-slug="fvs_home"].view-about #history .about-timeline > div{
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 0 16px;
+  padding-block: 9px;
+}
+body[data-page-slug="fvs_home"].view-about #history .about-timeline > div::before{
+  top: 14px;
+}
+body[data-page-slug="fvs_home"].view-about #history .about-timeline :is(time, p){
+  line-height: 1.6;
+}
+
+@media (max-width: 780px) {
+  body[data-page-slug="fvs_home"].view-about #philosophy-section{
+    padding-block: 24px;
+  }
+  body[data-page-slug="fvs_home"].view-about #about-structure{
+    padding-block: 28px;
+  }
+  body[data-page-slug="fvs_home"].view-about #about-structure .about-structure-grid{
+    gap: 18px;
+  }
+  body[data-page-slug="fvs_home"].view-about #director .director-panel{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  body[data-page-slug="fvs_home"].view-about #director .director-panel .stack-key{
+    width: min(100%, 140px);
+    max-width: 140px;
+  }
+  body[data-page-slug="fvs_home"].view-about #director .director-panel .stack-body p{
+    line-height: 1.8;
+  }
+  body[data-page-slug="fvs_home"].view-about #director .director-sign{
+    margin-top: 0;
+    padding-top: 6px;
+  }
+  body[data-page-slug="fvs_home"].view-about #organization .organization-groups{
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 0;
+  }
+  body[data-page-slug="fvs_home"].view-about #organization .organization-groups > section > h3{
+    min-height: 0;
+    padding: 6px 8px;
+  }
+  body[data-page-slug="fvs_home"].view-about #organization .organization-groups .org-units article{
+    min-height: 52px;
+    padding: 8px 10px;
+  }
+  body[data-page-slug="fvs_home"].view-about #history .about-timeline > div{
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 0 10px;
+    padding-block: 9px;
+  }
+}
+
+/* 2026-08-30: 研究領域ビューの情報量を保ったまま縦方向の密度を調整 */
+:where(body[data-page-slug="fvs_home"]) #fields #research-areas{
+  padding-block: 30px 32px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #research-areas .block-head{
+  margin-bottom: 18px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .research-area-grid-compact{
+  gap: 14px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .research-area-photo{
+  aspect-ratio: 16 / 6;
+}
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  .research-area-grid-compact
+  .research-area-index{
+  margin: 12px 0 0 14px;
+}
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  .research-area-grid-compact
+  .research-area-icon{
+  width: 26px;
+  height: 26px;
+  margin-top: 10px;
+}
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  .research-area-grid-compact
+  .research-area-icon
+  img{
+  width: 26px;
+  height: 26px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .research-area-grid-compact strong{
+  margin: 10px 14px 0 0;
+  font-size: 16px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .research-area-details{
+  margin: 8px 14px 12px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .research-area-details > div{
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+}
+
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview{
+  padding-block: 30px 32px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview .block-head{
+  margin-bottom: 16px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-layout{
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px 32px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-title{
+  font-size: 32px;
+}
+:where(body[data-page-slug="fvs_home"])
+  #fields
+  .mimoria-intro
+  > p:not(.section-label){
+  line-height: 1.75;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-research-photo{
+  margin-top: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-research-photo img{
+  aspect-ratio: 2 / 1;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 14px;
+  align-items: stretch;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li{
+  padding: 13px 11px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li:nth-child(2)::after{
+  display: block;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li:not(:last-child)::after{
+  right: -10px;
+  width: 8px;
+  height: 8px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-step-icon{
+  width: 34px;
+  height: 34px;
+  margin-top: 9px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram b{
+  margin-top: 7px;
+  font-size: 13px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram p{
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+:where(body[data-page-slug="fvs_home"]) #fields #institute-introduction{
+  padding-block: 30px 26px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields #institute-introduction .block-head{
+  margin-bottom: 16px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid{
+  gap: 18px 14px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid img{
+  aspect-ratio: 16 / 9;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid strong{
+  margin-top: 7px;
+}
+:where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid p{
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-layout{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li:nth-child(2)::after{
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :where(body[data-page-slug="fvs_home"]) #fields #research-areas,
+  :where(body[data-page-slug="fvs_home"]) #fields #mimoria-overview,
+  :where(body[data-page-slug="fvs_home"]) #fields #institute-introduction{
+    padding-block: 26px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .research-area-grid-compact{
+    gap: 10px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .research-area-details{
+    margin: 7px 14px 10px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .research-area-details > div{
+    gap: 2px;
+    padding: 5px 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-intro{
+    display: block;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-research-photo{
+    margin-top: 12px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li{
+    padding: 12px 10px;
+  }
+  :where(body[data-page-slug="fvs_home"])
+    #fields
+    .mimoria-diagram
+    > li:not(:last-child)::after,
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li:nth-child(2)::after{
+    top: 50%;
+    right: -10px;
+    bottom: auto;
+    display: block;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .mimoria-diagram > li:nth-child(2)::after{
+    display: none;
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  :where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) #fields .environment-figure-grid img{
+    aspect-ratio: 16 / 7;
+  }
+}
+
+/* ============================================================
+   2026-08-30 TOPの情報密度調整
+   ============================================================ */
+:where(body[data-page-slug="fvs_home"]) #home .hero{
+  min-height: clamp(288px, 31vw, 348px);
+}
+:where(body[data-page-slug="fvs_home"]) #home .hero-inner{
+  padding-block: calc(var(--fvs-space-4) * 2);
+}
+:where(body[data-page-slug="fvs_home"]) #home .hero h1{
+  margin-block: 4px 12px;
+}
+:where(body[data-page-slug="fvs_home"]) #home .hero-actions{
+  margin-top: var(--fvs-space-4);
+}
+
+:where(body[data-page-slug="fvs_home"]) #home-fields{
+  padding-block: calc(var(--fvs-space-5) + var(--fvs-space-4));
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .home-section-head{
+  margin-bottom: var(--fvs-space-4);
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .block-lead{
+  margin-top: 5px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-mark{
+  width: 42px;
+  height: 42px;
+  margin: 12px 0 12px 16px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-mark img{
+  width: 42px;
+  height: 42px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card{
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card h3{
+  margin: 12px 16px 0 10px !important;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card p{
+  margin: 3px 16px 12px 10px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-photo{
+  aspect-ratio: 16 / 6;
+}
+
+:where(body[data-page-slug="fvs_home"]) #home-overview{
+  padding-block: var(--fvs-space-5);
+}
+:where(body[data-page-slug="fvs_home"]) #home-overview .home-overview-grid{
+  gap: 12px 42px;
+}
+:where(body[data-page-slug="fvs_home"]) #home-overview .home-overview-photo{
+  height: clamp(148px, 11.5vw, 168px);
+}
+
+@media (max-width: 780px) {
+  :where(body[data-page-slug="fvs_home"]) #home .hero-inner{
+    padding-block: var(--fvs-space-5) 24px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields{
+    padding-block: calc(var(--fvs-space-5) + 8px);
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields .home-section-head{
+    margin-bottom: 14px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields .field-photo{
+    aspect-ratio: 16 / 6;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-overview{
+    padding-block: var(--fvs-space-5);
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-overview .home-overview-grid{
+    gap: 12px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-overview .home-overview-photo{
+    height: 120px;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-overview .home-overview-copy .def{
+    height: auto;
+  }
+}

@@ -1,0 +1,75 @@
+@charset "utf-8";
+/* fvs02_subject_na0411.css — NA-0411 個別経過観察記録の図表。
+   読み込み元: contents/fvs02_subject_na0411.html。
+   ヘッダ・項番・フッタは fvs_internal_document.css に統一済み。 */
+
+.na0411-casefile {
+  --fvs-ink: var(--fvs-doc-text);
+  --fvs-muted: var(--fvs-doc-muted);
+  --fvs-rule: var(--fvs-doc-border);
+}
+
+/* ---- 02 対象者情報 ---- */
+.na0411-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0 0; border-top: 1px solid var(--fvs-rule); }
+.na0411-facts div { padding: 8px 10px 7px 0; border-bottom: 1px solid var(--fvs-rule); }
+.na0411-facts div + div { padding-left: 10px; border-left: 1px solid var(--fvs-rule); }
+.na0411-facts dt { color: var(--fvs-muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.na0411-facts dd { margin: 4px 0 0; color: var(--fvs-ink); font-size: 13px; line-height: 1.6; }
+
+/* ---- 03 利用経過 ---- */
+.na0411-data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; margin-top: 10px; }
+.na0411-chart { display: flex; flex-direction: column; margin: 0; }
+.na0411-chart figcaption,
+.na0411-survey h3 { box-sizing: border-box; min-height: 34px; margin: 0; padding: 6px 0; border-block: 1px solid var(--fvs-rule); color: var(--fvs-ink); font-size: 13px; font-weight: 700; }
+.na0411-chart small { margin-left: 8px; color: var(--fvs-muted); font-size: 10px; font-weight: 400; }
+.na0411-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; flex: 1; min-height: 178px; gap: 7px; margin: 8px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--fvs-rule); }
+.na0411-bars li { display: grid; grid-template-rows: 30px 126px 18px; align-items: end; min-width: 0; gap: 3px; color: var(--fvs-muted); font-size: 10px; text-align: center; }
+.na0411-bars span { align-self: end; overflow-wrap: anywhere; line-height: 1.25; }
+.na0411-bars i { display: block; width: min(30px, 62%); height: var(--fvs-fill, calc(var(--fvs-value) * 1%)); max-height: 100%; align-self: end; justify-self: center; background: #6f9eba; }
+.na0411-bars b { color: var(--fvs-ink); font-size: 10px; font-weight: 600; white-space: nowrap; }
+.na0411-survey { padding: 0; }
+.na0411-observation-note { padding: 8px 0 0; border-top: 1px solid var(--fvs-rule); }
+.na0411-survey { display: flex; flex-direction: column; }
+.na0411-survey h3 small { color: var(--fvs-muted); font-size: 10px; font-weight: 400; }
+.na0411-survey table { width: 100%; flex: 1; table-layout: fixed; border-collapse: collapse; color: var(--fvs-ink); }
+.na0411-survey th,
+.na0411-survey td { padding: 4px 3px; border-bottom: 1px solid #465867; text-align: right; }
+.na0411-survey th:first-child,
+.na0411-survey td:first-child { text-align: left; }
+.na0411-survey th { overflow-wrap: anywhere; }
+.na0411-survey p { margin: 6px 0 0; color: var(--fvs-muted); font-size: 10px; line-height: 1.45; }
+
+.na0411-usage-note { margin: 7px 0 0; color: var(--fvs-muted); font-size: 11px; line-height: 1.45; }
+
+/* ---- 04 本人回答・行動観察 ---- */
+.na0411-observation-grid { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 10px; }
+.na0411-statements { border-left: 1px solid #90a7ba; }
+.na0411-statements dl { margin: 0; }
+.na0411-statements div { padding: 6px 0 6px 8px; border-top: 1px solid var(--fvs-rule); }
+.na0411-statements dt { color: var(--fvs-muted); font-size: 10px; font-weight: 700; }
+.na0411-statements dd { margin: 3px 0 0; color: var(--fvs-ink); font-size: 13px; line-height: 1.55; }
+.na0411-observation-note ul { margin: 0; padding-left: 18px; }
+.na0411-observation-note li { color: var(--fvs-ink); font-size: 12px; line-height: 1.55; }
+.na0411-observation-note li + li { margin-top: 4px; }
+
+/* ---- 05 室内固定記録 ---- */
+.na0411-camera-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 10px; }
+.na0411-camera figure { margin: 0; padding: 5px; border: 1px solid var(--fvs-rule); background: #0a0e12; }
+.na0411-camera img { display: block; width: 100%; height: auto; }
+.na0411-camera figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; color: var(--fvs-muted); font-size: 10px; }
+
+@media (max-width: 760px) {
+  .na0411-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .na0411-facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .na0411-data-grid,
+  .na0411-camera-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 480px) {
+  .na0411-facts { grid-template-columns: 1fr; }
+  .na0411-facts div,
+  .na0411-facts div + div { padding: 9px 0; border-left: 0; }
+  .na0411-bars { min-height: 162px; gap: 4px; }
+  .na0411-bars li { grid-template-rows: 28px 112px 17px; font-size: 9px; }
+  .na0411-bars i { width: min(24px, 66%); }
+}

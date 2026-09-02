@@ -1,0 +1,30 @@
+@charset "utf-8";
+
+/* fvs08_safety_request.css — 技術部門への追加照会欄。 */
+body.fvs-safety-request .subject-conclusion .technical-inquiry-meta {
+  grid-template-columns: minmax(0, 2fr) minmax(13rem, 1fr);
+}
+
+body.fvs-safety-request .subject-conclusion .technical-inquiry-meta > div {
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  min-width: 0;
+}
+
+body.fvs-safety-request .technical-inquiry-meta dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+body.fvs-safety-request .technical-inquiry-meta > div:last-child dd {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  body.fvs-safety-request .subject-conclusion .technical-inquiry-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

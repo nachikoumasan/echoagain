@@ -1,0 +1,874 @@
+﻿<!doctype html>
+
+<html lang="ja">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FFJ44LJKTC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-FFJ44LJKTC');
+    </script>
+    <meta content="noindex,nofollow,noarchive,nosnippet,noimageindex" name="robots" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#0d315c" name="theme-color" />
+    <base href="../" />
+    <title>未来音声科学研究所</title>
+    <meta
+      content="未来音声科学研究所は、声・対話・個人性・コミュニケーションに関する基礎研究と社会実証に取り組む研究所です。"
+      name="description"
+    />
+    <link href="media/fvs_favicon_32.png?v=20260825" rel="icon" sizes="32x32" type="image/png" />
+    <link href="media/fvs_apple_touch_180.png?v=20260825" rel="apple-touch-icon" sizes="180x180" />
+    <link href="assets/css/fvs_tokens.css?v=20260825" rel="stylesheet" />
+    <link href="assets/css/common.css?v=20260825" rel="stylesheet" />
+    <link href="assets/css/fvs_typography.css?v=20260825" rel="stylesheet" />
+    <link href="assets/css/fvs_components.css?v=20260825" rel="stylesheet" />
+    <link href="assets/css/fvs_design_system.css?v=20260825" rel="stylesheet" />
+    <link href="assets/css/fvs_home_views.css?v=20260830-3" rel="stylesheet" />
+    <link href="assets/css/fvs_home_adjustments.css?v=20260830-5" rel="stylesheet" />
+    <link href="assets/css/page-list-modal.css?v=20260825" rel="stylesheet" />
+    <meta content="simple-item-master-three" name="generator" />
+    <script>
+      /* fvs_research.js が解決するビュー名と同じものだけを立てる。未知の値はトップ扱い。
+   ここを変えるときは assets/js/fvs_research.js の viewNames も合わせる。 */
+      (() => {
+        const requested = new URLSearchParams(location.search).get("page") || "";
+        const known = ["about", "fields", "projects", "research"];
+        document.documentElement.dataset.fvsPage = known.includes(requested) ? requested : "";
+      })();
+    </script>
+    <style id="fvs-view-boot">
+      /* ?page= が付いているときは、TOPのセクションを最初から描画しない。 */
+      html[data-fvs-page]:not([data-fvs-page=""]) #home {
+        display: none;
+      }
+    </style>
+  </head>
+  <body data-page-slug="fvs_home">
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a aria-label="未来音声科学研究所 TOP" class="brand" href="contents/fvs_home.html">
+          <img
+            alt=""
+            class="brand-logo"
+            height="39"
+            src="media/fvs_logo_mark_96.png?v=20260825"
+            width="39"
+          />
+          <span
+            ><span class="brand-ja">未来音声科学研究所</span
+            ><span class="brand-en">FUTURE VOICE SCIENCE INSTITUTE</span></span
+          >
+        </a>
+        <div class="header-actions">
+          <div class="header-drawer" id="global-navigation">
+            <nav aria-label="主要メニュー" class="global-nav">
+              <a href="contents/fvs_home.html?page=about">研究所について</a
+              ><a href="contents/fvs_home.html?page=fields">研究領域</a
+              ><a href="contents/fvs_home.html?page=projects">実証研究</a>
+            </nav>
+            <form class="header-search" data-header-search role="search">
+              <label class="sr-only" for="header-search-query">サイト内検索</label>
+              <input
+                autocomplete="off"
+                data-header-search-query
+                id="header-search-query"
+                name="q"
+                placeholder="サイト内検索"
+                type="search"
+              />
+              <button aria-label="検索" type="submit">
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16.5 16.5 4 4" />
+                </svg>
+              </button>
+            </form>
+          </div>
+          <button
+            aria-controls="global-navigation"
+            aria-expanded="false"
+            aria-label="メニューを開く"
+            class="menu-button"
+            data-menu-button=""
+            type="button"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <!-- 研究資料・音声資料・開示状況を1つの窓口で返す検索結果パネル -->
+      <div class="search-panel" data-search-panel hidden>
+        <div class="shell search-panel-inner">
+          <div class="search-panel-head">
+            <button
+              aria-label="検索結果を閉じる"
+              class="search-panel-close"
+              data-search-close
+              type="button"
+            >
+              閉じる
+            </button>
+          </div>
+          <div class="home-archive-results" data-home-archive-results aria-label="検索結果"></div>
+          <div class="inquiry-empty" data-search-empty hidden>
+            <span class="inquiry-empty-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="21" cy="21" r="12" />
+                <path d="m30 30 9 9M16 21h10" /></svg
+            ></span>
+            <strong>該当する資料は見つかりませんでした</strong>
+            <p data-search-empty-query></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <!-- ============ TOP ============ -->
+      <!-- 構成: HERO → 研究領域3件 → 研究所概要 -->
+      <div class="home-view" id="home">
+        <section class="hero">
+          <div class="shell hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow">FUTURE VOICE SCIENCE INSTITUTE</p>
+              <h1>声と対話の、<br />未来を研究する。</h1>
+              <p class="hero-lead">
+                未来音声科学研究所は、音声科学・対話技術・音声コミュニケーションに関する研究開発を行っています。
+              </p>
+              <p class="hero-actions">
+                <a class="button" href="contents/fvs_home.html?page=fields">研究領域を見る</a>
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="block tinted" id="home-fields">
+          <div class="shell">
+            <div class="block-head home-section-head">
+              <div>
+                <p class="section-label">RESEARCH</p>
+                <h2>研究領域</h2>
+                <p class="block-lead">
+                  音声・知能・人間行動という3つの視点から、人と対話の研究を進めています。
+                </p>
+              </div>
+            </div>
+            <div class="public-field-grid" data-fields-home="" data-limit="3"></div>
+          </div>
+        </section>
+        <section class="block tinted" id="home-overview">
+          <div class="shell home-overview-grid">
+            <div class="block-head home-profile-heading">
+              <p class="section-label">INSTITUTE PROFILE</p>
+              <h2>研究所概要</h2>
+            </div>
+            <figure class="home-overview-photo">
+              <img
+                alt="未来音声科学研究所の研究施設"
+                decoding="async"
+                height="1024"
+                loading="lazy"
+                src="media/fvs_public_research_building.webp?v=20260825"
+                width="1536"
+              />
+            </figure>
+            <div class="home-overview-copy">
+              <div class="home-profile">
+                <p class="section-label">INSTITUTE PROFILE</p>
+                <dl class="def">
+                  <div>
+                    <dt>名称</dt>
+                    <dd>未来音声科学研究所</dd>
+                  </div>
+                  <div>
+                    <dt>英文名称</dt>
+                    <dd><span class="fvs-meta-note">Future Voice Science Institute</span></dd>
+                  </div>
+                  <div>
+                    <dt>設立</dt>
+                    <dd>2020年4月</dd>
+                  </div>
+                  <div>
+                    <dt>構成人数</dt>
+                    <dd>68名（うち研究職42名／2026年4月現在）</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="people-section">
+          <div class="shell">
+            <div class="people-heading">
+              <p class="people-label">PEOPLE</p>
+              <h2>研究スタッフ</h2>
+              <p class="people-lead">
+                研究・開発・安全管理など、各部門のスタッフをご紹介します。
+              </p>
+            </div>
+            <div class="people-grid">
+              <article class="people-card">
+                <div class="people-card-head">
+                  <img
+                    class="people-photo"
+                    src="media/fvs_people_intelligence_portrait.png?v=20260830"
+                    alt=""
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="people-card-summary">
+                    <h3 class="people-affiliation">知能・人格研究センター</h3>
+                    <p class="people-assignment-label">担当</p>
+                    <p class="people-assignment">対話AIと話者個性の再構成に関する研究</p>
+                  </div>
+                </div>
+                <div class="people-qa">
+                  <p class="people-question">Q. 最近気になっていること</p>
+                  <p class="people-answer">
+                    古いラジオ番組を少しずつ聴いています。話し方や間の取り方の違いを聴くのが面白いですね。
+                  </p>
+                </div>
+              </article>
+              <article class="people-card">
+                <div class="people-card-head">
+                  <img
+                    class="people-photo"
+                    src="media/fvs_people_operations_portrait.png?v=20260830"
+                    alt=""
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="people-card-summary">
+                    <h3 class="people-affiliation">実証運用部</h3>
+                    <p class="people-assignment-label">担当</p>
+                    <p class="people-assignment">実証環境の構築・機器運用</p>
+                  </div>
+                </div>
+                <div class="people-qa">
+                  <p class="people-question">Q. 休日の過ごし方</p>
+                  <p class="people-answer">
+                    写真を撮りながら歩くことが多いです。知らない道や場所を見つけるのが好きです。
+                  </p>
+                </div>
+              </article>
+              <article class="people-card">
+                <div class="people-card-head">
+                  <img
+                    class="people-photo"
+                    src="media/fvs_people_ethics_portrait.png?v=20260830"
+                    alt=""
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="people-card-summary">
+                    <h3 class="people-affiliation">研究倫理・安全管理室</h3>
+                    <p class="people-assignment-label">担当</p>
+                    <p class="people-assignment">実証研究の運用確認・安全管理</p>
+                  </div>
+                </div>
+                <div class="people-qa">
+                  <p class="people-question">Q. 好きな音楽は？</p>
+                  <p class="people-answer">
+                    2022年に流行った曲を今でもよく聴きます。「君となら知らない歌も好きになれそう」というフレーズが特に好きですね。
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- ============ 研究所について ============ -->
+      <div class="about-view" hidden="" id="about">
+        <div class="page-head has-photo page-head-about">
+          <div class="shell">
+            <p class="breadcrumb">
+              <a href="contents/fvs_home.html">ホーム</a><span>›</span>研究所について
+            </p>
+            <p class="eyebrow">ABOUT THE INSTITUTE</p>
+            <h1>研究所について</h1>
+            <p class="page-lead">
+              音声科学、知能・人格、人間行動・心理を研究領域とする研究機関です。
+            </p>
+          </div>
+        </div>
+        <nav class="page-nav" aria-label="ページ内目次">
+          <div class="shell page-nav-inner">
+            <a href="#director">所長挨拶</a>
+            <a href="#philosophy">研究方針</a>
+            <a href="#organization">組織</a>
+            <a href="#history">沿革</a>
+          </div>
+        </nav>
+        <section class="block" id="director">
+          <div class="shell about-top-grid">
+            <div class="about-director">
+              <p class="section-label">DIRECTOR'S MESSAGE</p>
+              <h2>所長挨拶</h2>
+              <div class="director-panel">
+                <div class="stack-key">
+                  <img
+                    alt="未来音声科学研究所 所長 柊木直臣"
+                    class="director-photo"
+                    decoding="async"
+                    height="1536"
+                    loading="lazy"
+                    src="media/fvs_photo_director_hiiragi.webp?v=20260825"
+                    width="1024"
+                  />
+                </div>
+                <div class="stack-body">
+                  <h3>声とコミュニケーションの未来を見据えて</h3>
+                  <p>
+                    声には、言葉の内容だけでなく、相手との関係やその時の感情が表れます。<br />
+                    私たちは、対話を重ねるなかで生じる変化を記録し、研究に生かしてきました。
+                  </p>
+                  <p>
+                    また、長期的な対話の中で、人の受け止め方や応答がどのように変化するかについても研究を進めています。<br />
+                    音声科学、情報技術、人間行動の知見を横断しながら、これからの対話技術を考えてまいります。
+                  </p>
+                </div>
+                <p class="director-sign">
+                  <strong class="director-name">柊木 直臣</strong><br /><span class="fvs-meta-note"
+                    >所長</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="about-philosophy" id="philosophy">
+              <p class="section-label">PHILOSOPHY</p>
+              <h2>研究方針</h2>
+              <p class="block-lead">
+                音声と対話に関する記録・分析を通じ、人と人、人と技術のコミュニケーションに生じる変化を研究します。
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="block tinted" id="organization">
+          <div class="shell about-structure-grid">
+            <div class="about-organization">
+              <div class="block-head">
+                <p class="section-label">ORGANIZATION</p>
+                <h2>組織</h2>
+              </div>
+              <div class="organization-chart">
+                <p class="organization-director">所長</p>
+                <div class="organization-groups">
+                  <section>
+                    <h3>
+                      <img src="media/fvs_icon_org_research.svg?v=20260825" alt="" aria-hidden="true" />研究部門
+                    </h3>
+                    <div class="org-units">
+                      <article class="has-staff">
+                        <h4><span class="organization-code">11</span>音声科学研究センター</h4>
+                        <p></p>
+                        <small class="org-staff">センター長：佐伯</small>
+                      </article>
+                      <article class="has-staff">
+                        <h4><span class="organization-code">12</span>知能・人格研究センター</h4>
+                        <p></p>
+                        <small class="org-staff">センター長：久世</small>
+                      </article>
+                      <article class="has-staff">
+                        <h4><span class="organization-code">13</span>人間行動・心理研究センター</h4>
+                        <p></p>
+                        <small class="org-staff">センター長：真壁</small>
+                      </article>
+                    </div>
+                  </section>
+                  <section>
+                    <h3>
+                      <img src="media/fvs_icon_org_development.svg?v=20260825" alt="" aria-hidden="true" />開発・実証部門
+                    </h3>
+                    <div class="org-units org-units-secondary">
+                      <article class="has-staff">
+                        <h4><span class="organization-code">21</span>AI開発部</h4>
+                        <p></p>
+                        <small class="org-staff">部長：黒田</small>
+                      </article>
+                      <article class="has-staff">
+                        <h4><span class="organization-code">22</span>実証運用部</h4>
+                        <p></p>
+                        <small class="org-staff">部長：高梨</small>
+                      </article>
+                    </div>
+                  </section>
+                  <section>
+                    <h3>
+                      <img src="media/fvs_icon_org_safety.svg?v=20260825" alt="" aria-hidden="true" />連携・安全部門
+                    </h3>
+                    <div class="org-units org-units-secondary">
+                      <article class="has-staff">
+                        <h4><span class="organization-code">31</span>共同研究推進室</h4>
+                        <p></p>
+                        <small class="org-staff">室長：森川</small>
+                      </article>
+                      <article class="has-staff">
+                        <h4><span class="organization-code">32</span>研究倫理・安全管理室</h4>
+                        <p></p>
+                        <small class="org-staff">室長：雨宮</small>
+                      </article>
+                    </div>
+                  </section>
+                </div>
+                <p class="organization-note">※組織図は2026年4月1日現在</p>
+              </div>
+            </div>
+            <div class="about-history" id="history">
+              <div class="block-head">
+                <p class="section-label">HISTORY</p>
+                <h2>沿革</h2>
+              </div>
+              <div class="timeline about-timeline">
+                <div>
+                  <time>2018年</time>
+                  <p>音声コミュニケーション共同研究会を設置</p>
+                </div>
+                <div>
+                  <time>2020年</time>
+                  <p>未来音声科学研究所を設立</p>
+                </div>
+                <div>
+                  <time>2022年</time>
+                  <p>音声収録・長期対話実験設備を整備</p>
+                </div>
+                <div>
+                  <time>2023年</time>
+                  <p>Mimoria研究を開始</p>
+                </div>
+                <div>
+                  <time>2025年</time>
+                  <p>身体表現を含む対話に関する共同研究を開始</p>
+                </div>
+                <div>
+                  <time>2026年</time>
+                  <p>外部施設を利用した対話システム実証研究を開始</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="block" id="institute-introduction">
+          <div class="shell">
+            <div class="block-head">
+              <p class="section-label">RESEARCH ENVIRONMENT</p>
+              <h2>研究環境</h2>
+              <p class="block-lead">音声・対話研究に必要な収録・分析環境を整備しています。</p>
+            </div>
+            <ul class="environment-figure-grid">
+                <li>
+                  <img
+                    alt="研究フロア"
+                    decoding="async"
+                    height="1024"
+                    loading="lazy"
+                    src="media/fvs_public_research_building.webp?v=20260825"
+                    width="1536"
+                  />
+                  <strong>研究フロア</strong>
+                  <p>研究チームが共同で利用する執務・解析スペース。</p>
+                </li>
+                <li>
+                  <img
+                    alt="音声収録環境"
+                    decoding="async"
+                    height="1280"
+                    loading="lazy"
+                    src="media/fvs_environment_studio.webp?v=20260825"
+                    width="1920"
+                  />
+                  <strong>音声収録環境</strong>
+                  <p>防音室と収録ブースを備え、会話・歌唱データの収録に対応。</p>
+                </li>
+                <li>
+                  <img
+                    alt="対話研究環境"
+                    decoding="async"
+                    height="1280"
+                    loading="lazy"
+                    src="media/fvs_environment_dialogue.webp?v=20260825"
+                    width="1920"
+                  />
+                  <strong>対話研究環境</strong>
+                  <p>対話実験やインタビュー調査に使用する観察室。</p>
+                </li>
+                <li>
+                  <img
+                    alt="音声資料バンク"
+                    decoding="async"
+                    height="1280"
+                    loading="lazy"
+                    src="media/fvs_environment_archive.webp?v=20260825"
+                    width="1920"
+                  />
+                  <strong>音声資料バンク</strong>
+                <p>研究用音声資料の保管と権限管理を行う専用基盤。</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <!-- ============ 研究領域 ============ -->
+      <div class="fields-view" hidden="" id="fields">
+        <div class="page-head has-photo page-head-fields">
+          <div class="shell">
+            <p class="breadcrumb">
+              <a href="contents/fvs_home.html">ホーム</a><span>›</span>研究領域
+            </p>
+            <p class="eyebrow">RESEARCH FIELDS</p>
+            <h1>研究領域</h1>
+            <p class="page-lead">音声、知能、人間行動を横断し、対話の仕組みと変化を研究します。</p>
+          </div>
+        </div>
+        <nav class="page-nav" aria-label="ページ内目次">
+          <div class="shell page-nav-inner">
+            <a href="#research-areas">研究領域</a>
+            <a href="#mimoria-overview">研究技術</a>
+            <a href="#institute-introduction">研究環境</a>
+          </div>
+        </nav>
+        <section class="block" id="research-areas">
+          <div class="shell">
+            <div class="block-head">
+              <p class="section-label">RESEARCH FIELDS</p>
+              <h2>研究領域</h2>
+            </div>
+            <ul class="research-area-grid research-area-grid-compact">
+              <li>
+                <span class="research-area-index">01</span
+                ><span class="research-area-icon" aria-hidden="true"
+                  ><img src="media/fvs_icon_voice_science.svg?v=20260825" alt="" width="48" height="48" /></span
+                ><strong>音声科学</strong>
+                <dl class="research-area-details">
+                  <div><dt>担当研究センター</dt><dd>音声科学研究センター</dd></div>
+                  <div><dt>掲載中の研究テーマ</dt><dd>音声解析、歌唱音声、音声生成、話者認識、録音環境による音響特性の比較</dd></div>
+                </dl>
+              </li>
+              <li>
+                <span class="research-area-index">02</span
+                ><span class="research-area-icon" aria-hidden="true"
+                  ><img src="media/fvs_icon_intelligence_personality.svg?v=20260825" alt="" width="48" height="48" /></span
+                ><strong>知能・人格</strong>
+                <dl class="research-area-details">
+                  <div><dt>担当研究センター</dt><dd>知能・人格研究センター</dd></div>
+                  <div><dt>掲載中の研究テーマ</dt><dd>人格モデル、記憶、判断、自己参照、対話履歴を用いた応答傾向分析</dd></div>
+                </dl>
+              </li>
+              <li>
+                <span class="research-area-index">03</span
+                ><span class="research-area-icon" aria-hidden="true"
+                  ><img src="media/fvs_icon_behavior_psychology.svg?v=20260825" alt="" width="48" height="48" /></span
+                ><strong>人間行動・心理</strong>
+                <dl class="research-area-details">
+                  <div><dt>担当研究センター</dt><dd>人間行動・心理研究センター</dd></div>
+                  <div><dt>掲載中の研究テーマ</dt><dd>行動分析、心理評価、生体計測、対話中の注意・離脱行動</dd></div>
+                </dl>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="block" id="mimoria-overview">
+          <div class="shell">
+            <div class="block-head">
+              <p class="section-label">RESEARCH TECHNOLOGY</p>
+              <h2>研究技術</h2>
+              <p class="block-lead">現在公開している研究技術は次のとおりです。</p>
+            </div>
+          </div>
+          <div class="shell mimoria-layout">
+            <div class="mimoria-intro">
+              <h3 class="mimoria-title">Mimoria</h3>
+              <p>
+                人物に由来するさまざまな情報から、その人固有の発話・応答特性を再構成する研究技術。
+              </p>
+              <figure class="mimoria-research-photo">
+                <img
+                  src="media/fvs_technology_researcher.webp?v=20260825"
+                  alt="音声解析室でマイクと収録機器を調整し、解析モニターを確認する研究者"
+                  width="1537"
+                  height="1023"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <ol class="mimoria-diagram" aria-label="Mimoriaの処理の流れ">
+              <li>
+                <span class="mimoria-step-number">01</span>
+                <img class="mimoria-step-icon" src="media/fvs_technology_step_input.svg?v=20260825" alt="" aria-hidden="true" width="48" height="48" />
+                <b>入力情報</b>
+                <p>音声・映像・文章・対話記録</p>
+              </li>
+              <li>
+                <span class="mimoria-step-number">02</span>
+                <img class="mimoria-step-icon" src="media/fvs_technology_step_extract.svg?v=20260825" alt="" aria-hidden="true" width="48" height="48" />
+                <b>特徴の抽出・整理</b>
+                <p>資料ごとに発話と応答の特徴を抽出</p>
+              </li>
+              <li>
+                <span class="mimoria-step-number">03</span>
+                <img class="mimoria-step-icon" src="media/fvs_technology_step_reconstruct.svg?v=20260825" alt="" aria-hidden="true" width="48" height="48" />
+                <b>発話・応答特性の再構成</b>
+                <p>複数資料を照合し、発話・応答の傾向を個人ごとに構成</p>
+              </li>
+              <li>
+                <span class="mimoria-step-number">04</span>
+                <img class="mimoria-step-icon" src="media/fvs_technology_step_response.svg?v=20260825" alt="" aria-hidden="true" width="48" height="48" />
+                <b>対話への反映</b>
+                <p>構成した特性を発話・対話応答へ反映</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+      <!-- ============ 実証研究 ============ -->
+      <div class="projects-view" hidden="" id="projects">
+        <div class="page-head has-photo page-head-projects">
+          <div class="shell">
+            <p class="breadcrumb">
+              <a href="contents/fvs_home.html">ホーム</a><span>›</span>実証研究
+            </p>
+            <p class="eyebrow">FIELD RESEARCH</p>
+            <h1>実証研究</h1>
+            <p class="page-lead">
+              実際の利用環境で、対話体験と継続利用による変化を評価しています。
+            </p>
+          </div>
+        </div>
+        <nav class="page-nav" aria-label="ページ内目次">
+          <div class="shell page-nav-inner">
+            <a href="#featured-projects">研究プロジェクト</a>
+            <a href="#field-research">評価の方法</a>
+            <a href="#research-safety">研究データと安全性</a>
+          </div>
+        </nav>
+        <section class="block tinted" id="featured-projects">
+          <div class="shell">
+            <div class="block-head">
+              <p class="section-label">RESEARCH PROJECTS</p>
+              <h2>研究プロジェクト</h2>
+            </div>
+            <div class="research-project-grid">
+              <span class="project-list-anchor" id="other-projects" aria-hidden="true"></span>
+              <article data-project-key="long-dialogue">
+                <div class="stack-body">
+                  <p class="project-record-type">
+                    <img alt="" aria-hidden="true" class="project-type-icon" src="media/fvs_project_foundation.svg?v=20260825" />
+                    <span class="project-record-type-label">基盤研究</span>
+                  </p>
+                  <h3>長期対話基盤研究</h3>
+                  <p>複数回・長期間にわたる対話記録を対象に、対話文脈と応答傾向の変化を分析。</p>
+                </div>
+                <img
+                  alt="長期対話基盤研究を表す音声解析イメージ"
+                  decoding="async"
+                  height="540"
+                  loading="lazy"
+                  src="media/fvs_project_long_dialogue.webp?v=20260825"
+                  width="960"
+                />
+              </article>
+              <article data-project-key="persona">
+                <div class="stack-body">
+                  <p class="project-record-type">
+                    <img alt="" aria-hidden="true" class="project-type-icon" src="media/fvs_project_persona.svg?v=20260825" />
+                    <span class="project-record-type-label">個人性研究</span>
+                  </p>
+                  <h3>話者個人性・発話特性研究</h3>
+                  <p>音声・語彙・応答傾向から、話者ごとの発話特性や個人差を分析。</p>
+                </div>
+                <img
+                  alt="話者個人性と人格知覚の研究イメージ"
+                  decoding="async"
+                  height="540"
+                  loading="lazy"
+                  src="media/fvs_project_personality.webp?v=20260825"
+                  width="960"
+                />
+              </article>
+              <article data-project-key="singing">
+                <div class="stack-body">
+                  <p class="project-record-type">
+                    <img alt="" aria-hidden="true" class="project-type-icon" src="media/fvs_project_singing.svg?v=20260825" />
+                    <span class="project-record-type-label">歌唱研究</span>
+                  </p>
+                  <h3>歌唱表現研究</h3>
+                  <p>2022〜2023年に収録された歌唱音声を対象に、発声の特徴や感情表現を分析しています。</p>
+                  <p class="project-source">歌唱音声協力：Nachiko</p>
+                </div>
+                <img
+                  alt="歌唱音声の収録スタジオ"
+                  decoding="async"
+                  height="938"
+                  loading="lazy"
+                  src="media/fvs_environment_studio.webp?v=20260825"
+                  width="1406"
+                />
+              </article>
+              <article data-project-key="acoustic-environment">
+                <div class="stack-body">
+                  <p class="project-record-type">
+                    <img alt="" aria-hidden="true" class="project-type-icon" src="media/fvs_project_foundation.svg?v=20260825" />
+                    <span class="project-record-type-label">音響研究</span>
+                  </p>
+                  <h3>音響環境評価研究</h3>
+                  <p>収録環境や再生機器の違いによる音声知覚への影響を評価。</p>
+                </div>
+                <img
+                  alt="音声波形と収録機材の解析イメージ"
+                  decoding="async"
+                  height="720"
+                  loading="lazy"
+                  src="media/fvs_top_field_voice.png?v=20260825"
+                  width="1280"
+                />
+              </article>
+              <article data-project-key="echo-again">
+                <div class="stack-body">
+                  <p class="project-record-type">
+                    <img alt="" aria-hidden="true" class="project-type-icon" src="media/fvs_project_field.svg?v=20260825" />
+                    <span class="project-record-type-label">実証研究</span>
+                  </p>
+                  <h3>長期対話システム実証研究</h3>
+                  <p>Mimoriaを用い、会話・歌唱を伴う継続利用時の行動や応答の変化を評価。</p>
+                </div>
+                <img
+                  alt="Echo Again 実証環境"
+                  decoding="async"
+                  height="720"
+                  loading="lazy"
+                  src="media/rezona_banner_campaign_monitor.webp?v=20260825"
+                  width="1280"
+                />
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="block" id="field-research">
+          <div class="shell field-research-layout">
+            <div class="field-research-intro">
+              <p class="section-label">EVALUATION</p>
+              <h2>評価の方法</h2>
+            </div>
+            <div class="field-flow">
+              <div class="field-flow-node field-flow-start">
+                <span class="field-flow-icon" aria-hidden="true">
+                  <img alt="" src="media/fvs_evaluation_experience.svg?v=20260825" />
+                </span>
+                <b>実証参加</b>
+              </div>
+              <span class="field-flow-arrow" aria-hidden="true"></span>
+              <div class="field-flow-node field-flow-collection">
+                <span class="field-flow-icon" aria-hidden="true">
+                  <img alt="" src="media/fvs_evaluation_collection.svg?v=20260825" />
+                </span>
+                <b>利用記録・アンケート</b>
+              </div>
+              <span class="field-flow-arrow" aria-hidden="true"></span>
+              <div class="field-flow-node field-flow-end">
+                <span class="field-flow-icon" aria-hidden="true">
+                  <img alt="" src="media/fvs_evaluation_analysis.svg?v=20260825" />
+                </span>
+                <b>行動・応答分析</b>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="block tinted" id="research-safety">
+          <div class="shell">
+            <div class="block-head">
+              <p class="section-label">RESEARCH DATA &amp; SAFETY</p>
+              <h2>研究データと安全性</h2>
+            </div>
+            <div class="research-safety-panel">
+              <article>
+                <h3>
+                  <img alt="" aria-hidden="true" class="safety-item-icon" src="media/fvs_safety_observation.svg?v=20260825" />
+                  <span>研究データの管理</span>
+                </h3>
+                <ul>
+                  <li>取得した研究データは、研究計画で定めた目的と範囲に限って利用します</li>
+                  <li>個人を識別できる情報は研究データと分けて管理し、アクセス権限を必要な担当者に限定します</li>
+                </ul>
+              </article>
+              <article>
+                <h3>
+                  <img alt="" aria-hidden="true" class="safety-item-icon" src="media/fvs_safety_management.svg?v=20260825" />
+                  <span>安全性の確保</span>
+                </h3>
+                <ul>
+                  <li>すべての研究は、所定の研究倫理審査を経た計画と手順に基づいて実施します。</li>
+                  <li>心身の負担や健康上の懸念が確認された場合は、研究を中断または中止します</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-bottom">
+          <p class="fiction-note">
+            <span class="fiction-line"
+              >このWebサイトの内容は考察コンテンツのために作られたフィクションであり、</span
+            ><span class="fiction-line">実在の人物・団体とは一切関係がありません。</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/shared/util.js?v=20260825"></script>
+    <script src="assets/js/fvs_public_data.js?v=20260830"></script>
+    <script src="assets/js/fvs_access.js?v=20260829"></script>
+    <script src="assets/js/fvs_exploration_data.js?v=20260829"></script>
+    <script src="assets/js/fvs_audio_records.js?v=20260829"></script>
+    <script src="assets/js/fvs_research.js?v=20260825-2"></script>
+    <script src="assets/js/fvs_home_archive.js?v=20260829-4"></script>
+    <script src="assets/js/fvs_home_adjustments.js?v=20260830-3"></script>
+    <div class="page-counter" data-yacho-visit-mode="modal" id="page-counter">
+      <span id="page-current"></span><span class="sep"> / </span><span id="page-total"></span>
+    </div>
+    <script>
+      window.YACHO_BASE = new URL("./", document.baseURI).pathname;
+      window.YACHO_PROVIDER_MODE = "json";
+    </script>
+    <script src="assets/js/core/index.js?v=20260825" type="module"></script>
+    <script src="assets/js/core/ui/pageListInit.js?v=20260825" type="module"></script>
+    <script type="module">
+      import { initVisitTracker } from "./assets/js/core/visitTracker.js";
+      import { initPageListModal } from "./assets/js/core/ui/pageListModal.js";
+      initVisitTracker();
+      const _c = document.getElementById("page-counter");
+
+      if (_c)
+        initPageListModal({
+          mode: "modal",
+          showUnvisitedTitle: false,
+          pageHref: "",
+        });
+    </script>
+  </body>
+</html>

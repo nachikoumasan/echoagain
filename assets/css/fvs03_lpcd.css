@@ -1,0 +1,100 @@
+@charset "utf-8";
+/* fvs03_lpcd.css — LPCD暫定評価報告の図表。
+   読み込み元: contents/fvs03_lpcd.html。
+   ヘッダ・項番・フッタは fvs_internal_document.css に統一済み。 */
+
+/* ---- 表1・表2 ---- */
+.lpcd-table-wrap { overflow-x: auto; border: 1px solid var(--fvs-doc-border); }
+.lpcd-analysis-table,
+.lpcd-comparison-table { width: 100%; min-width: 520px; border-collapse: collapse; table-layout: fixed; }
+.lpcd-analysis-table th { width: 20%; }
+.lpcd-analysis-table th:nth-child(2) { width: 38%; }
+.lpcd-analysis-table th:nth-child(3) { width: 42%; }
+.lpcd-comparison-table th { width: 18%; }
+.lpcd-comparison-table th:nth-child(2),
+.lpcd-comparison-table th:nth-child(3) { width: 41%; }
+/* 2列版（利用者側・接触対象側を別表に分けたもの）。 */
+.lpcd-comparison-table.is-two-column { min-width: 0; }
+.lpcd-comparison-table.is-two-column th { width: 24%; }
+.lpcd-comparison-table.is-two-column th:nth-child(2) { width: 76%; }
+.lpcd-analysis-table th,
+.lpcd-analysis-table td,
+.lpcd-comparison-table th,
+.lpcd-comparison-table td { padding: 9px 12px; border-bottom: 1px solid var(--fvs-doc-border); color: var(--fvs-doc-text); line-height: 1.6; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.lpcd-analysis-table thead th,
+.lpcd-comparison-table thead th { background: #14232c; color: var(--fvs-doc-accent); font-weight: 700; }
+.lpcd-analysis-table tbody th,
+.lpcd-comparison-table tbody th { color: var(--fvs-doc-title); font-weight: 700; }
+.lpcd-analysis-table tbody tr:last-child th,
+.lpcd-analysis-table tbody tr:last-child td,
+.lpcd-comparison-table tbody tr:last-child th,
+.lpcd-comparison-table tbody tr:last-child td { border-bottom: 0; }
+
+/* ---- 図1 相互作用モデル ---- */
+.lpcd-model { margin: 10px 0 0; padding: 18px 20px 14px; border: 1px solid var(--fvs-doc-border); }
+.lpcd-cycle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 34px; margin: 4px 0 0; padding: 0; list-style: none; counter-reset: lpcd-cycle; }
+.lpcd-cycle li { position: relative; display: grid; min-height: 64px; place-items: center; padding: 10px 10px 10px 12px; border: 1px solid var(--fvs-doc-border); background: rgb(255 255 255 / .03); color: var(--fvs-doc-text); font-size: 12px; line-height: 1.55; text-align: center; counter-increment: lpcd-cycle; }
+.lpcd-cycle li::before { position: absolute; top: 4px; left: 6px; color: var(--fvs-doc-muted); content: counter(lpcd-cycle); font-family: var(--fvs-font-mono); font-size: 9px; }
+/* 6工程を 上段:左→右 / 下段:右→左 の折り返し（蛇行）で並べる。 */
+.lpcd-cycle li:nth-child(1) { grid-area: 1 / 1; }
+.lpcd-cycle li:nth-child(2) { grid-area: 1 / 2; }
+.lpcd-cycle li:nth-child(3) { grid-area: 1 / 3; }
+.lpcd-cycle li:nth-child(4) { grid-area: 2 / 3; }
+.lpcd-cycle li:nth-child(5) { grid-area: 2 / 2; }
+.lpcd-cycle li:nth-child(6) { grid-area: 2 / 1; }
+.lpcd-cycle li::after { position: absolute; color: var(--fvs-doc-muted); font-size: 14px; line-height: 1; }
+.lpcd-cycle li:nth-child(1)::after,
+.lpcd-cycle li:nth-child(2)::after { top: 50%; right: -25px; content: "→"; transform: translateY(-50%); }
+.lpcd-cycle li:nth-child(3)::after,
+.lpcd-cycle li:nth-child(6)::after { bottom: -23px; left: 50%; content: "↓"; transform: translateX(-50%); }
+.lpcd-cycle li:nth-child(4)::after,
+.lpcd-cycle li:nth-child(5)::after { top: 50%; left: -25px; content: "←"; transform: translateY(-50%); }
+.lpcd-cycle .lpcd-cycle-return { grid-area: 3 / 1 / auto / -1; min-height: 34px; padding: 8px 10px; border-style: dashed; background: none; color: var(--fvs-doc-muted); font-family: var(--fvs-font-mono); font-size: 11px; }
+.lpcd-cycle .lpcd-cycle-return::before { content: none; }
+.lpcd-cycle .lpcd-cycle-return::after { content: none; }
+.lpcd-model figcaption { margin-top: 9px; color: var(--fvs-doc-muted); font-size: 10px; }
+.lpcd-model figcaption b { display: block; color: var(--fvs-doc-title); font-weight: 700; }
+.lpcd-model figcaption span { display: block; margin-top: 3px; }
+
+/* ---- 06 考察・暫定結論 ---- */
+.lpcd-conclusion { margin-top: 10px; }
+.lpcd-conclusion section + section { padding-left: 20px; border-left: 1px solid var(--fvs-doc-border); }
+.lpcd-conclusion h3 { margin: 0 0 8px; }
+.lpcd-conclusion p { margin: 0; color: var(--fvs-doc-text); font-size: 12px; line-height: 1.6; }
+.lpcd-conclusion ol { margin: 0; padding-left: 20px; }
+.lpcd-conclusion li { color: var(--fvs-doc-text); font-size: 12px; line-height: 1.6; }
+.lpcd-conclusion li + li { margin-top: 3px; }
+.lpcd-conclusion ol + p { margin-top: 12px; }
+
+/* ---- 07 添付資料 ---- */
+.lpcd-reference-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lpcd-reference-title h2 { margin-bottom: 0; }
+.lpcd-reference-date { color: var(--fvs-doc-muted); font-family: var(--fvs-font-mono); font-size: 11px; white-space: nowrap; }
+.lpcd-attachment { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 10px; padding: 9px 0; border-top: 1px solid var(--fvs-doc-border); border-bottom: 1px solid var(--fvs-doc-border); }
+.lpcd-pdf-mark { display: grid; place-items: center; width: 34px; height: 38px; border: 1px solid #777e82; }
+.lpcd-pdf-mark svg { width: 17px; height: 17px; fill: none; stroke: var(--fvs-doc-text); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.lpcd-pdf-mark b { margin-top: -2px; color: var(--fvs-doc-muted); font-family: var(--fvs-font-mono); font-size: 8px; letter-spacing: .08em; }
+.lpcd-attachment-copy b { display: block; color: var(--fvs-doc-title); font-family: var(--fvs-font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.lpcd-attachment-copy span { display: block; margin-top: 3px; color: var(--fvs-doc-muted); font-size: 11px; }
+
+@media (max-width: 820px) {
+  .lpcd-cycle { grid-template-columns: minmax(0, 1fr); gap: 24px 0; }
+  .lpcd-cycle li { min-height: auto; }
+  .lpcd-cycle li:nth-child(1),
+  .lpcd-cycle li:nth-child(2),
+  .lpcd-cycle li:nth-child(3),
+  .lpcd-cycle li:nth-child(4),
+  .lpcd-cycle li:nth-child(5),
+  .lpcd-cycle li:nth-child(6) { grid-area: auto; }
+  .lpcd-cycle .lpcd-cycle-return { grid-area: auto; }
+  .lpcd-cycle li:nth-child(1)::after,
+  .lpcd-cycle li:nth-child(2)::after,
+  .lpcd-cycle li:nth-child(3)::after,
+  .lpcd-cycle li:nth-child(4)::after,
+  .lpcd-cycle li:nth-child(5)::after,
+  .lpcd-cycle li:nth-child(6)::after { top: auto; right: auto; bottom: -18px; left: 50%; content: "↓"; transform: translateX(-50%); }
+}
+
+@media (max-width: 560px) {
+  .lpcd-model { padding: 14px; }
+}

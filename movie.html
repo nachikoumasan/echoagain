@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101a2b" />
+    <title>Echo Again - 撮影用チャット</title>
+    <link rel="stylesheet" href="assets/css/common.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/ending_pv.css?v=20260826" />
+  </head>
+  <body data-page-slug="movie">
+    <main class="ending" aria-live="polite">
+      <section
+        class="scene chat-scene show"
+        data-scene="chat"
+        aria-label="三上から届いたメッセージ"
+      >
+        <div class="message-phone">
+          <header class="message-header">
+            <span class="message-back" aria-hidden="true">‹</span
+            ><span class="message-avatar">三</span><strong>三上</strong
+            ><span class="message-header-icons" aria-hidden="true">☰</span>
+          </header>
+          <div class="message-thread" data-movie-message-thread>
+            <div class="message-row incoming" data-movie-message>
+              <span class="message-avatar small">三</span>
+              <div>
+                <span class="sender">三上</span>
+                <p>急にごめん。<br />奈緒のことで、ちょっと頼みたいことがある。</p>
+                <time>19:35</time>
+              </div>
+            </div>
+            <div class="message-row incoming" data-movie-message>
+              <span class="message-avatar small">三</span>
+              <div>
+                <span class="sender">三上</span>
+                <p>
+                  最近、夜中に出かけることが増えてて、何してるのか聞いてもよく分からないことしか言わないんだよね。
+                </p>
+                <time>19:35</time>
+              </div>
+            </div>
+            <div class="message-row incoming" data-movie-message>
+              <span class="message-avatar small">三</span>
+              <div>
+                <span class="sender">三上</span>
+                <p>本人のブログに何か書いてるみたいなんだけど、俺が見ても意味が分からなくて。</p>
+                <time>19:35</time>
+              </div>
+            </div>
+            <div class="message-row incoming" data-movie-message>
+              <span class="message-avatar small">三</span>
+              <div>
+                <span class="sender">三上</span>
+                <div class="message-line">
+                  <p>悪いけど、ちょっと見てもらえない？</p>
+                  <time>19:36</time>
+                </div>
+                <div class="message-blog-link" aria-hidden="true" data-movie-blog-link>
+                  <strong>日々の置き場所</strong><span>（無題）</span><b>›</b>
+                </div>
+              </div>
+            </div>
+            <div class="typing-row" data-movie-typing hidden aria-label="三上が入力中">
+              <span class="message-avatar small">三</span>
+              <span class="typing-bubble" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="message-composer" aria-hidden="true">
+            <span class="composer-action composer-plus">＋</span><i>メッセージを入力</i
+            ><span class="composer-action composer-emoji">☺</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      /**
+       * ending_pv.htmlのチャット場面だけを、撮影用に自動再生する。
+       * movie.htmlから読み込まれる。
+       */
+      (() => {
+        "use strict";
+
+        const TIMELINE = Object.freeze([
+          [1200, "typing"],
+          [4000, "message", 0],
+          [4800, "typing"],
+          [10000, "message", 1],
+          [10800, "typing"],
+          [15000, "message", 2],
+          [15800, "typing"],
+          [22500, "message", 3],
+          [24800, "blog-card"],
+        ]);
+        const messageThread = document.querySelector("[data-movie-message-thread]");
+        const incomingMessages = [...document.querySelectorAll("[data-movie-message]")];
+        const typingIndicator = document.querySelector("[data-movie-typing]");
+        const receivedBlogLink = document.querySelector("[data-movie-blog-link]");
+
+        const scrollToLatest = () => {
+          window.requestAnimationFrame(() => {
+            messageThread.scrollTo({ top: messageThread.scrollHeight, behavior: "smooth" });
+          });
+        };
+        const showTyping = () => {
+          typingIndicator.hidden = false;
+          scrollToLatest();
+        };
+        const revealMessage = (index) => {
+          const message = incomingMessages[index];
+          if (!message) return;
+          typingIndicator.hidden = true;
+          message.classList.add("visible");
+          scrollToLatest();
+        };
+        const runTimelineAction = ([, action, value]) => {
+          if (action === "typing") showTyping();
+          if (action === "message") revealMessage(value);
+          if (action === "blog-card") receivedBlogLink.classList.add("auto-pressed");
+        };
+        const startMovie = () => {
+          messageThread.scrollTop = 0;
+          TIMELINE.forEach((event) => window.setTimeout(() => runTimelineAction(event), event[0]));
+        };
+
+        startMovie();
+      })();
+    </script>
+  </body>
+</html>

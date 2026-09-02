@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">駅前通りを100メートル直進する案内図</title>
+  <rect width="360" height="180" rx="16" fill="#eefafa"/>
+  <path d="M0 35h92v112H0zM268 22h92v125h-92z" fill="#fff" stroke="#c5d5d4" stroke-width="3"/>
+  <path d="M92 147 145 66h70l53 81z" fill="#d9e1e1"/><path d="M180 147V72" stroke="#fff" stroke-width="6" stroke-dasharray="14 11"/>
+  <path d="M180 139c5-28 15-51 34-70" fill="none" stroke="#ff7200" stroke-width="7" stroke-linecap="round" stroke-dasharray="8 8"/>
+  <path d="m201 74 18-10-5 20" fill="#ff7200"/>
+  <g fill="#b9dfc4" stroke="#69aa83" stroke-width="2"><circle cx="111" cy="55" r="14"/><circle cx="249" cy="55" r="14"/></g>
+  <path d="M111 69v41M249 69v41" stroke="#7c9a91" stroke-width="5"/>
+  <rect x="125" y="126" width="110" height="39" rx="19" fill="#fff" stroke="#ff7200" stroke-width="3"/><text x="180" y="153" text-anchor="middle" fill="#ff7200" font-family="sans-serif" font-size="26" font-weight="800">100m</text>
+</svg>

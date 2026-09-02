@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">連携・安全部門</title>
+  <path d="M24 4 39 10v11c0 10-5.8 17.5-15 23-9.2-5.5-15-13-15-23V10Z" fill="#fff" stroke="#0d315c" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="17" cy="20" r="4" fill="#dce9f4" stroke="#1760b4" stroke-width="2"/>
+  <circle cx="31" cy="20" r="4" fill="#dce9f4" stroke="#1760b4" stroke-width="2"/>
+  <path d="M13 32c.5-4 1.8-6 4-6s3.5 2 4 6M27 32c.5-4 1.8-6 4-6s3.5 2 4 6M21 20h6" fill="none" stroke="#1760b4" stroke-width="2" stroke-linecap="round"/>
+</svg>

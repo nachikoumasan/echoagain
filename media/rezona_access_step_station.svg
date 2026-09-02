@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">鈴森駅東口の案内図</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eefafa"/><stop offset="1" stop-color="#fff8e4"/></linearGradient></defs>
+  <rect width="360" height="180" rx="16" fill="url(#sky)"/>
+  <path d="M0 142h360v38H0z" fill="#dce8e7"/><path d="M22 142l72-42h170l74 42" fill="#edf2f1"/>
+  <path d="M48 116V47h217v69" fill="#fff" stroke="#8ca7a6" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M68 116V72h62v44M149 116V72h92v44" fill="#d6eded" stroke="#008f88" stroke-width="4"/>
+  <path d="M144 43h126v38H144z" rx="6" fill="#008f88"/><text x="207" y="69" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="24" font-weight="700">東口</text>
+  <circle cx="94" cy="121" r="10" fill="#ff7200"/><path d="M94 132v28m-17 0 17-20 17 20" fill="none" stroke="#ff7200" stroke-width="7" stroke-linecap="round"/>
+  <path d="M290 118h42m-15-15 15 15-15 15" fill="none" stroke="#008f88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

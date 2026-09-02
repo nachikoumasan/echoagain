@@ -1,0 +1,345 @@
+@charset "utf-8";
+/* ===========================================================
+   FVS public site — component layer
+   fvs_design_system.css の前に読み込む。
+   各コンポーネントの構造（配置・寸法）だけを定義し、
+   色・角丸・影・グリッド間隔は後続のデザインシステムに委ねる。
+   ブレークポイントは design system と同じ 900px / 720px に揃える。
+   =========================================================== */
+
+:root {
+  /* カード内の余白。全コンポーネントでこの2値のみを使う。 */
+  --fvs-pad-card: var(--fvs-space-5);
+  --fvs-pad-card-sm: var(--fvs-space-4);
+  /* 指標・アイコン等の識別色。ネイビー〜ブルーの同系ランプで統一する。 */
+  --fvs-ramp-1: var(--fvs-color-accent-strong);
+  --fvs-ramp-2: #1a6aa4;
+}
+
+/* -----------------------------------------------------------
+   共通プリミティブ
+   ----------------------------------------------------------- */
+
+/* カード本体：枠・角丸・影はデザインシステム側。余白と地色だけ与える。 */
+.research-area-grid > article,
+.research-project-grid > article,
+.public-field-card{
+  border: 1px solid var(--fvs-line);
+  background: #fff;
+}
+
+/* カード内の画像は比率を固定し、カード幅いっぱいに敷く。 */
+.research-project-grid > article > img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 番号ラベル（01/02…）の見た目を全ページで統一する。 */
+.research-area-index{
+  color: var(--fvs-blue);
+  font:
+    700 11px/1.6 Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+
+/* 円形アイコン枠。研究分野・窓口・倫理などで共通。 */
+.research-area-icon{
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fvs-blue-soft);
+  color: var(--fvs-blue);
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* 見出しの右にリンクを置くパターン（TOPの各セクション）。
+   about/contact の *-section-head はリンクを持たない通常の見出しなので、
+   横並びにはせず block-head の既定表示のままにする。 */
+.home-section-head{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.home-section-head > div{
+  margin-top: 0;
+}
+.home-section-head .text-link{
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+/* -----------------------------------------------------------
+   TOP
+   ----------------------------------------------------------- */
+
+.home-overview-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px 40px;
+  align-items: center;
+}
+.home-overview-copy .block-head{
+  margin-bottom: 14px;
+}
+.home-overview-copy .block-lead{
+  max-width: none;
+}
+
+/* 指標：2×2。ラベル・単位・補足の3階層を持つ。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 研究分野カード（TOP・JS生成） */
+.public-field-grid{
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.public-field-card{
+  position: relative;
+  padding: var(--fvs-pad-card);
+  padding-left: calc(var(--fvs-pad-card) + 6px);
+}
+.public-field-card::before{
+  position: absolute;
+  top: var(--fvs-pad-card);
+  bottom: var(--fvs-pad-card);
+  left: 0;
+  width: 3px;
+  border-radius: var(--fvs-radius) 0 0 var(--fvs-radius);
+  background: var(--fvs-ramp-1);
+  content: "";
+}
+.public-field-card h3{
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+.public-field-card p{
+  color: var(--fvs-copy);
+  font-size: 13px;
+}
+
+
+
+
+
+
+
+
+
+/* 所長挨拶：写真・本文・署名 */
+.director-panel{
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 6px 34px;
+  align-items: start;
+}
+.director-panel .stack-key{
+  grid-row: 1 / span 2;
+}
+.director-panel .director-photo{
+  width: 100%;
+  border: 1px solid var(--fvs-line);
+  border-radius: var(--fvs-radius);
+}
+.director-panel .stack-body > * + *{
+  margin-top: 12px;
+}
+.director-panel .stack-body p{
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.95;
+}
+.director-sign{
+  margin: 16px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--fvs-line);
+  text-align: right;
+}
+.director-name{
+  font-family: var(--fvs-font-serif);
+  font-size: 16px;
+}
+
+/* 組織：部門カード */
+.org-units{
+  gap: var(--fvs-space-grid);
+}
+.org-units > div{
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  padding: 15px 18px;
+  border: 1px solid var(--fvs-line);
+  border-left: 3px solid var(--fvs-ramp-2);
+  border-radius: 0 var(--fvs-radius) var(--fvs-radius) 0;
+  background: #fff;
+  box-shadow: var(--fvs-shadow-soft);
+}
+.org-units h3{
+  grid-column: 1;
+  font-size: 15px;
+}
+.org-units p{
+  grid-column: 1;
+  color: var(--fvs-muted);
+  font-size: 12.5px;
+}
+
+.about-timeline > div{
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding: 13px 4px;
+  border-color: var(--fvs-line);
+}
+.about-timeline time{
+  color: var(--fvs-blue);
+  font:
+    700 14px Arial,
+    sans-serif;
+}
+.about-timeline p{
+  font-size: 13.5px;
+}
+
+/* -----------------------------------------------------------
+   研究分野
+   ----------------------------------------------------------- */
+
+.research-area-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.research-area-grid > article{
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 13px 13px;
+  padding: var(--fvs-pad-card);
+}
+.research-area-icon{
+  grid-area: 1 / 1;
+  width: 40px;
+  height: 40px;
+}
+.research-area-index{
+  grid-area: 1 / 2;
+  align-self: center;
+}
+.research-area-grid .stack-body{
+  grid-area: 2 / 1 / 3 / 3;
+}
+.research-area-grid h3{
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.research-area-grid p{
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.research-project-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.research-project-grid > article{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.research-project-grid > article > img{
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.research-project-grid .stack-body{
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--fvs-pad-card);
+}
+.research-project-grid h3{
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+.research-project-grid p{
+  margin-bottom: 0;
+  font-size: 13px;
+}
+.research-project-grid .def{
+  width: 100%;
+}
+.research-project-grid .def > div{
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+.research-project-grid .def :is(dt, dd){
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.research-project-grid .text-link{
+  margin-top: 12px;
+}
+
+
+
+/* -----------------------------------------------------------
+   お問い合わせ
+   ----------------------------------------------------------- */
+
+/* -----------------------------------------------------------
+   レスポンシブ
+   ----------------------------------------------------------- */
+
+@media (max-width: 900px){
+  .home-overview-grid{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  
+  
+  .director-panel{
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+  
+}
+
+@media (max-width: 720px) {
+  :root{
+    --fvs-pad-card: var(--fvs-pad-card-sm);
+  }
+  
+  
+  
+  .director-panel{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .director-panel .stack-key{
+    grid-row: auto;
+    max-width: 150px;
+  }
+  .director-sign{
+    text-align: left;
+  }
+  .org-units > div{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  
+  .about-timeline > div{
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+  .home-section-head .text-link{
+    padding-bottom: 0;
+  }
+}

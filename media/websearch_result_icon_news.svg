@@ -1,0 +1,14 @@
+<!-- 音楽ニュース -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-hidden="true">
+  <circle cx="64" cy="64" r="60" fill="#5a6b80"/>
+  <g fill="#fff">
+    <rect x="30" y="36" width="68" height="58" rx="6"/>
+  </g>
+  <g fill="#5a6b80">
+    <rect x="38" y="45" width="52" height="9" rx="2"/>
+    <rect x="38" y="60" width="22" height="18" rx="2"/>
+    <rect x="66" y="60" width="24" height="5" rx="2"/>
+    <rect x="66" y="69" width="24" height="5" rx="2"/>
+    <rect x="38" y="83" width="52" height="5" rx="2"/>
+  </g>
+</svg>

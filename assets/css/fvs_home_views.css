@@ -1,0 +1,1398 @@
+@charset "utf-8";
+/* ===========================================================
+   fvs_home_views.css — contents/fvs_home.html 専用のビュー層。
+   読み込み順は tokens → common → typography → components →
+   design_system → このファイル。値は必ずトークンを参照する。
+
+   構成
+     0. 共通の下地
+     1. TOP
+     2. 研究所について
+     3. 研究・技術
+     4. 研究成果（3つの照会窓口）
+     5. レスポンシブ
+   ブレークポイントは 960px / 780px / 560px。
+   =========================================================== */
+
+/* -----------------------------------------------------------
+   0. 共通の下地
+   ----------------------------------------------------------- */
+
+body:where([data-page-slug="fvs_home"]) {
+  --fvs-page-nav-height: 46px;
+  /* スマホの引き出しに出る検索窓1行ぶんの高さ（上下余白込み） */
+  --fvs-mobile-search-row: 66px;
+  /* ヘッダー＋ページ内ナビの高さ。貼りつく要素はすべてこの値を基準にする。 */
+  --fvs-sticky-top: calc(var(--fvs-public-header-height) + var(--fvs-page-nav-height));
+  background: var(--fvs-color-bg);
+}
+
+/* ヘッダー：グローバルナビと検索窓を1つの引き出しにまとめる。
+   検索窓はサイトに1つだけ。全ページ共通で右上に置く。 */
+:where(body[data-page-slug="fvs_home"]) .header-drawer{
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 22px);
+}
+:where(body[data-page-slug="fvs_home"]) .header-search{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: clamp(150px, 15vw, 210px);
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid var(--fvs-color-line-strong);
+  border-radius: 999px;
+  background: var(--fvs-color-surface);
+}
+:where(body[data-page-slug="fvs_home"]) .header-search:focus-within{
+  border-color: var(--fvs-color-accent);
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(23, 96, 180, 0.16);
+}
+:where(body[data-page-slug="fvs_home"]) .header-search input{
+  min-width: 0;
+  height: 32px;
+  padding: 0 4px 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--fvs-color-heading);
+  font-size: 12.5px;
+}
+:where(body[data-page-slug="fvs_home"]) .header-search input:focus-visible{
+  outline: none;
+}
+:where(body[data-page-slug="fvs_home"]) .header-search input::placeholder{
+  color: #8ba0b6;
+}
+:where(body[data-page-slug="fvs_home"]) .header-search input::-webkit-search-cancel-button{
+  cursor: pointer;
+}
+:where(body[data-page-slug="fvs_home"]) .header-search button{
+  display: grid;
+  width: 34px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--fvs-color-navy);
+  cursor: pointer;
+}
+:where(body[data-page-slug="fvs_home"]) .header-search button svg{
+  width: 15px;
+  height: 15px;
+}
+
+/* 検索結果パネル：ヘッダー直下に開く単一の窓口 */
+:where(body[data-page-slug="fvs_home"]) .search-panel{
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 90;
+  max-height: min(72vh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--fvs-color-line);
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(18, 58, 102, 0.16);
+}
+:where(body[data-page-slug="fvs_home"]) .search-panel-inner{
+  padding-block: 18px 22px;
+}
+:where(body[data-page-slug="fvs_home"]) .search-panel-head{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .search-panel-head p{
+  margin: 0;
+  color: var(--fvs-color-heading);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+:where(body[data-page-slug="fvs_home"]) .search-panel-close{
+  min-height: 28px;
+  padding: 0 13px;
+  border: 1px solid var(--fvs-color-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fvs-color-accent-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+:where(body[data-page-slug="fvs_home"]) .search-panel-close:hover{
+  border-color: var(--fvs-color-accent);
+  background: var(--fvs-color-surface-accent);
+}
+
+
+
+/* ページ内ナビ：サブページの節へ直接飛べる帯。ヘッダー直下に貼りつく。 */
+:where(body[data-page-slug="fvs_home"]) .page-nav{
+  position: sticky;
+  top: calc(var(--fvs-public-header-height) - 1px);
+  z-index: 5;
+  border-bottom: 1px solid var(--fvs-color-line);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+}
+:where(body[data-page-slug="fvs_home"]) .page-nav-inner{
+  display: flex;
+  gap: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(body[data-page-slug="fvs_home"]) .page-nav-inner::-webkit-scrollbar{
+  display: none;
+}
+:where(body[data-page-slug="fvs_home"]) .page-nav a{
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--fvs-page-nav-height);
+  padding: 0 15px;
+  border-bottom: 2px solid transparent;
+  color: var(--fvs-color-navy-mid);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+:where(body[data-page-slug="fvs_home"]) .page-nav a:hover,
+:where(body[data-page-slug="fvs_home"]) .page-nav a[aria-current]{
+  border-bottom-color: var(--fvs-color-accent);
+  color: var(--fvs-color-accent);
+}
+:where(body[data-page-slug="fvs_home"]) .page-nav a[aria-current]{
+  background: var(--fvs-color-surface-accent);
+}
+/* ナビの高さぶん、アンカー先を余分に下げる */
+:where(body[data-page-slug="fvs_home"]) :is(.about-view) [id]{
+  scroll-margin-top: calc(var(--fvs-sticky-top) + 12px);
+}
+
+:where(body[data-page-slug="fvs_home"]) .fvs-meta-note{
+  font-family: var(--fvs-font-sans-ui);
+  letter-spacing: 0.04em;
+}
+
+/* 定義リスト（研究所概要・プロジェクト諸元） */
+:where(body[data-page-slug="fvs_home"]) .def{
+  display: grid;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+}
+:where(body[data-page-slug="fvs_home"]) .def > div{
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  border-bottom: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .def > div:last-child{
+  border-bottom: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .def dt,
+:where(body[data-page-slug="fvs_home"]) .def dd{
+  margin: 0;
+  padding: 9px 13px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+:where(body[data-page-slug="fvs_home"]) .def dt{
+  border-right: 1px solid var(--fvs-color-line);
+  background: var(--fvs-color-surface);
+  color: #284e76;
+  font-weight: 600;
+}
+
+/* サブページのヘッダ：写真を敷いて濃紺のグラデーションを重ねる */
+body[data-page-slug="fvs_home"] main .page-head.has-photo{
+  position: relative;
+  min-height: 188px !important;
+  overflow: hidden;
+  border-bottom: 0;
+  background: var(--fvs-color-navy);
+  isolation: isolate;
+}
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo::before{
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo::after{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgba(9, 32, 60, 0.95) 0%,
+    rgba(9, 32, 60, 0.86) 42%,
+    rgba(9, 32, 60, 0.42) 78%,
+    rgba(9, 32, 60, 0.24) 100%
+  );
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .page-head-about::before{
+  background-image: url("../../media/fvs_public_research_building.webp?v=20260825");
+}
+
+
+:where(body[data-page-slug="fvs_home"]) .page-head-fields::before{
+  background-image: url("../../media/fvs_home_subpage_header_acoustics.webp?v=20260825");
+}
+
+:where(body[data-page-slug="fvs_home"]) .page-head-projects::before{
+  background-image: url("../../media/fvs_project_long_dialogue.webp?v=20260825");
+}
+body[data-page-slug="fvs_home"] main .page-head.has-photo .shell{
+  padding-block: 20px 22px !important;
+}
+body[data-page-slug="fvs_home"] main .page-head.has-photo h1{
+  margin: 3px 0 8px !important;
+  color: #fff;
+  font-size: clamp(25px, 2.7vw, 32px) !important;
+}
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo .eyebrow,
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo .page-lead{
+  color: #d5e4f3;
+}
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo .breadcrumb{
+  color: rgba(213, 228, 243, 0.72);
+}
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo .breadcrumb a{
+  color: rgba(213, 228, 243, 0.86);
+}
+:where(body[data-page-slug="fvs_home"]) .page-head.has-photo .breadcrumb span{
+  margin: 0 7px;
+}
+
+/* -----------------------------------------------------------
+   1. TOP
+   ----------------------------------------------------------- */
+
+/* HERO：写真の上に白のグラデーションを重ね、左に文字を置く */
+:where(body[data-page-slug="fvs_home"]) .hero{
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 36vw, 400px);
+  overflow: hidden;
+  background:
+    linear-gradient(
+      98deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.93) 30%,
+      rgba(255, 255, 255, 0.45) 58%,
+      rgba(255, 255, 255, 0) 84%
+    ),
+    url("../../media/fvs_home_hero_voice_science.webp?v=20260825") center 55% / cover no-repeat,
+    var(--fvs-color-surface);
+}
+:where(body[data-page-slug="fvs_home"]) .hero-inner{
+  padding-block: 40px;
+}
+:where(body[data-page-slug="fvs_home"]) .hero-copy{
+  max-width: 30em;
+}
+:where(body[data-page-slug="fvs_home"]) .hero h1{
+  margin: 6px 0 16px;
+  color: var(--fvs-color-navy);
+  font-size: clamp(27px, 3.6vw, 42px);
+  line-height: 1.42;
+  letter-spacing: 0.08em;
+}
+:where(body[data-page-slug="fvs_home"]) .hero-lead{
+  max-width: 27em;
+  margin: 0;
+  color: var(--fvs-color-text);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+:where(body[data-page-slug="fvs_home"]) .hero-actions{
+  margin: 22px 0 0;
+}
+
+/* CTAボタン：地色が濃紺なので文字は白で固定する */
+:where(body[data-page-slug="fvs_home"]) .button{
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 研究分野カード（写真を下辺に敷く） */
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-grid{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card{
+  display: flex;
+  flex-direction: column;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card::before{
+  display: none;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-mark{
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin: 20px 20px 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fvs-color-surface-accent);
+  color: var(--fvs-color-accent);
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-mark svg{
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card h3{
+  margin: 12px 20px 0 !important;
+  font-size: 18px !important;
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card p{
+  display: block;
+  margin: 8px 20px 18px;
+  color: var(--fvs-color-text);
+}
+:where(body[data-page-slug="fvs_home"]) #home-fields .field-photo{
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+}
+
+/* 研究所紹介＋指標 */
+:where(body[data-page-slug="fvs_home"]) .home-overview-grid{
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: 28px 42px;
+  align-items: center;
+}
+:where(body[data-page-slug="fvs_home"]) .home-overview-photo{
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+}
+:where(body[data-page-slug="fvs_home"]) .home-overview-photo img{
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+:where(body[data-page-slug="fvs_home"]) .home-overview-copy .block-head{
+  margin-bottom: 18px;
+}
+
+:where(body[data-page-slug="fvs_home"]) .home-profile{
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .section-label{
+  display: block;
+  margin: 0 0 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .def{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div{
+  grid-template-columns: 104px minmax(0, 1fr);
+  border-right: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div:nth-child(2n){
+  border-right: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .home-profile .def > div:nth-last-child(-n + 2){
+  border-bottom: 0;
+}
+
+/* 指標2×2：右端と最下段の罫線を落とす */
+
+
+
+
+
+/* -----------------------------------------------------------
+   2. 研究所について
+   ----------------------------------------------------------- */
+
+:where(body[data-page-slug="fvs_home"]) .about-top-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 34px 46px;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) .about-top-grid h2{
+  margin: 3px 0 18px;
+  color: var(--fvs-color-navy);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+:where(body[data-page-slug="fvs_home"]) .director-panel{
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 4px 26px;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) .director-panel .stack-key{
+  grid-row: 1 / span 2;
+}
+:where(body[data-page-slug="fvs_home"]) .director-photo{
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+}
+:where(body[data-page-slug="fvs_home"]) .director-panel .stack-body h3{
+  margin: 0 0 12px;
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+:where(body[data-page-slug="fvs_home"]) .director-panel .stack-body p{
+  margin: 0 0 11px;
+  font-size: 13px;
+  line-height: 1.95;
+}
+:where(body[data-page-slug="fvs_home"]) .director-sign{
+  grid-column: 2;
+  margin: 6px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--fvs-color-line);
+  text-align: right;
+}
+:where(body[data-page-slug="fvs_home"]) .director-name{
+  font-family: var(--fvs-font-serif);
+  font-size: 16px;
+}
+
+/* 基本理念：3つの柱 */
+:where(body[data-page-slug="fvs_home"]) .about-philosophy{
+  padding: 24px 26px;
+  border-left: 3px solid var(--fvs-color-accent);
+  background: linear-gradient(180deg, var(--fvs-color-surface-accent), var(--fvs-color-bg));
+}
+
+
+
+
+
+
+/* 組織図：所長から3部門へ分岐する縦ツリー */
+:where(body[data-page-slug="fvs_home"]) .about-structure-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 34px 46px;
+  align-items: start;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-director{
+  width: 168px;
+  margin: 0 auto;
+  padding: 9px 0;
+  border-radius: var(--fvs-radius);
+  background: var(--fvs-color-navy);
+  color: #fff;
+  font-family: var(--fvs-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 18px;
+}
+/* 所長から各部門へ伸びる横線と縦線 */
+:where(body[data-page-slug="fvs_home"]) .organization-groups::before{
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 1px;
+  height: 18px;
+  background: var(--fvs-color-line-strong);
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups::after{
+  position: absolute;
+  top: 0;
+  right: 16.6%;
+  left: 16.6%;
+  height: 1px;
+  background: var(--fvs-color-line-strong);
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section{
+  position: relative;
+  padding-top: 0;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section::before{
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 1px;
+  height: 18px;
+  background: var(--fvs-color-line-strong);
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups > section > h3{
+  margin: 0 0 10px;
+  padding: 7px 0;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: var(--fvs-color-surface-strong);
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units{
+  display: grid;
+  gap: 8px !important;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units article{
+  padding: 10px 12px;
+  border: 1px solid var(--fvs-color-line);
+  border-left: 3px solid var(--fvs-color-accent);
+  border-radius: 0 var(--fvs-radius) var(--fvs-radius) 0;
+  background: #fff;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units h4{
+  margin: 0;
+  color: var(--fvs-color-navy);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units p{
+  margin: 4px 0 0;
+  color: var(--fvs-color-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-groups .org-units small{
+  display: block;
+  margin-top: 5px;
+  color: var(--fvs-color-accent-strong);
+  font-size: 10.5px;
+}
+:where(body[data-page-slug="fvs_home"]) .organization-note{
+  margin: 14px 0 0;
+  color: var(--fvs-color-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+/* 沿革 */
+:where(body[data-page-slug="fvs_home"]) .about-timeline{
+  display: grid;
+}
+:where(body[data-page-slug="fvs_home"]) .about-timeline > div{
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 11px 0 11px 18px;
+  border-bottom: 1px solid var(--fvs-color-line);
+}
+:where(body[data-page-slug="fvs_home"]) .about-timeline > div::before{
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--fvs-color-accent);
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+:where(body[data-page-slug="fvs_home"]) .about-timeline time{
+  color: var(--fvs-color-accent-strong);
+  font:
+    700 13px Arial,
+    sans-serif;
+}
+:where(body[data-page-slug="fvs_home"]) .about-timeline p{
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid img{
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  object-fit: cover;
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid strong{
+  display: block;
+  margin-top: 9px;
+  color: var(--fvs-color-accent-strong);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+:where(body[data-page-slug="fvs_home"]) .environment-figure-grid p{
+  margin: 4px 0 0;
+  color: var(--fvs-color-muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* -----------------------------------------------------------
+   3. 研究・技術
+   ----------------------------------------------------------- */
+
+/* 研究領域：写真つきカード。li なので共通カード規則の対象外。 */
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact > li{
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
+  gap: 0 10px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+  box-shadow: var(--fvs-shadow-soft);
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-photo{
+  grid-area: 1 / 1 / 2 / 4;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact .research-area-index{
+  grid-area: 2 / 1;
+  margin: 16px 0 0 18px;
+  color: var(--fvs-color-accent);
+  font:
+    700 13px/1 Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact .research-area-icon{
+  grid-area: 2 / 2;
+  width: 28px;
+  height: 28px;
+  margin-top: 14px;
+  background: transparent;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact .research-area-icon img{
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact strong{
+  grid-area: 2 / 3;
+  margin: 14px 18px 0 0;
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+:where(body[data-page-slug="fvs_home"]) .research-area-grid-compact p{
+  grid-area: 3 / 1 / 4 / 4;
+  margin: 9px 18px 0;
+  color: var(--fvs-color-text);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 実証研究ページ下部のアーカイブ導線 */
+
+
+/* Mimoria 相関図 */
+:where(body[data-page-slug="fvs_home"]) .mimoria-layout{
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px 40px;
+  align-items: center;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-title{
+  margin: 4px 0 0;
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-intro p:last-child{
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+:where(body[data-page-slug="fvs_home"]) .mimoria-diagram{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 0 18px;
+  align-items: center;
+  padding: 22px 20px;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 実環境での研究評価：フロー図 */
+:where(body[data-page-slug="fvs_home"]) .field-research-layout{
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow{
+  display: grid;
+  grid-template-columns: 120px 26px minmax(0, 1fr) 26px 120px;
+  gap: 0;
+  align-items: center;
+  padding: 20px 18px;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-node{
+  padding: 14px 8px;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: var(--fvs-color-surface);
+  text-align: center;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-icon svg{
+  width: 30px;
+  height: 30px;
+  color: var(--fvs-color-accent);
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-node b{
+  display: block;
+  margin-top: 6px;
+  color: var(--fvs-color-navy);
+  font-size: 13px;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-node small{
+  display: block;
+  margin-top: 2px;
+  color: var(--fvs-color-muted);
+  font-size: 10.5px;
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-arrow{
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--fvs-color-line-strong);
+}
+:where(body[data-page-slug="fvs_home"]) .field-flow-arrow::after{
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--fvs-color-line-strong);
+  border-right: 1px solid var(--fvs-color-line-strong);
+  transform: rotate(45deg);
+  content: "";
+}
+
+
+
+/* 長期利用と安全性 */
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel article{
+  padding: 20px 22px;
+  border: 1px solid var(--fvs-color-line);
+  border-top: 3px solid var(--fvs-color-accent);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel h3{
+  margin: 0 0 10px;
+  color: var(--fvs-color-navy);
+  font-size: 15px;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel li{
+  position: relative;
+  padding-left: 16px;
+  color: var(--fvs-color-text);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel li + li{
+  margin-top: 6px;
+}
+:where(body[data-page-slug="fvs_home"]) .research-safety-panel li::before{
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fvs-color-accent);
+  content: "";
+}
+
+:where(body[data-page-slug="fvs_home"]) [hidden]{
+  display: none !important;
+}
+
+/* 検索結果カード */
+:where(body[data-page-slug="fvs_home"]) .home-archive-results{
+  display: grid;
+  gap: 10px;
+}
+:where(body[data-page-slug="fvs_home"]) .home-archive-result{
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--fvs-color-line);
+  border-radius: var(--fvs-radius);
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+:where(body[data-page-slug="fvs_home"]) a.home-archive-result:hover{
+  border-color: var(--fvs-color-accent);
+  background: var(--fvs-color-surface);
+}
+:where(body[data-page-slug="fvs_home"]) .home-archive-result.is-locked{
+  background: var(--fvs-color-surface);
+}
+:where(body[data-page-slug="fvs_home"]) .har-head{
+  display: contents;
+}
+:where(body[data-page-slug="fvs_home"]) .har-id{
+  color: var(--fvs-color-muted);
+  font:
+    600 11.5px/1.6 var(--fvs-font-mono);
+  font-style: normal;
+  letter-spacing: 0.06em;
+}
+:where(body[data-page-slug="fvs_home"]) .har-badge{
+  padding: 2px 9px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--fvs-font-sans-ui);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+:where(body[data-page-slug="fvs_home"]) .har-badge.is-limited{
+  border-color: #bdd3e8;
+  background: #e8f2fb;
+  color: #315f86;
+}
+:where(body[data-page-slug="fvs_home"]) .har-badge.is-department{
+  border-color: #c5cfe1;
+  background: #e9edf6;
+  color: #3b5279;
+}
+:where(body[data-page-slug="fvs_home"]) .har-badge.is-confidential{
+  border-color: #dec99f;
+  background: #f8eedc;
+  color: #805c24;
+}
+:where(body[data-page-slug="fvs_home"]) .har-badge.is-operator{
+  border-color: #183653;
+  background: #183653;
+  color: #fff;
+}
+:where(body[data-page-slug="fvs_home"]) .har-title{
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+}
+/* 3つの窓口で共通の「該当なし」表示 */
+:where(body[data-page-slug="fvs_home"]) .inquiry-empty{
+  display: grid;
+  justify-items: center;
+  margin: 12px 0 0;
+  padding: 26px 20px;
+  border: 1px dashed var(--fvs-color-line-strong);
+  border-radius: var(--fvs-radius);
+  background: var(--fvs-color-surface);
+  text-align: center;
+}
+:where(body[data-page-slug="fvs_home"]) .inquiry-empty-icon svg{
+  width: 34px;
+  height: 34px;
+  color: #9db3c9;
+}
+:where(body[data-page-slug="fvs_home"]) .inquiry-empty strong{
+  margin-top: 10px;
+  color: var(--fvs-color-navy);
+  font-family: var(--fvs-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+:where(body[data-page-slug="fvs_home"]) .inquiry-empty p{
+  margin: 6px 0 0;
+  color: var(--fvs-color-text);
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+:where(body[data-page-slug="fvs_home"]) .inquiry-empty p:empty{
+  display: none;
+}
+:where(body[data-page-slug="fvs_home"]) .inquiry-empty small{
+  max-width: 34em;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--fvs-color-line);
+  color: var(--fvs-color-muted);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+
+
+
+
+
+
+/* -----------------------------------------------------------
+   5. レスポンシブ
+   ----------------------------------------------------------- */
+
+@media (max-width: 960px){
+  :where(body[data-page-slug="fvs_home"]) .home-overview-grid,
+  :where(body[data-page-slug="fvs_home"]) .about-top-grid,
+  :where(body[data-page-slug="fvs_home"]) .about-structure-grid,
+  :where(body[data-page-slug="fvs_home"]) .mimoria-layout,
+  :where(body[data-page-slug="fvs_home"]) .field-research-layout{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  
+  :where(body[data-page-slug="fvs_home"]) .research-area-grid-compact,
+  :where(body[data-page-slug="fvs_home"]) #home-fields .public-field-grid,
+  :where(body[data-page-slug="fvs_home"]) .environment-figure-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  
+  
+  
+  
+  
+  
+}
+
+@media (max-width: 780px) {
+  :where(body[data-page-slug="fvs_home"]) .hero{
+    min-height: 0;
+    background:
+      linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 255, 255, 0.84) 38%,
+        rgba(255, 255, 255, 0.3) 68%,
+        rgba(255, 255, 255, 0.08) 100%
+      ),
+      url("../../media/fvs_home_hero_voice_science.webp?v=20260825") 70% 58% / cover no-repeat,
+      var(--fvs-color-surface);
+  }
+  :where(body[data-page-slug="fvs_home"]) .hero-inner{
+    padding-block: 24px 32px;
+  }
+  body[data-page-slug="fvs_home"] main .page-head.has-photo{
+    min-height: 124px !important;
+  }
+  body[data-page-slug="fvs_home"] main .page-head.has-photo .shell{
+    padding-block: 12px 14px !important;
+  }
+  body[data-page-slug="fvs_home"] main .page-head.has-photo .breadcrumb{
+    margin-bottom: 6px !important;
+    font-size: 9.5px !important;
+  }
+  body[data-page-slug="fvs_home"] main .page-head.has-photo h1{
+    margin: 2px 0 5px !important;
+    font-size: 26px !important;
+  }
+  body[data-page-slug="fvs_home"] main .page-head.has-photo .page-lead{
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+  :where(body[data-page-slug="fvs_home"]) .page-head.has-photo::after{
+    background: linear-gradient(
+      170deg,
+      rgba(9, 32, 60, 0.94) 0%,
+      rgba(9, 32, 60, 0.84) 60%,
+      rgba(9, 32, 60, 0.6) 100%
+    );
+  }
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .director-panel{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .director-panel .stack-key{
+    grid-row: auto;
+    width: min(100%, 240px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .director-panel .stack-body h3{
+    margin-bottom: 9px;
+    font-size: 17px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .director-sign{
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  /* 部門内の室カードは2列。9枚の縦並びをやめる。 */
+  :where(body[data-page-slug="fvs_home"]) .organization-groups .org-units{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .organization-groups{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+    padding-top: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .organization-groups::before,
+  :where(body[data-page-slug="fvs_home"]) .organization-groups::after,
+  :where(body[data-page-slug="fvs_home"]) .organization-groups > section::before{
+    display: none;
+  }
+  :where(body[data-page-slug="fvs_home"]) .organization-director{
+    width: 100%;
+  }
+  :where(body[data-page-slug="fvs_home"]) .field-flow{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .field-flow-arrow{
+    justify-self: center;
+    width: 1px;
+    height: 18px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .field-flow-arrow::after{
+    top: auto;
+    right: -3px;
+    bottom: 0;
+    transform: rotate(135deg);
+  }
+  
+  :where(body[data-page-slug="fvs_home"]) .research-safety-panel{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-profile .def{
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-profile .def > div{
+    border-right: 0;
+    border-bottom: 1px solid var(--fvs-color-line);
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-profile .def > div:last-child{
+    border-bottom: 0;
+  }
+  :where(body[data-page-slug="fvs_home"]) .search-panel{
+    max-height: min(78vh, 620px);
+  }
+  :where(body[data-page-slug="fvs_home"]) .search-panel-inner{
+    padding-block: 14px 18px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .home-archive-result{
+    padding: 10px 14px;
+  }
+  
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .research-safety-panel article{
+    padding: 16px 18px;
+  }
+  /* スマホ：ナビと検索窓を1枚の引き出しにまとめ、検索を上に出す */
+  body[data-page-slug="fvs_home"] .header-drawer{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 0 6px;
+    border-bottom: 1px solid var(--fvs-color-line);
+    background: #fff;
+  }
+  body[data-page-slug="fvs_home"] .site-header.menu-open .header-drawer{
+    display: flex;
+  }
+  /* 検索結果を開いている間は、引き出しの中身を検索窓だけにして
+     パネルがその真下から始まるようにする。 */
+  body[data-page-slug="fvs_home"] .site-header:has(.search-panel:not([hidden])) .header-drawer{
+    display: flex;
+  }
+  body[data-page-slug="fvs_home"]
+    .site-header:has(.search-panel:not([hidden]))
+    .header-drawer
+    .global-nav{
+    display: none;
+  }
+  body[data-page-slug="fvs_home"] .search-panel{
+    top: calc(100% + var(--fvs-mobile-search-row));
+    max-height: calc(100vh - var(--fvs-public-header-height-mobile) - var(--fvs-mobile-search-row));
+  }
+  body[data-page-slug="fvs_home"] .header-drawer .global-nav{
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border-bottom: 0;
+    background: transparent;
+  }
+  body[data-page-slug="fvs_home"] .header-search{
+    width: auto;
+    height: 42px;
+    margin: 0 15px 12px;
+  }
+  body[data-page-slug="fvs_home"] .header-search input{
+    height: 40px;
+    font-size: 14px;
+  }
+  body[data-page-slug="fvs_home"] .header-search button{
+    width: 42px;
+    height: 40px;
+  }
+  
+  :where(body[data-page-slug="fvs_home"]) .page-nav{
+    top: calc(var(--fvs-public-header-height-mobile) - 1px);
+  }
+  :where(body[data-page-slug="fvs_home"]) :is(.about-view) [id]{
+    scroll-margin-top: calc(
+      var(--fvs-public-header-height-mobile) + var(--fvs-page-nav-height) + 10px
+    );
+  }
+  :where(body[data-page-slug="fvs_home"]) .page-nav-inner{
+    width: 100%;
+    padding-inline: 15px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .page-nav a{
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  
+  :where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card{
+    display: block;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields .field-mark{
+    display: block;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields .field-photo{
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: 14px;
+    aspect-ratio: 16 / 7;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card h3{
+    margin: 16px 18px 0 !important;
+    font-size: 16px !important;
+  }
+  :where(body[data-page-slug="fvs_home"]) #home-fields .public-field-card p{
+    margin: 7px 18px 18px;
+    font-size: 12px !important;
+  }
+
+  :where(body[data-page-slug="fvs_home"]) .research-area-grid-compact > li{
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-area-photo{
+    grid-area: 1 / 1 / 2 / 4;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 7;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-area-grid-compact .research-area-index{
+    grid-area: 2 / 1;
+    margin: 16px 0 0 18px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-area-grid-compact strong{
+    grid-area: 2 / 3;
+    margin: 14px 18px 0 0;
+    font-size: 16px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-area-grid-compact p{
+    grid-area: 3 / 1 / 4 / 4;
+    margin: 9px 18px 0;
+    font-size: 12px;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-project-grid > article{
+    display: block !important;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-project-grid > article > img{
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    aspect-ratio: 16 / 7 !important;
+    object-fit: cover;
+  }
+  :where(body[data-page-slug="fvs_home"]) .research-project-grid .stack-body{
+    padding: 14px 16px 12px !important;
+  }
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .def > div{
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  
+  
+  
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .environment-figure-grid{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  
+  :where(body[data-page-slug="fvs_home"]) .mimoria-diagram{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  
+  
+  :where(body[data-page-slug="fvs_home"]) .mimoria-title{
+    font-size: 28px;
+  }
+  
+  
+}

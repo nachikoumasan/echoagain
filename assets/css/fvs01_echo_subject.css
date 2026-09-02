@@ -1,0 +1,54 @@
+@charset "utf-8";
+/* fvs01_echo_subject.css — Echo Again 参加者利用状況分析報告の図表。
+   読み込み元: contents/fvs01_echo_subject.html。
+   ヘッダ・項番・フッタは fvs_internal_document.css に統一済み。 */
+
+/* ---- 棒グラフ（図1） ---- */
+.usage-bars { display: grid; gap: 9px; }
+.usage-bars div { display: grid; grid-template-columns: 76px minmax(0, 1fr) 52px; align-items: center; gap: 9px; min-height: 27px; border-bottom: 1px solid var(--fvs-doc-border); }
+.usage-bars b,
+.usage-mini-bars b { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.usage-bars i,
+.usage-mini-bars i { display: block; width: var(--value); min-width: 3px; background: #4387b5; }
+.usage-bars i { height: 21px; }
+.usage-bars em,
+.usage-mini-bars em { color: var(--fvs-doc-text); font-size: 12px; font-style: normal; font-variant-numeric: tabular-nums; text-align: right; }
+.usage-bars .is-outlier b,
+.usage-bars .is-outlier em,
+.usage-mini-bars .is-outlier b,
+.usage-mini-bars .is-outlier em { color: #b8e5f5; font-weight: 800; }
+.usage-bars .is-outlier i,
+.usage-mini-bars .is-outlier i { background: #1f638f; }
+.usage-axis { display: flex; justify-content: space-between; margin: 7px 60px 0 85px; padding-top: 4px; border-top: 1px solid var(--fvs-doc-border); color: var(--fvs-doc-muted); font-size: 10px; }
+
+/* ---- 小グラフ3点（図2〜図4） ---- */
+.usage-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.usage-mini-chart { min-width: 0; padding: 13px 14px; }
+.usage-mini-chart + .usage-mini-chart { border-left: 1px solid var(--fvs-doc-border); }
+.usage-mini-chart h3 { margin: 0 0 10px; font-size: 13px; }
+.usage-mini-chart h3 small { color: var(--fvs-doc-muted); font-size: 10px; font-weight: 400; }
+.usage-mini-bars { display: grid; }
+.usage-mini-bars div { display: grid; grid-template-columns: 24px minmax(0, 1fr) 31px; align-items: center; gap: 6px; border-bottom: 1px solid var(--fvs-doc-border); }
+.usage-mini-bars b,
+.usage-mini-bars em { font-size: 10px; }
+.usage-mini-bars i { height: 12px; }
+
+/* ---- 集計表（表1） ---- */
+.usage-table-scroll { overflow-x: auto; }
+.usage-table-panel table { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.usage-table-panel th,
+.usage-table-panel td { padding: 9px 12px; border: 1px solid var(--fvs-doc-border); color: var(--fvs-doc-text); text-align: center; }
+.usage-table-panel thead th { background: #14232c; color: var(--fvs-doc-accent); }
+.usage-table-panel tbody th { background: #131f29; color: var(--fvs-doc-title); font-weight: 600; text-align: left; }
+.usage-table-panel .is-outlier th,
+.usage-table-panel .is-outlier td { color: #b8e5f5; font-weight: 800; }
+
+@media (max-width: 900px) {
+  .usage-compare-grid { grid-template-columns: minmax(0, 1fr); }
+  .usage-mini-chart + .usage-mini-chart { border-top: 1px solid var(--fvs-doc-border); border-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .usage-bars div { grid-template-columns: 62px minmax(0, 1fr) 44px; gap: 7px; }
+  .usage-axis { margin-inline: 50px 0 70px; }
+}

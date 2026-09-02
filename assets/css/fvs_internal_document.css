@@ -1,0 +1,353 @@
+@charset "utf-8";
+
+/* fvs_internal_document.css — 未来音声科学研究所の所内文書ビューアの共通シェル。
+   全FVS内部文書（fvs01〜fvs10）で、ヘッダ、文書情報、項番、図表キャプション、
+   フッタの体裁を1本に統一する。ページ固有の図表は各ページのCSSに置く。 */
+
+:root {
+  --fvs-doc-page-bg: #05090d;
+  --fvs-doc-surface: #0b1218;
+  --fvs-doc-panel: #101b24;
+  --fvs-doc-border: #294555;
+  --fvs-doc-text: #d8e6ed;
+  --fvs-doc-muted: #9ab0bb;
+  --fvs-doc-accent: #a6d7ed;
+  --fvs-doc-title: #edf8fc;
+  --fvs-doc-max-width: 1120px;
+  --fvs-doc-side-padding: 20px;
+  --fvs-doc-content-padding: 26px;
+  --fvs-doc-title-size: clamp(26px, 3.2vw, 38px);
+  --fvs-doc-title-line-height: 1.28;
+  --fvs-doc-body-size: 14px;
+  --fvs-doc-body-line-height: 1.7;
+  --fvs-doc-section-gap: 18px;
+}
+
+body.restricted-view.fvs-unified-document {
+  background: var(--fvs-doc-page-bg);
+  color: var(--fvs-doc-text);
+  font-family: var(--fvs-font-sans, Arial, sans-serif);
+  font-size: var(--fvs-doc-body-size);
+  line-height: var(--fvs-doc-body-line-height);
+}
+
+body.restricted-view.fvs-unified-document .document-main {
+  /* body が column flex のため、幅を明示しないと表の min-content で横に伸びる。 */
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--fvs-doc-max-width);
+  margin-inline: auto;
+  padding: 24px var(--fvs-doc-side-padding) 48px;
+}
+
+body.restricted-view.fvs-unified-document .document {
+  max-width: var(--fvs-doc-max-width);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--fvs-doc-border);
+  border-radius: 6px;
+  background: var(--fvs-doc-surface);
+  box-shadow: 0 18px 50px #000000a8;
+}
+
+/* ---- 文書ヘッダ ---- */
+body.restricted-view.fvs-unified-document .subject-heading {
+  padding: 28px 30px 22px;
+  border-bottom: 1px solid var(--fvs-doc-border);
+  background: var(--fvs-doc-surface);
+}
+
+body.restricted-view.fvs-unified-document .doc-label {
+  display: inline-flex;
+  margin: 0 0 8px;
+  padding: 2px 9px;
+  border: 1px solid var(--fvs-doc-border);
+  border-radius: 2px;
+  background: var(--fvs-doc-panel);
+  color: var(--fvs-doc-accent);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+body.restricted-view.fvs-unified-document .subject-heading h1 {
+  max-width: none;
+  margin: 0 0 18px;
+  color: var(--fvs-doc-title);
+  font: 700 var(--fvs-doc-title-size) / var(--fvs-doc-title-line-height) var(--fvs-font-serif, serif);
+  letter-spacing: .02em;
+}
+
+body.restricted-view.fvs-unified-document .subject-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  /* fvs_exploration.css の旧・横並び版が padding-bottom:13px と border-bottom を
+     残しており、枠の下に空の帯が1本できていた。表組みに揃えて打ち消す。 */
+  padding: 0;
+  border-top: 1px solid var(--fvs-doc-border);
+  border-left: 1px solid var(--fvs-doc-border);
+  border-bottom: 0;
+}
+
+body.restricted-view.fvs-unified-document .subject-meta div {
+  min-width: 0;
+  /* 旧版の margin:5px 0 がセル高とグリッド行高をずらしていたため打ち消す。 */
+  margin: 0;
+  padding: 8px 11px;
+  border-right: 1px solid var(--fvs-doc-border);
+  border-bottom: 1px solid var(--fvs-doc-border);
+}
+
+body.restricted-view.fvs-unified-document .subject-meta dt { color: var(--fvs-doc-muted); font-size: 10px; white-space: nowrap; }
+
+body.restricted-view.fvs-unified-document .subject-meta dd {
+  margin: 1px 0 0;
+  color: var(--fvs-doc-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ---- 01 概要 ---- */
+.fvs-document-overview {
+  margin: var(--fvs-doc-section-gap) 0 0;
+  padding: 13px 17px;
+  border: 1px solid var(--fvs-doc-border);
+  border-radius: 5px;
+  background: var(--fvs-doc-panel);
+}
+
+.fvs-document-overview h2 { margin: 0 0 4px; color: var(--fvs-doc-accent); font-size: 15px; }
+.fvs-document-overview p { margin: 0; color: var(--fvs-doc-text); }
+
+/* ---- 図表キャプション（図1 / 表1 / 資料1） ---- */
+body.restricted-view.fvs-unified-document .fvs-caption {
+  margin: 6px 0 8px;
+  color: var(--fvs-doc-muted);
+  font: 600 11.5px / 1.5 var(--fvs-font-sans, Arial, sans-serif);
+  letter-spacing: .06em;
+}
+
+/* ---- 汎用の資料内テーブル ---- */
+body.restricted-view.fvs-unified-document .psychology-record table,
+body.restricted-view.fvs-unified-document .report-section > table {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+}
+
+body.restricted-view.fvs-unified-document .psychology-record th,
+body.restricted-view.fvs-unified-document .psychology-record td,
+body.restricted-view.fvs-unified-document .report-section > table th,
+body.restricted-view.fvs-unified-document .report-section > table td {
+  padding: 8px 10px;
+  border: 1px solid var(--fvs-doc-border);
+  color: var(--fvs-doc-text);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+  vertical-align: top;
+}
+
+body.restricted-view.fvs-unified-document .psychology-record thead th,
+body.restricted-view.fvs-unified-document .report-section > table thead th {
+  background: #14232c;
+  color: var(--fvs-doc-accent);
+  font-weight: 700;
+}
+
+/* FVS-ES-26-091: concise safety-request panels. */
+body.restricted-view.fvs-unified-document .fvs-case-keypoints{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+
+body.restricted-view.fvs-unified-document .fvs-case-point{ min-width: 0; padding: 10px 12px; border: 0; border-left: 2px solid var(--fvs-doc-border); border-radius: 0; background: transparent; }
+
+body.restricted-view.fvs-unified-document .fvs-case-point h3{ margin: 0 0 8px; }
+
+body.restricted-view.fvs-unified-document .fvs-case-point p{ margin: 0; }
+
+body.restricted-view.fvs-unified-document .fvs-case-point strong { color: var(--fvs-doc-title); font-size: 16px; }
+
+body.restricted-view.fvs-unified-document .fvs-case-point small { color: var(--fvs-doc-muted); }
+
+body.restricted-view.fvs-unified-document .fvs-case-point ul{ padding-left: 1.2em; }
+
+body.restricted-view.fvs-unified-document .fvs-control-reference { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; margin-top: 14px; padding: 15px 16px; border: 1px solid var(--fvs-doc-accent); border-radius: 5px; background: #10232d; color: var(--fvs-doc-text); text-decoration: none; }
+
+body.restricted-view.fvs-unified-document .fvs-control-reference > span { grid-row: 1 / 3; align-self: center; color: var(--fvs-doc-accent); font-size: 10px; letter-spacing: .08em; }
+
+body.restricted-view.fvs-unified-document .fvs-control-reference strong { color: var(--fvs-doc-title); }
+
+body.restricted-view.fvs-unified-document .fvs-control-reference em { color: var(--fvs-doc-accent); font-family: monospace; font-style: normal; }
+
+body.restricted-view.fvs-unified-document .fvs-control-reference small { color: var(--fvs-doc-muted); }
+
+body.restricted-view.fvs-unified-document .fvs-workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 12px 0 0; padding: 0; border: 1px solid var(--fvs-doc-border); list-style: none; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow li { position: relative; min-width: 0; padding: 11px 12px; border: 0; border-right: 1px solid var(--fvs-doc-border); border-radius: 0; background: transparent; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow li:not(:last-child)::after { position: absolute; z-index: 1; top: 50%; right: -5px; width: 8px; height: 8px; border-top: 1px solid var(--fvs-doc-border); border-right: 1px solid var(--fvs-doc-border); background: var(--fvs-doc-surface); content: ""; transform: translateY(-50%) rotate(45deg); }
+
+body.restricted-view.fvs-unified-document .fvs-workflow li:last-child { border-right: 0; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow b,
+body.restricted-view.fvs-unified-document .fvs-workflow small { display: block; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow b { color: var(--fvs-doc-accent); font-size: 12px; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow small { margin-top: 5px; color: var(--fvs-doc-muted); font-size: 10px; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow p { margin: 8px 0 0; font-size: 12px; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow .is-rejected { border-left: 2px solid #b6675e; background: #171012; }
+
+body.restricted-view.fvs-unified-document .fvs-workflow .is-rejected b,
+body.restricted-view.fvs-unified-document .fvs-workflow .is-rejected small,
+body.restricted-view.fvs-unified-document .fvs-workflow .is-rejected strong { color: #f0b7ae; }
+
+@media (max-width: 700px) {
+  body.restricted-view.fvs-unified-document .fvs-case-keypoints,
+body.restricted-view.fvs-unified-document .fvs-workflow{ grid-template-columns: minmax(0, 1fr); }
+
+  body.restricted-view.fvs-unified-document .fvs-workflow li { border-right: 0; border-bottom: 1px solid var(--fvs-doc-border); }
+
+  body.restricted-view.fvs-unified-document .fvs-workflow li:not(:last-child)::after { display: none; }
+
+  
+
+  
+
+  
+
+  
+
+  
+
+}
+
+body.restricted-view.fvs-unified-document .doc-content { padding-inline: var(--fvs-doc-content-padding); }
+
+body.restricted-view.fvs-unified-document .report-section,
+body.restricted-view.fvs-unified-document .subject-conclusion { border-color: var(--fvs-doc-border); }
+
+body.restricted-view.fvs-unified-document .doc-content h2 { color: var(--fvs-doc-accent); font: 600 17px / 1.4 var(--fvs-font-sans, Arial, sans-serif); }
+
+body.restricted-view.fvs-unified-document .doc-content h3 { color: var(--fvs-doc-accent); font-size: 13px; }
+
+/* 節見出しが枠の先頭に来るときは、上マージンを打ち消す。
+   fvs_exploration.css の .doc-content h2/h3 が持つ 31px/24px は、
+   枠を持たない流し込み見出し用。枠内では上端に意味のない空白が残ってしまう。 */
+body.restricted-view.fvs-unified-document
+  .doc-content
+  :is(section, article, div, aside, figure)
+  > :is(h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+body.restricted-view.fvs-unified-document .document-footer { padding: 13px 24px; border-top: 1px solid var(--fvs-doc-border); color: var(--fvs-doc-muted); font-size: 11px; line-height: 1.65; text-align: center; }
+
+@media (max-width: 900px) {
+  body.restricted-view.fvs-unified-document .subject-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+}
+
+@media (max-width: 560px) {
+  body.usage-report-page,
+  body.na0411-casefile,
+  body.fvs-lpcd-report,
+  body.persona-observation-page,
+  body.restricted-view.fvs-unified-document { font-size: 13px; }
+
+body.restricted-view.fvs-unified-document .subject-heading { padding: 20px 16px 14px; }
+
+body.restricted-view.fvs-unified-document .subject-heading h1 { margin-bottom: 13px; font-size: 24px; line-height: 1.3; }
+
+body.restricted-view.fvs-unified-document .subject-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+body.restricted-view.fvs-unified-document .subject-meta div { padding: 7px 8px; }
+
+body.restricted-view.fvs-unified-document .doc-content { padding-inline: 16px; }
+
+}
+/* ---- 図1（fvs08）創作主体と公開名義の対応 ---- */
+
+/* ---- 文書フッタ ---- */
+body.restricted-view.fvs-unified-document .document-footer {
+  padding: 13px 24px;
+  border-top: 1px solid var(--fvs-doc-border);
+  color: var(--fvs-doc-muted);
+  font-size: 11px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  body.restricted-view.fvs-unified-document .subject-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  body.restricted-view.fvs-unified-document { font-size: 13px; }
+  body.restricted-view.fvs-unified-document .document-main { padding: 8px 4px 24px; }
+  body.restricted-view.fvs-unified-document .subject-heading { padding: 20px 16px 14px; }
+  body.restricted-view.fvs-unified-document .subject-heading h1 { margin-bottom: 13px; font-size: 22px; line-height: 1.34; }
+  body.restricted-view.fvs-unified-document .subject-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.restricted-view.fvs-unified-document .subject-meta div { padding: 7px 8px; }
+  body.restricted-view.fvs-unified-document .doc-content { padding-inline: 16px; }
+}
+
+/* ---- FVS-ES-26-085: 倫理照会書だけ事務文書寄りの明度に振る ---- */
+/* 2026-08-27: 倫理照会書だけ明るいパレットに振っていたが、他の所内文書と
+   並べたときに1本だけ浮くため、共通パレットに戻した（旧: page-bg #11191e /
+   border #617580 など）。 */
+
+/* FVS-ES-26-085: retain the shared document format while reducing reading height. */
+
+@media (max-width: 480px) {
+  body.restricted-view.fvs-unified-document .subject-meta { grid-template-columns: minmax(0, 1fr); }
+  body.restricted-view.fvs-unified-document .subject-meta div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+  body.restricted-view.fvs-unified-document .subject-meta dt { white-space: nowrap; }
+  body.restricted-view.fvs-unified-document .subject-meta dd { margin: 0; }
+}
+
+/* 表・図の横スクロール枠が親を押し広げないようにする。 */
+body.restricted-view.fvs-unified-document .document,
+body.restricted-view.fvs-unified-document .doc-content,
+body.restricted-view.fvs-unified-document .doc-content > * { min-width: 0; max-width: 100%; }
+body.restricted-view.fvs-unified-document .usage-table-scroll,
+body.restricted-view.fvs-unified-document .lpcd-table-wrap,
+body.restricted-view.fvs-unified-document .psychology-record{ max-width: 100%; overflow-x: auto; }
+
+/* ---- 文書ヘッダの書誌情報：スマホ表示 ----
+   fvs_exploration.css の旧・横並び版が 560px 以下で
+   .subject-meta div { width: 50% } を残しており、2列グリッドの中で
+   さらに半分の幅になっていた。値が数文字ごとに折り返して読めないため、
+   スマホでは1行1項目（見出し＋値）の縦積みに統一する。 */
+@media (max-width: 560px) {
+  body.restricted-view.fvs-unified-document .subject-meta { grid-template-columns: minmax(0, 1fr); }
+  body.restricted-view.fvs-unified-document .subject-meta div {
+    display: grid;
+    width: auto;
+    grid-template-columns: 5.2em minmax(0, 1fr);
+    gap: .5rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 7px 10px;
+    border-right: 1px solid var(--fvs-doc-border);
+    border-bottom: 1px solid var(--fvs-doc-border);
+  }
+  body.restricted-view.fvs-unified-document .subject-meta div:nth-child(odd) { border-right: 1px solid var(--fvs-doc-border); }
+  body.restricted-view.fvs-unified-document .subject-meta dt { font-size: 11px; }
+  body.restricted-view.fvs-unified-document .subject-meta dd { margin: 0; font-size: 12.5px; }
+}
+
+/* ---- 本文中の表：全文書で同じ文字サイズ・同じ見出し行の色にそろえる ----
+   2026-08-27: ページ側で 11〜14px / 見出し色4系統に分かれていたため、
+   共通値をここで定義する。ページ固有CSSでは上書きしないこと。 */
+body.restricted-view.fvs-unified-document .doc-content table,
+body.restricted-view.fvs-unified-document .doc-content th,
+body.restricted-view.fvs-unified-document .doc-content td { font-size: 13px; }
+
+body.restricted-view.fvs-unified-document .doc-content thead th {
+  background: #14232c;
+  color: var(--fvs-doc-accent);
+  font-weight: 700;
+}

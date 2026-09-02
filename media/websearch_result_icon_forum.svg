@@ -1,0 +1,14 @@
+<!-- ファン掲示板 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-hidden="true">
+  <circle cx="64" cy="64" r="60" fill="#c2954a"/>
+  <g fill="#fff">
+    <rect x="30" y="40" width="68" height="54" rx="6"/>
+    <rect x="42" y="30" width="7" height="16" rx="3.5"/>
+    <rect x="79" y="30" width="7" height="16" rx="3.5"/>
+  </g>
+  <g fill="#c2954a">
+    <rect x="40" y="55" width="48" height="6" rx="3"/>
+    <rect x="40" y="68" width="48" height="6" rx="3"/>
+    <rect x="40" y="81" width="30" height="6" rx="3"/>
+  </g>
+</svg>

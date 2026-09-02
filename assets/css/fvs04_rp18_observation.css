@@ -1,0 +1,73 @@
+@charset "utf-8";
+/* fvs04_rp18_observation.css — RP-18長期接触の遠隔観察ログの図表。
+   読み込み元: contents/fvs04_rp18_observation.html。
+   ヘッダ・項番・フッタは fvs_internal_document.css に統一済み。 */
+
+.persona-observation-page {
+  --rv-obs-line: var(--fvs-doc-border);
+  --rv-obs-text: var(--fvs-doc-text);
+  --rv-obs-dim: var(--fvs-doc-muted);
+  --rv-obs-head: var(--fvs-doc-accent);
+}
+
+/* ---- 図1 構成概要 ---- */
+
+/* ---- 図2 観測系統と監視キャプチャ ---- */
+
+.persona-observation-page .system-observation { margin-top: 6px; border: 1px solid #254755; background: #071116; }
+.persona-observation-page .system-observation-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #254755; }
+.persona-observation-page .system-observation-heading b { color: #9ec0cc; font-size: 11px; }
+.persona-observation-page .system-observation-heading span { color: #6f9b86; font: 9px/1.4 var(--rv-mono); letter-spacing: .08em; }
+.persona-observation-page .system-observation-body { display: grid; grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr); min-height: 0; }
+.persona-observation-page .system-session-data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; margin: 0; border-right: 1px solid var(--rv-obs-line); }
+.persona-observation-page .system-session-data div { padding: 8px 10px; border-right: 1px solid #1d3a46; border-bottom: 1px solid #1d3a46; }
+.persona-observation-page .system-session-data dt { color: #66838e; font: 9px/1.4 var(--rv-mono); letter-spacing: .08em; }
+.persona-observation-page .system-session-data dd { margin: 2px 0 0; color: #d2e4e8; font: 12px/1.4 var(--rv-mono); }
+.persona-observation-page .system-session-data .system-active { color: #77d0aa; }
+.persona-observation-page .system-chat-log { padding: 7px 12px; }
+.persona-observation-page .system-chat-log p { margin: 0; padding: 5px 0; border-bottom: 1px solid #18323d; color: #c5d4d8; font: 12px/1.55 var(--rv-mono); }
+.persona-observation-page .system-chat-log p:last-child { border-bottom: 0; color: var(--rv-obs-dim); }
+.persona-observation-page .system-chat-log time { display: inline-block; width: 56px; color: #66838e; font: 9px/1.4 var(--rv-mono); }
+.persona-observation-page .system-chat-log b { margin-right: 8px; color: #8fb7c5; font: 10px/1.4 var(--rv-mono); }
+
+/* ---- 04 主要観察ログ ---- */
+.persona-observation-page .observation-timeline ol { margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rv-obs-line); }
+.persona-observation-page .observation-timeline li { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rv-obs-line); }
+.persona-observation-page .observation-timeline time { color: var(--rv-obs-head); font: 11px/1.45 var(--rv-mono); }
+.persona-observation-page .observation-timeline p { display: grid; grid-template-columns: 174px minmax(0, 1fr); gap: 8px; margin: 0; color: var(--rv-obs-text); font-size: 12px; line-height: 1.55; }
+.persona-observation-page .observation-timeline p b { color: var(--rv-obs-head); font: 10px/1.55 var(--rv-mono); letter-spacing: .04em; }
+
+/* ---- 05 接触後記憶 ---- */
+.persona-observation-page .memory-formation > div { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: center; gap: 16px; margin-top: 7px; }
+.persona-observation-page .memory-formation section { padding: 3px 0 3px 12px; border-left: 1px solid var(--rv-obs-line); }
+.persona-observation-page .memory-formation .post-contact-memory { border-color: #315d70; }
+.persona-observation-page .memory-formation h3 { margin: 0; font: 10px/1.4 var(--rv-mono); }
+.persona-observation-page .memory-formation ul { margin: 5px 0 0; padding-left: 1.1em; }
+.persona-observation-page .memory-formation li { color: var(--rv-obs-text); font-size: 12px; line-height: 1.5; }
+.persona-observation-page .memory-formation > p { margin: 6px 0 0; color: var(--rv-obs-head); font-size: 12px; line-height: 1.55; }
+.persona-observation-page .memory-plus { color: var(--rv-obs-head); font: 24px/1 var(--rv-mono); font-style: normal; text-align: center; }
+
+/* ---- 06 影響 / 07 関連音声 ---- */
+.persona-observation-page .contact-impact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 0; padding: 0; list-style: none; }
+.persona-observation-page .contact-impact li { padding-left: 10px; border-left: 1px solid var(--rv-obs-line); color: var(--rv-obs-text); font-size: 12px; line-height: 1.55; }
+.persona-observation-page .audio-reference p { display: flex; align-items: baseline; gap: 12px; margin: 7px 0 0; padding: 7px 10px; border: 1px solid #2c728f; background: #0c1d27; }
+.persona-observation-page .audio-reference strong { color: var(--rv-obs-head); font: 16px/1.4 var(--rv-mono); letter-spacing: .08em; }
+.persona-observation-page .audio-reference span { color: var(--rv-obs-dim); font-size: 12px; }
+
+@media (max-width: 700px) {
+  .persona-observation-page .system-observation-body { grid-template-columns: minmax(0, 1fr); }
+  .persona-observation-page .system-session-data { border-right: 0; border-bottom: 1px solid var(--rv-obs-line); }
+  .persona-observation-page .contact-impact ul { grid-template-columns: minmax(0, 1fr); }
+  
+  
+  
+  .persona-observation-page .observation-timeline li,
+  .persona-observation-page .observation-timeline p { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .persona-observation-page .memory-formation > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .persona-observation-page .memory-plus { transform: rotate(90deg); }
+}
+
+@media (max-width: 420px) {
+  .persona-observation-page .system-observation-heading { display: grid; gap: 4px; }
+  .persona-observation-page .audio-reference p { display: grid; gap: 3px; }
+}

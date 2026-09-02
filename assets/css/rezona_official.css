@@ -1,0 +1,5127 @@
+/* ===========================================================
+   お知らせ：トップ一覧・記事一覧
+   =========================================================== */
+
+.home-lower-grid{
+  display: block;
+}
+.home-news-all{
+  text-align: right;
+  margin-top: 13px;
+}
+.home-news-all a,
+.home-campaign-all a{
+  color: var(--rezona-main);
+  font-weight: 700;
+}
+.news-articles{
+  display: grid;
+  gap: 10px;
+} /* ===========================================================
+   料金表・共通注記
+   =========================================================== */
+
+.table-wrap{
+  overflow-x: auto;
+  border: 1px solid var(--rezona-border);
+  border-radius: var(--rezona-radius);
+  background: #fff;
+}
+.price-table{
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.price-table th,
+.price-table td{
+  padding: 14px;
+  text-align: center;
+  border-right: 1px solid #dae8e7;
+  border-bottom: 1px solid #dae8e7;
+}
+.price-table tr:last-child > *{
+  border-bottom: 0;
+}
+.price-table tr > *:last-child{
+  border-right: 0;
+}
+.price-table thead th{
+  background: var(--rezona-main);
+  color: #fff;
+}
+.price-table tbody th{
+  text-align: left;
+  background: #f5faf9;
+}
+.price-table strong{
+  color: var(--rezona-accent);
+  font-size: 18px;
+}
+.price-summary{
+  margin-top: 22px;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 20px;
+}
+.price-summary strong{
+  color: var(--rezona-main);
+  font-size: 21px;
+}
+.price-summary small{
+  grid-column: 2;
+  color: var(--rezona-muted);
+} /* ===========================================================
+   ルーム・設備
+   =========================================================== */
+
+.room-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.room-card{
+  padding-bottom: 17px;
+}
+.room-card > img{
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.room-card h2,
+.room-card p,
+.room-card dl{
+  margin-left: 18px;
+  margin-right: 18px;
+}
+.room-card h2{
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+.room-card p{
+  margin-bottom: 0;
+  color: var(--rezona-muted);
+}
+.room-card dl{
+  margin-top: 0;
+}
+.room-card dl > div{
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  padding: 5px 0;
+  border-bottom: 1px solid #e3eceb;
+}
+.room-card dt{
+  font-weight: 700;
+}
+.room-card dd{
+  margin: 0;
+}
+
+.equipment-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.equipment-chip{
+  padding: 16px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--rezona-border);
+  border-radius: 10px;
+  font-weight: 700;
+} /* ===========================================================
+   フード・ドリンク
+   =========================================================== */
+
+.menu-hero-image{
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  border-radius: var(--rezona-radius);
+  box-shadow: var(--rezona-shadow);
+}
+.menu-feature{
+  display: grid;
+  grid-template-columns: minmax(260px, 36%) 1fr;
+  min-height: 300px;
+  background: #fff;
+  border: 1px solid var(--rezona-border);
+  border-radius: var(--rezona-radius);
+  box-shadow: var(--rezona-shadow);
+  overflow: hidden;
+}
+.menu-feature-copy{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 30px;
+}
+.menu-feature-copy > span{
+  width: max-content;
+  padding: 3px 12px;
+  background: var(--rezona-accent);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+}
+.menu-feature-copy h2{
+  margin: 10px 0 7px;
+}
+.menu-feature-copy p{
+  margin: 0;
+  color: var(--rezona-muted);
+}
+.menu-feature-copy strong{
+  margin-top: 15px;
+  color: var(--rezona-accent);
+}
+.menu-feature > img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.menu-grid{
+  grid-template-columns: repeat(2, 1fr);
+}
+.menu-card{
+  padding: 18px;
+}
+.menu-card h2{
+  margin: 0 0 12px;
+  color: var(--rezona-main);
+}
+.menu-card ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-card li{
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid #e2ebea;
+}
+.menu-card b{
+  white-space: nowrap;
+  color: var(--rezona-accent);
+} /* ===========================================================
+   店舗情報・アクセス
+   =========================================================== */
+
+.access-grid{
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+}
+.access-map{
+  width: 100%;
+  border-radius: var(--rezona-radius);
+  box-shadow: var(--rezona-shadow);
+}
+.access-facts{
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--rezona-border);
+  border-radius: var(--rezona-radius);
+  padding: 10px 20px;
+}
+.access-facts > div{
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2ebea;
+}
+.access-facts > div:last-child{
+  border: 0;
+}
+.access-facts dt{
+  font-weight: 700;
+  color: var(--rezona-main);
+}
+.access-facts dd{
+  margin: 0;
+}
+.access-route{
+  margin-top: 20px;
+  padding: 20px;
+}
+.access-route h2{
+  margin-top: 0;
+} /* ===========================================================
+   キャンペーン一覧・詳細
+   =========================================================== */
+.campaign-detail{
+  display: block;
+}
+.campaign-start-date{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 14px;
+  color: var(--rezona-main);
+  font-weight: 700;
+}
+.campaign-start-date span{
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dff6f4;
+}
+.campaign-apply{
+  margin-top: 20px;
+}
+.ended-box{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #edf0f0;
+  font-weight: 700;
+} /* ===========================================================
+   レスポンシブ調整
+   =========================================================== */
+@media (max-width: 860px){
+  .equipment-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .access-grid{
+    grid-template-columns: 1fr;
+  }
+  .menu-feature{
+    grid-template-columns: 1fr;
+  }
+  .menu-feature > img{
+    max-height: 320px;
+  }
+}
+@media (max-width: 560px) {
+  
+
+  .equipment-grid{
+    grid-template-columns: 1fr 1fr;
+  }
+  .price-summary{
+    grid-template-columns: 1fr;
+  }
+  .price-summary small{
+    grid-column: 1;
+  }
+  .access-facts > div{
+    grid-template-columns: 1fr;
+  }
+  .menu-feature-copy{
+    padding: 22px;
+  }
+} /* Shared visual restoration after component consolidation. */
+
+.home-news-all a{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.section-head{
+  --rezona-heading-icon: url("../../media/rezona_icon_deco_campaign.svg?v=20260825");
+}
+.home-news-section .section-head,
+.news-articles .section-head{
+  --rezona-heading-icon: url("../../media/rezona_icon_deco_news.svg?v=20260825");
+}
+
+
+
+
+.access-grid{
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  gap: 22px;
+  align-items: start;
+}
+.access-map{
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--rezona-border);
+  overflow: hidden;
+}
+.access-map img{
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.access-map figcaption{
+  padding: 14px 18px;
+  color: var(--rezona-muted);
+  font-size: 13px;
+}
+.access-facts{
+  padding: 20px;
+}
+.access-facts h2,
+.access-route h2{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.access-facts h2::before,
+.access-route h2::before{
+  content: "";
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: url("../../media/rezona_icon_deco_access.svg?v=20260825") center/contain no-repeat;
+}
+.access-route{
+  margin-top: 22px;
+  padding: 22px;
+}
+.access-route ol{
+  margin: 0;
+  padding-left: 1.5em;
+}
+.access-route li + li{
+  margin-top: 8px;
+}
+
+.price-block > h2,
+.equipment-grid + small + div > h2{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.price-block > h2::before{
+  content: "";
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background: center/contain no-repeat;
+}
+.price-day > h2::before{
+  background-image: url("../../media/rezona_icon_ui_sun.png?v=20260825");
+}
+.price-night > h2::before{
+  background-image: url("../../media/rezona_icon_ui_moon.png?v=20260825");
+}
+.price-free > h2::before{
+  background-image: url("../../media/rezona_icon_ui_timer.png?v=20260825");
+}
+
+.room-card h2,
+.menu-card h2{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.room-card h2::before,
+.menu-card h2::before{
+  content: "";
+  width: 27px;
+  height: 27px;
+  flex: none;
+  background: center/contain no-repeat;
+}
+.room-card h2::before{
+  background-image: url("../../media/rezona_icon_deco_room.svg?v=20260825");
+}
+.menu-card h2::before{
+  background-image: url("../../media/rezona_icon_deco_drink.svg?v=20260825");
+}
+@media (max-width: 860px) {
+  .access-grid{
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .access-map img{
+    aspect-ratio: 4/3;
+  }
+  .access-map figcaption{
+    padding: 12px 14px;
+  }
+} /* Mobile storefront layout */
+@media (max-width: 560px){
+  .access-map img{
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .home-campaign-all,
+  .home-news-all{
+    width: 100%;
+    margin: 14px 0 0;
+    text-align: right;
+  }
+
+  .home-campaign-all a,
+  .home-news-all a{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 2px;
+  }
+} /* 料金・設備・メニュー・アクセスの情報表示を共通の密度で整える */
+@media (min-width: 861px){
+  .store-panel-price .price-summary{
+    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .store-panel-price .price-summary-option{
+    width: 100%;
+  }
+}
+
+.store-panel-price .price-table tbody th{
+  color: #20323d;
+}
+
+.store-panel-rooms .room-spec-list > div{
+  display: block;
+  width: max-content;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4781a;
+  color: #fff;
+}
+
+.store-panel-rooms .room-card > dl > div{
+  display: block;
+  width: max-content;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4781a;
+  color: #fff;
+}
+
+.store-panel-rooms .room-spec-list dt{
+  color: #fff;
+}
+
+.store-panel-rooms .room-card > dl > dt{
+  color: #fff;
+}
+
+.store-panel-rooms .room-spec-list dd{
+  margin: 2px 0 0;
+  color: #fff;
+}
+
+.store-panel-rooms .room-card > dl > dd{
+  margin: 2px 0 0;
+  color: #fff;
+}
+
+.store-panel-rooms .facility-note::before{
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: url("../../media/rezona_icon_deco_info.svg?v=20260825") center/contain no-repeat;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row::before{
+  background-size: cover;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="2"]::before{
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="3"]::before{
+  background-position: center;
+}
+
+.store-panel-access .access-route-cards li:not(:last-child)::after{
+  content: ">";
+} /* 2026-08-17: page-specific information cards */
+@media (min-width: 861px){
+  .store-panel-price .price-summary{
+    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .store-panel-price .price-summary-option{
+    width: 100%;
+  }
+
+  .store-panel-access .access-grid{
+    align-items: stretch;
+  }
+
+  .store-panel-access .access-map{
+    min-height: 100%;
+  }
+
+  .store-panel-access .access-facts{
+    min-height: 100%;
+  }
+
+  .store-panel-access .access-map{
+    display: flex;
+    flex-direction: column;
+  }
+
+  .store-panel-access .access-map img{
+    min-height: 0;
+    flex: 1 1 auto;
+    object-fit: cover;
+  }
+}
+
+.store-panel-price .price-block .price-table tbody th{
+  background: #f5faf9;
+  color: #20323d;
+}
+
+.store-panel-rooms .room-spec-list > div{
+  display: block;
+  padding: 5px 0;
+}
+
+.store-panel-rooms .room-card > dl > div{
+  display: block;
+  padding: 5px 0;
+}
+
+.store-panel-rooms .room-spec-list dt{
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f4781a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.store-panel-rooms .room-card > dl > div dt{
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f4781a;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.store-panel-rooms .room-spec-list dt::before{
+  filter: brightness(0) invert(1);
+}
+
+.store-panel-rooms .room-card > dl > div dt::before{
+  filter: brightness(0) invert(1);
+}
+
+.store-panel-rooms .room-spec-list dd{
+  margin: 4px 0 0;
+}
+
+.store-panel-rooms .room-card > dl > div dd{
+  margin: 4px 0 0;
+}
+
+.store-panel-rooms .facility-note::before{
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 0;
+  background: url("../../media/rezona_icon_deco_info.svg?v=20260825") center / contain no-repeat;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row::before{
+  background-size: cover;
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="2"]::before{
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="3"]::before{
+  background-position: center;
+}
+
+.store-panel-access .access-route-cards ol{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-panel-access .access-route-cards li{
+  position: relative;
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #bfe6e2;
+  border-radius: 12px;
+  background: #fff;
+  color: #263941;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.store-panel-access .access-route-cards li::before{
+  content: attr(data-route-step);
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #00a69e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.store-panel-access .access-route-cards li:not(:last-child)::after{
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: -25px;
+  color: #00a69e;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.store-panel-access .access-route-visual{
+  display: block;
+  height: 118px;
+  border-radius: 8px;
+  background: url("../../media/rezona_access_step_station.svg?v=20260825") center / cover no-repeat;
+}
+
+.store-panel-access .access-route-step[data-route-step="2"] .access-route-visual{
+  background-image: url("../../media/rezona_access_step_street.svg?v=20260825");
+}
+
+.store-panel-access .access-route-step[data-route-step="3"] .access-route-visual{
+  background-image: url("../../media/rezona_access_step_elevator.svg?v=20260825");
+}
+@media (max-width: 860px) {
+  .store-panel-access .access-route-cards ol{
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .store-panel-access .access-route-cards li{
+    grid-template-columns: minmax(120px, 32%) 1fr;
+    align-items: center;
+  }
+
+  .store-panel-access .access-route-cards li:not(:last-child)::after{
+    top: auto;
+    right: 50%;
+    bottom: -26px;
+    transform: translateX(50%) rotate(90deg);
+  }
+
+  .store-panel-access .access-route-visual{
+    height: 92px;
+  }
+} /* Access page: map, route cards and gallery follow the shared REZONA shell. */
+
+body[data-page-slug="rezona_home"].rezona-access-page main{
+  overflow-x: hidden;
+  background-color: #fff;
+  background-image:
+    radial-gradient(circle at 4% 34%, rgba(0, 158, 153, 0.2) 0 2px, transparent 3px),
+    radial-gradient(circle at 96% 53%, rgba(255, 114, 0, 0.23) 0 2px, transparent 3px);
+  background-size:
+    112px 126px,
+    138px 116px;
+}
+
+.rezona-access-page .access-page-content{
+  padding: 20px 0 26px;
+  background: transparent;
+}
+
+.store-panel-access .access-main-grid{
+  height: 360px;
+  grid-template-columns: minmax(0, 1.78fr) minmax(320px, 0.96fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.store-panel-access .access-map-card{
+  display: flex;
+  height: 360px;
+  min-height: 360px;
+  margin: 0;
+  flex-direction: column;
+  border: 1px solid #bededc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 61, 65, 0.08);
+}
+
+.store-panel-access .access-map-card img{
+  width: 100%;
+  height: 286px;
+  min-height: 0;
+  flex: none;
+  object-fit: cover;
+}
+
+.store-panel-access .access-map-card figcaption{
+  display: flex;
+  min-height: 72px;
+  padding: 12px 16px;
+  align-items: center;
+  color: var(--rezona-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.store-panel-access .access-info-card{
+  height: 360px;
+  min-height: 360px;
+  padding: 17px 20px;
+  border: 1px solid #bededc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 61, 65, 0.08);
+}
+
+.store-panel-access .access-info-card h2{
+  margin: 0 0 9px;
+}
+
+.store-panel-access .access-info-card .facts > div{
+  display: grid;
+  min-height: 45px;
+  padding: 5px 0;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid #e3efee;
+}
+
+.store-panel-access .access-info-card .facts > div:last-child{
+  border-bottom: 0;
+}
+
+.store-panel-access .access-info-card dt{
+  font-size: 12px;
+}
+
+.store-panel-access .access-info-card dd{
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.store-panel-access .access-route-cards{
+  height: 270px;
+  margin-top: 20px;
+  padding: 17px 20px;
+  border: 1px solid #bededc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 61, 65, 0.07);
+}
+
+.store-panel-access .access-route-cards h2{
+  margin-bottom: 9px;
+}
+
+.store-panel-access .access-route-cards ol{
+  height: 206px;
+  margin-top: 8px;
+  gap: 34px;
+}
+
+.store-panel-access .access-route-cards li{
+  height: 206px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.store-panel-access .access-route-cards .access-route-visual{
+  height: 120px;
+}
+
+.store-panel-access .store-gallery{
+  height: 180px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid #bededc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 61, 65, 0.07);
+}
+
+.store-panel-access .store-gallery h2{
+  display: flex;
+  margin: 0 0 10px;
+  align-items: center;
+  gap: 8px;
+}
+
+.store-panel-access .store-gallery h2::before{
+  content: "";
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background: url("../../media/rezona_icon_deco_room.svg?v=20260825") center/contain no-repeat;
+}
+
+.store-panel-access .store-gallery-grid{
+  display: grid;
+  height: 122px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.store-panel-access .store-gallery-grid img{
+  width: 100%;
+  height: 122px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.store-panel-access .access-cta{
+  display: flex;
+  min-height: 88px;
+  margin-top: 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.store-panel-access .access-cta p{
+  margin: 0 0 8px;
+  color: var(--rezona-main);
+  font-weight: 800;
+}
+
+.store-panel-access .access-cta .button{
+  min-width: 270px;
+  min-height: 42px;
+  padding: 9px 25px;
+}
+
+body[data-page-slug="rezona_home"].rezona-access-page #page-counter{
+  display: none;
+}
+@media (max-width: 860px) {
+  .store-panel-access .access-main-grid{
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+  .store-panel-access .access-map-card{
+    height: 340px;
+    min-height: 340px;
+  }
+  .store-panel-access .access-map-card img{
+    height: 270px;
+  }
+  .store-panel-access .access-info-card{
+    height: auto;
+    min-height: 0;
+  }
+  .store-panel-access .access-route-cards{
+    height: auto;
+  }
+  .store-panel-access .access-route-cards ol{
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .store-panel-access .access-route-cards li{
+    height: auto;
+    min-height: 188px;
+    grid-template-columns: 1fr;
+  }
+  .store-panel-access .access-route-step:last-child{
+    width: calc(50% - 7px);
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+  .store-panel-access .access-route-cards li::after{
+    display: none;
+  }
+  .store-panel-access .store-gallery-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .store-panel-access .store-gallery{
+    height: 310px;
+  }
+  .store-panel-access .store-gallery-grid{
+    height: 252px;
+  }
+  .store-panel-access .store-gallery-grid img{
+    height: 121px;
+  }
+}
+@media (max-width: 560px) {
+  .rezona-access-page .access-page-content{
+    padding-top: 14px;
+  }
+  .store-panel-access .access-map-card{
+    height: auto;
+    min-height: 0;
+  }
+  .store-panel-access .access-map-card img{
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+  .store-panel-access .access-map-card figcaption{
+    min-height: 0;
+  }
+  .store-panel-access .access-info-card{
+    padding: 15px;
+  }
+  .store-panel-access .access-info-card .facts > div{
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .store-panel-access .access-route-cards{
+    margin-top: 14px;
+    padding: 15px;
+  }
+  .store-panel-access .access-route-cards ol{
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .store-panel-access .access-route-cards li{
+    min-height: 0;
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .store-panel-access .access-route-step:last-child{
+    width: 100%;
+    grid-column: auto;
+  }
+  .store-panel-access .access-route-cards .access-route-visual{
+    height: 92px;
+  }
+  .store-panel-access .store-gallery{
+    height: auto;
+    margin-top: 14px;
+    padding: 13px;
+  }
+  .store-panel-access .store-gallery-grid{
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .store-panel-access .store-gallery-grid img{
+    height: 96px;
+  }
+  .store-panel-access .access-cta{
+    min-height: 92px;
+    margin-top: 12px;
+  }
+  .store-panel-access .access-cta p{
+    max-width: 300px;
+  }
+  .store-panel-access .access-cta .button{
+    min-width: 230px;
+  }
+} /* Apply the shared page density while keeping the storefront hero distinctive. */ /* Final desktop composition — intentionally last, after legacy density fixes. */
+
+.store-panel-rooms .room-section-intro{
+  text-align: center;
+  margin: 0 0 18px;
+}
+.store-panel-rooms .room-section-intro h2{
+  margin: 0 0 7px;
+}
+.store-panel-rooms .room-section-intro p{
+  margin: 0;
+  color: var(--rezona-muted);
+}
+
+.store-panel-rooms .room-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.store-panel-rooms .room-card{
+  display: grid;
+  grid-template-columns: 48% minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  min-height: 224px;
+  padding: 0;
+  overflow: hidden;
+}
+.store-panel-rooms .room-card > img{
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 100%;
+  height: 100%;
+  min-height: 224px;
+  object-fit: cover;
+}
+.store-panel-rooms .room-card h2{
+  grid-column: 2;
+  margin: 17px 18px 7px;
+  line-height: 1.25;
+}
+.store-panel-rooms .room-card dl{
+  grid-column: 2;
+  margin: 0 18px;
+  display: grid;
+  gap: 3px;
+}
+.store-panel-rooms .room-card dl > div{
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.store-panel-rooms .room-card dt{
+  display: inline-block;
+  margin: 0 0 1px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #00a59e;
+  color: #fff;
+}
+.store-panel-rooms .room-card dd{
+  line-height: 1.55;
+}
+.store-panel-rooms .room-card p{
+  grid-column: 2;
+  margin: 8px 18px 14px;
+  line-height: 1.58;
+}
+.store-panel-rooms > .section .equipment-grid{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.store-panel-rooms > .section .equipment-grid span{
+  min-height: 96px;
+  font-size: 13px;
+}
+
+.store-panel-menu .menu-feature{
+  grid-template-columns: 38% 62%;
+  min-height: 260px;
+  margin-bottom: 20px;
+}
+.store-panel-menu .menu-feature-copy{
+  padding: 24px 28px;
+}
+.store-panel-menu .menu-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.store-panel-menu .menu-category-card{
+  padding: 15px;
+}
+.store-panel-menu .menu-drinkbar-card{
+  margin-top: 18px;
+  min-height: 104px;
+}
+
+.store-panel-price .price-summary{
+  margin-bottom: 20px;
+}
+.store-panel-price .price-block{
+  padding: 13px 16px;
+  margin: 14px 0;
+  border-radius: 14px;
+}
+.store-panel-price table{
+  font-size: 14px;
+}
+.store-panel-price th{
+  background: #00a69e;
+  color: #fff;
+}
+.store-panel-price .price-day th:last-child,
+.store-panel-price .price-night th:last-child{
+  background: #ff7417;
+}
+
+.store-panel-access .access-grid{
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  gap: 18px;
+}
+.store-panel-access .access-map img{
+  min-height: 320px;
+}
+.rezona-news-page .news-articles{
+  border-radius: 14px;
+  overflow: hidden;
+}
+@media (max-width: 860px) {
+  .store-panel-rooms .room-grid,
+  .store-panel-menu .menu-grid{
+    grid-template-columns: 1fr;
+  }
+  
+  .store-panel-access .access-grid{
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .store-panel-rooms .room-card{
+    min-height: 176px;
+  }
+  .store-panel-rooms .room-card > img{
+    min-height: 176px;
+  }
+  .store-panel-rooms .room-card h2{
+    margin: 12px 12px 5px;
+  }
+  .store-panel-rooms .room-card dl,
+  .store-panel-rooms .room-card p{
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .store-panel-rooms > .section .equipment-grid{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .store-panel-menu .menu-feature{
+    grid-template-columns: 1fr;
+  }
+  .store-panel-menu .menu-feature > img{
+    max-height: 220px;
+  }
+  .store-panel-price .price-block{
+    padding: 11px;
+  }
+} /* 2026-08-17 desktop layouts. Content and assets stay page-specific; only their frame is shared. */
+
+.store-panel-rooms .room-section-intro{
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.store-panel-rooms .room-section-intro h2{
+  margin: 0 0 7px;
+}
+.store-panel-rooms .room-section-intro p{
+  margin: 0;
+  color: var(--rezona-muted);
+}
+
+.store-panel-rooms .room-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.store-panel-rooms .room-card{
+  display: grid;
+  grid-template-columns: 48% minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 0;
+  min-height: 224px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.store-panel-rooms .room-card > img{
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 224px;
+  object-fit: cover;
+}
+
+.store-panel-rooms .room-card h2{
+  grid-column: 2;
+  margin: 17px 18px 7px;
+  line-height: 1.25;
+  color: #09706f;
+}
+
+.store-panel-rooms .room-card dl{
+  grid-column: 2;
+  margin: 0 18px;
+  display: grid;
+  gap: 3px;
+}
+.store-panel-rooms .room-card dl > div{
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.store-panel-rooms .room-card dt{
+  display: inline-block;
+  margin: 0 0 1px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #00a59e;
+  color: #fff;
+  line-height: 1.2;
+}
+.store-panel-rooms .room-card dd{
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.store-panel-rooms .room-card p{
+  grid-column: 2;
+  margin: 8px 18px 14px;
+  color: #52636c;
+  line-height: 1.58;
+}
+
+.store-panel-rooms > .section .room-grid + h2{
+  justify-content: center;
+  margin: 38px 0 8px !important;
+  color: #143441;
+}
+
+.store-panel-rooms > .section .room-grid + h2::before{
+  content: "✦";
+  color: #ff7417;
+  margin-right: 8px;
+}
+
+.store-panel-rooms > .section .room-grid + h2 + p{
+  text-align: center;
+  margin: 0 0 16px;
+  color: #62737a;
+}
+
+.store-panel-rooms > .section .equipment-grid{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 0;
+}
+
+.store-panel-rooms > .section .equipment-grid span{
+  min-height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.store-panel-rooms > .section .equipment-grid span::before{
+  top: 21px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 33px;
+  height: 33px;
+}
+
+
+
+.store-panel-menu .menu-feature{
+  grid-template-columns: 38% 62%;
+  min-height: 260px;
+  margin-bottom: 20px;
+}
+
+.store-panel-menu .menu-feature-copy{
+  padding: 24px 28px;
+}
+
+.store-panel-menu .menu-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.store-panel-menu .menu-category-card{
+  padding: 15px;
+}
+.store-panel-menu .menu-category-card .menu-item-row{
+  min-height: 61px;
+}
+
+.store-panel-menu .menu-drinkbar-card{
+  margin-top: 18px;
+  min-height: 104px;
+  border-color: #a8dcd8;
+  overflow: hidden;
+}
+
+.store-panel-price .price-summary{
+  border-color: #badfdc;
+  box-shadow: var(--rezona-shadow);
+}
+
+.store-panel-price .price-block{
+  border: 1px solid #c8e2df;
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin: 14px 0;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(6, 134, 131, 0.06);
+}
+.store-panel-price .table-wrap{
+  border-radius: 9px;
+  overflow: hidden;
+}
+.store-panel-price table{
+  font-size: 14px;
+}
+.store-panel-price th{
+  background: #00a69e;
+  color: #fff;
+}
+.store-panel-price .price-day th:last-child{
+  background: #ff7417;
+}
+.store-panel-price .price-night th:last-child{
+  background: #ff7417;
+}
+
+.store-panel-access .access-grid{
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  gap: 18px;
+}
+.store-panel-access .access-map{
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: var(--rezona-shadow);
+}
+.store-panel-access .access-map img{
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+.store-panel-access .access-facts,
+.store-panel-access .access-route{
+  border-color: #bfdedb;
+  box-shadow: var(--rezona-shadow);
+}
+
+.rezona-news-page .news-articles{
+  border: 1px solid #bededc;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--rezona-shadow);
+}
+@media (max-width: 860px) {
+  .store-panel-rooms .room-grid,
+  .store-panel-menu .menu-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .store-panel-access .access-grid{
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  
+
+  .store-panel-rooms .room-card{
+    min-height: 176px;
+  }
+  .store-panel-rooms .room-card > img{
+    min-height: 176px;
+  }
+  .store-panel-rooms .room-card h2{
+    margin: 12px 12px 5px;
+  }
+  .store-panel-rooms .room-card dl,
+  .store-panel-rooms .room-card p{
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .store-panel-rooms > .section .equipment-grid{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .store-panel-rooms > .section .equipment-grid span{
+    min-height: 78px;
+    font-size: 10px;
+  }
+  .store-panel-rooms > .section .equipment-grid span::before{
+    top: 11px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .store-panel-menu .menu-feature{
+    grid-template-columns: 1fr;
+  }
+  .store-panel-menu .menu-feature > img{
+    max-height: 220px;
+  }
+  .store-panel-price .price-block{
+    padding: 11px;
+  }
+} /* Cross-page information hierarchy: repeated content uses the same density and rhythm. */
+
+.room-card{
+  display: flex;
+  flex-direction: column;
+}
+.room-card p{
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.equipment-chip{
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.equipment-chip{
+  grid-template-columns: 30px 1fr;
+  gap: 9px;
+  text-align: left;
+}
+.equipment-chip::before{
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: center/contain no-repeat;
+}
+.equipment-chip:nth-child(1)::before{
+  background-image: url("../../media/rezona_icon_ui_wifi.png?v=20260825");
+}
+.equipment-chip:nth-child(2)::before{
+  background-image: url("../../media/rezona_icon_deco_charge.svg?v=20260825");
+}
+.equipment-chip:nth-child(3)::before{
+  background-image: url("../../media/rezona_icon_deco_drink.svg?v=20260825");
+}
+.equipment-chip:nth-child(4)::before{
+  background-image: url("../../media/rezona_icon_ui_blanket.png?v=20260825");
+}
+.equipment-chip:nth-child(5)::before{
+  background-image: url("../../media/rezona_icon_ui_payment.png?v=20260825");
+}
+.equipment-chip:nth-child(6)::before{
+  background-image: url("../../media/rezona_icon_ui_accessible.png?v=20260825");
+}
+.equipment-chip:nth-child(7)::before{
+  background-image: url("../../media/rezona_icon_ui_air.png?v=20260825");
+}
+.equipment-chip:nth-child(8)::before{
+  background-image: url("../../media/rezona_icon_ui_monitor.png?v=20260825");
+}
+
+.menu-grid{
+  margin-top: 22px;
+}
+
+.menu-card{
+  padding: 0 18px 18px;
+}
+.menu-card-photo{
+  display: block;
+  width: calc(100% + 36px);
+  height: 132px;
+  margin: 0 -18px 15px;
+  object-fit: cover;
+}
+.menu-card h2{
+  margin-top: 0;
+}
+
+.price-table thead th:last-child{
+  background: linear-gradient(135deg, #ff8a00, #f26800);
+  color: #fff;
+} /* Store guide: practical information stays in one storefront and changes by tabs. */
+
+.store-quick-facts{
+  position: relative;
+  z-index: 4;
+  margin-top: -18px;
+}
+.store-quick-facts dl{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 13px 8px;
+  background: #fff;
+  border: 1px solid var(--rezona-border);
+  border-radius: 14px;
+  box-shadow: var(--rezona-shadow);
+}
+.store-quick-facts dl > div{
+  min-width: 0;
+  padding: 2px 18px;
+  text-align: center;
+}
+.store-quick-facts dl > div + div{
+  border-left: 1px solid var(--rezona-border);
+}
+.store-quick-facts dt{
+  color: var(--rezona-main);
+  font-size: 12px;
+  font-weight: 800;
+}
+.store-quick-facts dd{
+  margin: 2px 0 0;
+  font-family: var(--rezona-font-display);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.store-information-panel{
+  padding: 20px 0 46px;
+}
+
+.store-information-panel .room-card,
+.store-information-panel .menu-card{
+  box-shadow: 0 5px 16px rgba(20, 61, 65, 0.07);
+}
+.store-information-panel .room-grid,
+.store-information-panel .menu-grid{
+  gap: 14px;
+}
+.store-information-panel .equipment-grid{
+  margin-top: 14px;
+}
+.store-information-panel .access-route{
+  margin-bottom: 0;
+}
+
+
+.home-campaign-section{
+  background-color: #f5fbfa;
+  background-image:
+    radial-gradient(circle, rgba(0, 158, 153, 0.12) 0 3px, transparent 3.5px),
+    radial-gradient(circle, rgba(255, 190, 0, 0.13) 0 3px, transparent 3.5px);
+  background-size:
+    88px 78px,
+    112px 104px;
+  background-position:
+    12px 9px,
+    54px 42px;
+}
+
+@media (max-width: 560px) {
+  .store-quick-facts{
+    margin-top: 0;
+  }
+  .store-quick-facts dl{
+    grid-template-columns: 1fr;
+    border-radius: 0;
+    border-inline: 0;
+  }
+  .store-quick-facts dl > div{
+    padding: 8px;
+  }
+  .store-quick-facts dl > div + div{
+    border-left: 0;
+    border-top: 1px solid var(--rezona-border);
+  }
+  .store-quick-facts dd{
+    font-size: 13px;
+  }
+
+  .store-information-panel{
+    padding: 14px 0 34px;
+  }
+}
+
+
+
+
+.store-panel-price .price-summary{
+  margin: 0 0 20px;
+} /* Shared frame, with enough visual identity for each store-information page. */
+
+.store-panel-price .price-summary{
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  padding: 19px 22px;
+  border: 2px solid rgba(255, 122, 0, 0.26);
+  background: linear-gradient(115deg, #fff, #fff8ec);
+}
+.store-panel-price .price-summary::before{
+  content: "";
+  width: 54px;
+  height: 54px;
+  background: url("../../media/rezona_icon_deco_drink.svg?v=20260825") center/contain no-repeat;
+  grid-row: 1/3;
+}
+.store-panel-price .price-summary strong{
+  font-size: 25px;
+}
+.store-panel-price .price-summary small{
+  grid-column: 2/4;
+}
+.menu-drinkbar-card{
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px 22px;
+  background: linear-gradient(110deg, #fff, #eefcfb);
+}
+.menu-drinkbar-card img{
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+.menu-drinkbar-card h2{
+  margin: 0 0 3px;
+  color: var(--rezona-main);
+}
+.menu-drinkbar-card p{
+  margin: 0;
+  color: var(--rezona-muted);
+}
+.menu-drinkbar-card strong{
+  color: var(--rezona-accent);
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.equipment-grid span{
+  position: relative;
+  padding-left: 48px;
+  text-align: left;
+}
+.equipment-grid span::before{
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 27px;
+  height: 27px;
+  transform: translateY(-50%);
+  background: center/contain no-repeat;
+}
+.equipment-grid span:nth-child(1)::before{
+  background-image: url("../../media/rezona_icon_ui_wifi.png?v=20260825");
+}
+.equipment-grid span:nth-child(2)::before{
+  background-image: url("../../media/rezona_icon_ui_charger.png?v=20260825");
+}
+.equipment-grid span:nth-child(3)::before{
+  background-image: url("../../media/rezona_icon_ui_drink.png?v=20260825");
+}
+.equipment-grid span:nth-child(4)::before{
+  background-image: url("../../media/rezona_icon_ui_blanket.png?v=20260825");
+}
+.equipment-grid span:nth-child(5)::before{
+  background-image: url("../../media/rezona_icon_ui_payment.png?v=20260825");
+}
+.equipment-grid span:nth-child(6)::before{
+  background-image: url("../../media/rezona_icon_ui_accessible.png?v=20260825");
+}
+.equipment-grid span:nth-child(7)::before{
+  background-image: url("../../media/rezona_icon_ui_air.png?v=20260825");
+}
+.equipment-grid span:nth-child(8)::before{
+  background-image: url("../../media/rezona_icon_ui_phone.png?v=20260825");
+} /* 2026-08-16 official-page visual refresh. Content and data remain unchanged. */
+
+.store-quick-facts > .container{
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+.home-campaign-section,
+.home-news-section{
+  background-color: transparent;
+  background-image: none;
+}
+
+.section-head{
+  position: relative;
+}
+
+.home-campaign-section .section-head::after,
+.home-news-section .section-head::after{
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, var(--rezona-accent) 0 3px, transparent 3.5px) 0 0/12px 12px;
+}
+
+.home-news-section{
+  padding-top: 20px;
+}
+
+.news-page .news-articles{
+  max-width: 930px;
+}
+@media (max-width: 560px) {
+  .store-quick-facts{
+    margin-top: 0;
+  }
+  .store-quick-facts > .container{
+    padding: 0;
+    border-radius: 0;
+    border-inline: 0;
+  }
+
+}
+@media (max-width: 860px) {
+  .store-panel-price .price-summary{
+    grid-template-columns: 54px 1fr;
+  }
+  .store-panel-price .price-summary strong{
+    grid-column: 2;
+  }
+  .store-panel-price .price-summary small{
+    grid-column: 2;
+  }
+  .menu-drinkbar-card{
+    grid-template-columns: 54px 1fr;
+  }
+  .menu-drinkbar-card strong{
+    grid-column: 2;
+  }
+}
+@media (max-width: 560px) {
+  .store-panel-price .price-summary{
+    padding: 15px;
+    grid-template-columns: 46px 1fr;
+  }
+  .store-panel-price .price-summary::before{
+    width: 42px;
+    height: 42px;
+  }
+  .store-panel-price .price-summary strong{
+    font-size: 21px;
+  }
+  .menu-drinkbar-card{
+    grid-template-columns: 44px 1fr;
+    padding: 15px;
+  }
+  .menu-drinkbar-card img{
+    width: 42px;
+    height: 42px;
+  }
+  .menu-drinkbar-card strong{
+    font-size: 17px;
+  }
+  .price-table th,
+  .price-table td{
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+  .price-table strong{
+    font-size: 15px;
+  }
+} /* 2026-08-16 attached-reference refinement.
+   Presentation only: published wording, prices and campaign data are untouched. */
+
+.store-information-panel{
+  background-color: #fbfefd;
+  background-image:
+    radial-gradient(circle, rgba(0, 158, 153, 0.105) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 152, 0, 0.1) 0 2px, transparent 2.5px);
+  background-size:
+    96px 88px,
+    128px 116px;
+}
+
+.rezona-rooms-page{
+  overflow-x: hidden;
+}
+
+html:has(.rezona-rooms-page){
+  overflow-x: hidden;
+}
+
+/* Room cards: photographic half + concise information half, 2 x 2. */
+
+.store-panel-rooms .room-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.store-panel-rooms .room-card{
+  display: grid;
+  grid-template-columns: 45% 55%;
+  grid-template-rows: auto auto 1fr;
+  min-height: 224px;
+  height: 224px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #bddfdd;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.store-panel-rooms .room-card > img{
+  grid-column: 1;
+  grid-row: 1/4;
+  width: 100%;
+  height: 100%;
+  min-height: 224px;
+  object-fit: cover;
+}
+
+.store-panel-rooms .room-card > h2{
+  grid-column: 2;
+  margin: 0;
+  padding: 12px 18px 5px;
+}
+
+.store-panel-rooms .room-card > dl{
+  grid-column: 2;
+  margin: 0;
+  padding: 0 18px;
+}
+
+.store-panel-rooms .room-card > dl > div{
+  display: block;
+  padding: 8px 0;
+  border-top: 1px solid #e3efee;
+}
+
+.store-panel-rooms .room-card dt{
+  color: var(--rezona-main);
+  font-weight: 800;
+}
+
+.store-panel-rooms .room-card dd{
+  margin: 2px 0 0;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.store-panel-rooms .room-card > p{
+  display: -webkit-box;
+  grid-column: 2;
+  margin: 0;
+  padding: 7px 18px 12px;
+  overflow: hidden;
+  color: var(--rezona-muted);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.store-panel-rooms .room-card{
+  box-shadow: 0 8px 20px rgba(20, 61, 65, 0.07);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.store-panel-rooms .room-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(20, 61, 65, 0.12);
+}
+
+.store-panel-rooms .room-card > h2{
+  position: relative;
+  padding-bottom: 10px;
+  line-height: 1.35;
+}
+
+.store-panel-rooms .room-card > h2::after{
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  left: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rezona-main), transparent);
+}
+
+.store-panel-rooms .room-spec-list{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.store-panel-rooms .room-spec-list > div,
+.store-panel-rooms .room-card > dl > div{
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 0;
+  border-top: 0;
+}
+
+.store-panel-rooms .room-spec-list dt{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.store-panel-rooms .room-spec-list dt::before{
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: center/contain no-repeat;
+}
+
+.store-panel-rooms .room-spec-list > div[data-room-spec="capacity"] dt::before{
+  background-image: url("../../media/rezona_icon_ui_person.png?v=20260825");
+}
+
+.store-panel-rooms .room-spec-list > div[data-room-spec="equipment"] dt::before{
+  background-image: url("../../media/rezona_icon_ui_monitor.png?v=20260825");
+}
+
+.store-panel-rooms .room-spec-list dd{
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.store-panel-rooms .room-card-2 > img{
+  object-position: 55% center;
+}
+
+.store-panel-rooms .room-card-3 > img{
+  object-position: center;
+}
+
+.store-panel-rooms .room-card-4 > img{
+  object-position: 55% center;
+}
+
+.store-panel-rooms .room-section-intro,
+.store-panel-rooms .room-service-intro{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.store-panel-rooms .room-section-intro{
+  margin: 0 auto 18px;
+}
+
+.store-panel-rooms .room-service-intro{
+  margin: 34px auto 14px;
+}
+
+.store-panel-rooms .room-section-intro h2,
+.store-panel-rooms .room-service-intro h2{
+  margin: 0;
+  color: #25343b;
+  line-height: 1.35;
+}
+
+.store-panel-rooms .room-service-intro .content-section-title{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.store-panel-rooms .room-section-intro p,
+.store-panel-rooms .room-service-intro p{
+  margin: 7px 0 0;
+  color: var(--rezona-muted);
+  line-height: 1.7;
+}
+
+.store-panel-rooms .room-card > h2{
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.store-panel-rooms .room-card > h2::before{
+  display: none;
+}
+
+.store-panel-rooms .room-card > dl > div{
+  display: block;
+  min-height: 0;
+}
+
+.store-panel-rooms .room-card dt{
+  display: inline-flex;
+  width: max-content;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--rezona-main);
+  color: #fff;
+  line-height: 1.25;
+}
+
+.store-panel-rooms .room-card dd{
+  display: block;
+}
+
+.store-panel-rooms .room-card dd{
+  padding-top: 2px;
+}
+
+
+
+
+
+
+
+
+
+.store-panel-rooms .equipment-chip{
+  min-height: 112px;
+  grid-template-columns: 1fr;
+  grid-template-rows: 45px auto;
+  gap: 8px;
+  padding: 15px 12px;
+  border: 1px solid #c9e4e2;
+  border-radius: 12px;
+  background: #fff;
+  color: #25343b;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(20, 61, 65, 0.06);
+}
+
+.store-panel-rooms .equipment-chip::before{
+  width: 42px;
+  height: 42px;
+  margin: auto;
+}
+
+.store-panel-rooms .equipment-chip{
+  position: relative;
+  isolation: isolate;
+}
+
+.store-panel-rooms .equipment-chip::after{
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(145deg, #fff, #f4fbfa);
+  opacity: 0.9;
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="wifi"]::before{
+  background-image: url("../../media/rezona_icon_ui_wifi.png?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="charger"]::before{
+  background-image: url("../../media/rezona_icon_deco_charge.svg?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="drink"]::before{
+  background-image: url("../../media/rezona_icon_deco_drink.svg?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="blanket"]::before{
+  background-image: url("../../media/rezona_icon_ui_blanket.png?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="payment"]::before{
+  background-image: url("../../media/rezona_icon_ui_payment.png?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="accessible"]::before{
+  background-image: url("../../media/rezona_icon_ui_accessible.png?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="air"]::before{
+  background-image: url("../../media/rezona_icon_ui_air.png?v=20260825");
+}
+
+.store-panel-rooms .equipment-chip[data-equipment-kind="phone"]::before{
+  background-image: url("../../media/rezona_icon_ui_phone.png?v=20260825");
+}
+
+.store-panel-rooms .facility-note{
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  margin: 20px 0 0;
+  padding: 13px 22px 13px 60px;
+  border: 1px solid #f2cd76;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #fff9df, #fffdf6);
+  color: #39484d;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.store-panel-rooms .facility-note::before{
+  content: "!";
+  position: absolute;
+  left: 22px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 2px solid #f0a100;
+  border-radius: 50%;
+  color: #f0a100;
+  font-weight: 900;
+}
+@media (max-width: 620px) {
+  .store-panel-rooms .room-card{
+    height: auto;
+    min-height: 0;
+  }
+
+  .store-panel-rooms .room-card > img{
+    min-height: 190px;
+  }
+
+  .store-panel-rooms .facility-note{
+    min-height: 0;
+    padding: 12px 14px 12px 48px;
+  }
+
+  .store-panel-rooms .facility-note::before{
+    left: 14px;
+  }
+} /* Menu: one photographic recommendation followed by four compact categories. */
+
+.rezona-menu-page{
+  overflow-x: hidden;
+}
+
+html:has(.rezona-menu-page){
+  overflow-x: hidden;
+}
+
+.store-panel-menu .menu-feature{
+  grid-template-columns: minmax(300px, 38%) 1fr;
+  min-height: 250px;
+  height: 250px;
+  margin-bottom: 20px;
+  border: 1px solid #c6e2df;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 9px 24px rgba(20, 61, 65, 0.1);
+}
+
+.store-panel-menu .menu-feature img{
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.store-panel-menu .menu-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.store-panel-menu .menu-card{
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.store-panel-menu .menu-card-photo{
+  grid-column: 1;
+  grid-row: 1/3;
+  width: 132px;
+  height: 100%;
+  min-height: 220px;
+  margin: 0;
+  object-fit: cover;
+}
+
+.store-panel-menu .menu-card h2{
+  grid-column: 2;
+  margin: 0;
+  padding: 16px 16px 10px;
+  border-bottom: 1px solid #deebea;
+}
+
+.store-panel-menu .menu-card h2::before{
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  vertical-align: -5px;
+  background: center/contain no-repeat;
+}
+
+.store-panel-menu .menu-card:nth-child(1) h2::before,
+.store-panel-menu .menu-card:nth-child(2) h2::before{
+  background-image: url("../../media/rezona_icon_deco_cutlery.svg?v=20260825");
+}
+
+.store-panel-menu .menu-card:nth-child(3) h2::before{
+  background-image: url("../../media/rezona_icon_deco_dessert.svg?v=20260825");
+}
+
+.store-panel-menu .menu-card:nth-child(4) h2::before{
+  background-image: url("../../media/rezona_icon_deco_drink.svg?v=20260825");
+}
+
+.store-panel-menu .menu-card ul{
+  grid-column: 2;
+  margin: 0;
+  padding: 0 16px 10px;
+  list-style: none;
+}
+
+.store-panel-menu .menu-card li{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 45px;
+  border-bottom: 1px solid #e6eeee;
+  font-size: 13px;
+}
+
+.store-panel-menu .menu-card li:last-child{
+  border-bottom: 0;
+}
+
+.store-panel-menu .menu-card b{
+  color: var(--rezona-main);
+  white-space: nowrap;
+}
+
+.store-panel-menu .menu-drinkbar-card{
+  margin-top: 18px;
+  border-color: #b9dcda;
+  background: linear-gradient(105deg, #fff 0%, #f3fffd 62%, #ddf7f3 100%);
+}
+
+.store-panel-menu .menu-feature-copy{
+  position: relative;
+  z-index: 1;
+  padding: 27px 30px;
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    rgba(255, 255, 255, 0.95) 78%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+.store-panel-menu .menu-feature-copy h2{
+  color: #1f3036;
+  line-height: 1.25;
+}
+
+.store-panel-menu .menu-feature-copy strong{
+  color: var(--rezona-main);
+}
+
+.store-panel-menu .menu-feature-copy > span{
+  background: var(--rezona-orange-gradient);
+}
+
+.store-panel-menu .menu-feature img{
+  height: 250px;
+  object-position: center;
+}
+
+.store-panel-menu .menu-grid{
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.store-panel-menu .menu-category-card{
+  display: block;
+  min-height: 273px;
+  height: 273px;
+  padding: 16px;
+  border: 1px solid #c9e4e2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 18px rgba(20, 61, 65, 0.06);
+}
+
+.store-panel-menu .menu-category-card-1{
+  border-color: #f2c69d;
+  background: linear-gradient(145deg, #fff, #fffaf4);
+}
+
+.store-panel-menu .menu-category-card-2{
+  background: linear-gradient(145deg, #fff, #f4fcfb);
+}
+
+.store-panel-menu .menu-category-card-3{
+  border-color: #efd8a0;
+  background: linear-gradient(145deg, #fff, #fffbef);
+}
+
+.store-panel-menu .menu-category-card-4{
+  border-color: #b9dedd;
+  background: linear-gradient(145deg, #fff, #f2fbfd);
+}
+
+.store-panel-menu .menu-category-card > .menu-card-photo{
+  display: none;
+}
+
+.store-panel-menu .menu-category-card h2{
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 10px;
+  padding: 0 0 10px;
+  border-bottom: 1px dotted #9ebbbb;
+  color: #25343b;
+  line-height: 1.2;
+}
+
+.store-panel-menu .menu-category-card h2::before{
+  width: 27px;
+  height: 27px;
+  margin-right: 9px;
+  vertical-align: 0;
+}
+
+.store-panel-menu .menu-category-card ul{
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row{
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e3eeee;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row:last-child{
+  border-bottom: 0;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row::before{
+  content: "";
+  width: 58px;
+  height: 48px;
+  border-radius: 8px;
+  background-image: var(--menu-item-image);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="2"]::before{
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="3"]::before{
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row span{
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.store-panel-menu .menu-drinkbar-card{
+  grid-template-columns: 62px minmax(0, 1fr) auto 230px;
+  gap: 15px;
+  min-height: 116px;
+  height: 116px;
+  overflow: hidden;
+  padding: 0 0 0 21px;
+}
+
+.store-panel-menu .menu-drinkbar-card > img:not(.menu-drinkbar-photo){
+  width: 54px;
+  height: 54px;
+}
+
+.store-panel-menu .menu-drinkbar-card > div{
+  padding: 18px 0;
+}
+
+.store-panel-menu .menu-drinkbar-card > strong{
+  padding-right: 4px;
+  color: var(--rezona-main);
+  font-size: 22px;
+}
+
+.store-panel-menu .menu-drinkbar-photo{
+  display: block;
+  width: 230px;
+  height: 116px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.store-panel-menu .menu-guidance-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.store-panel-menu .menu-guidance-card{
+  position: relative;
+  min-height: 92px;
+  padding: 16px 18px 16px 63px;
+  border: 1px solid #d3e7e5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(20, 61, 65, 0.05);
+}
+
+.store-panel-menu .menu-guidance-card::before{
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 30px;
+  height: 30px;
+  background: center/contain no-repeat;
+}
+
+.store-panel-menu .menu-guidance-card-1::before{
+  background-image: url("../../media/rezona_icon_deco_time.svg?v=20260825");
+}
+
+.store-panel-menu .menu-guidance-card-2::before{
+  background-image: url("../../media/rezona_icon_deco_cutlery.svg?v=20260825");
+}
+
+.store-panel-menu .menu-guidance-card ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-panel-menu .menu-guidance-card li{
+  color: var(--rezona-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.store-panel-menu .menu-guidance-card li::before{
+  content: "•";
+  margin-right: 5px;
+  color: var(--rezona-main);
+  font-weight: 800;
+} /* Price: drink option first, followed by three equally styled rate blocks. */
+
+.store-panel-price .price-summary{
+  margin-bottom: 18px;
+  border-radius: 14px;
+}
+
+.store-panel-price .price-block{
+  margin-top: 15px;
+  padding: 18px;
+  border: 1px solid #bedfdd;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(20, 61, 65, 0.07);
+}
+
+.store-panel-price .price-block > h2{
+  margin: 0 0 13px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #dcebea;
+  color: var(--rezona-main);
+}
+
+.store-panel-price .price-block > h2 small{
+  margin-left: auto;
+  color: var(--rezona-muted);
+  font-family: var(--rezona-font-body);
+}
+
+.store-panel-price .price-block > .table-wrap{
+  margin: 0;
+  border: 1px solid #d7e7e5;
+  border-radius: 10px;
+}
+
+
+
+.store-panel-price .price-table{
+  table-layout: fixed;
+}
+
+.store-panel-price .price-table thead th{
+  background: var(--rezona-main);
+  color: #fff;
+}
+
+.store-panel-price .price-table thead th:first-child{
+  background: #edf4f3;
+  color: #25343b;
+}
+
+.store-panel-price .price-table thead th:last-child{
+  background: linear-gradient(135deg, #ff8a00, #f26800);
+}
+
+.store-panel-rooms > .section .equipment-grid{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.store-panel-rooms > .section .equipment-grid + .note-list{
+  margin-top: 20px;
+}
+
+.store-panel-rooms > .section .room-grid + h2{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 34px 0 8px !important;
+}
+
+.store-panel-price .note-list,
+.store-panel-menu .note-list,
+.store-panel-rooms > .section .note-list{
+  max-width: 100%;
+  margin-top: 22px;
+  border: 1px solid #f0d99b;
+  border-radius: 13px;
+  background: #fff9df;
+  line-height: 1.8;
+} /* Campaign cards follow the reference rhythm while preserving all live/ended entries. */
+@media (max-width: 860px){
+  .store-panel-rooms .room-card{
+    grid-template-columns: 42% 58%;
+  }
+
+  
+
+  .store-panel-menu .menu-card{
+    grid-template-columns: 112px 1fr;
+  }
+
+  .store-panel-menu .menu-card-photo{
+    width: 112px;
+  }
+}
+@media (max-width: 620px) {
+  .store-panel-rooms .room-grid,
+  .store-panel-menu .menu-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .store-panel-rooms .room-card{
+    grid-template-columns: 43% 57%;
+    min-height: 218px;
+  }
+
+  .store-panel-rooms .room-card > img{
+    min-height: 218px;
+  }
+
+  .store-panel-rooms .room-card > h2{
+    padding: 13px 12px 5px;
+    letter-spacing: -0.04em;
+  }
+
+  .store-panel-rooms .room-card > dl{
+    padding: 0 12px;
+  }
+  .store-panel-rooms .room-card > p{
+    padding: 7px 12px 13px;
+  }
+
+  .store-panel-rooms .room-card > h2::after{
+    right: 12px;
+    left: 12px;
+  }
+
+  .store-panel-rooms .room-spec-list{
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .store-panel-rooms .room-spec-list > div{
+    padding: 4px 0;
+  }
+
+  .store-panel-rooms .room-spec-list > div[data-room-spec="equipment"]{
+    display: none;
+  }
+
+  .store-panel-rooms .room-spec-list dd{
+    font-size: 11px;
+  }
+
+  
+
+  
+
+  .store-panel-rooms .equipment-chip{
+    min-height: 94px;
+    padding: 11px 8px;
+    font-size: 12px;
+  }
+
+  .store-panel-menu .menu-feature{
+    grid-template-columns: 1fr;
+    min-height: 0;
+    height: auto;
+  }
+
+  .store-panel-menu .menu-feature-copy{
+    padding: 20px;
+  }
+
+  .store-panel-menu .menu-feature img{
+    min-height: 0;
+    height: 190px;
+  }
+
+  .store-panel-menu .menu-card{
+    grid-template-columns: 96px 1fr;
+  }
+
+  .store-panel-menu .menu-card-photo{
+    width: 96px;
+    min-height: 205px;
+  }
+
+  .store-panel-menu .menu-card h2{
+    padding: 13px 12px 8px;
+  }
+
+  .store-panel-menu .menu-card ul{
+    padding: 0 12px 8px;
+  }
+  .store-panel-menu .menu-card li{
+    font-size: 12px;
+  }
+
+  .store-panel-menu .menu-category-card{
+    height: auto;
+    min-height: 0;
+    padding: 13px;
+  }
+
+  .store-panel-menu .menu-category-card h2{
+    min-height: 28px;
+    margin-bottom: 7px;
+    padding: 0 0 8px;
+  }
+
+  .store-panel-menu .menu-category-card .menu-item-row{
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 58px;
+  }
+
+  .store-panel-menu .menu-category-card .menu-item-row::before{
+    width: 52px;
+    height: 43px;
+  }
+
+  .store-panel-menu .menu-drinkbar-card{
+    grid-template-columns: 52px 1fr;
+    gap: 10px;
+    height: auto;
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .store-panel-menu .menu-drinkbar-card > img:not(.menu-drinkbar-photo){
+    width: 46px;
+    height: 46px;
+  }
+
+  .store-panel-menu .menu-drinkbar-card > div{
+    padding: 0;
+  }
+
+  .store-panel-menu .menu-drinkbar-card > strong{
+    grid-column: 2;
+    padding: 0;
+    font-size: 19px;
+  }
+
+  .store-panel-menu .menu-drinkbar-photo{
+    grid-column: 1/3;
+    width: 100%;
+    height: 114px;
+    border-radius: 8px;
+  }
+
+  .store-panel-menu .menu-guidance-grid{
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .store-panel-menu .menu-guidance-card{
+    min-height: 0;
+    padding: 14px 14px 14px 55px;
+  }
+
+  .store-panel-menu .menu-guidance-card::before{
+    top: 15px;
+    left: 15px;
+    width: 27px;
+    height: 27px;
+  }
+
+  
+
+  .store-panel-price .price-block{
+    padding: 12px;
+  }
+
+  .store-panel-rooms > .section .equipment-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+} /* Final storefront rhythm: feature cards and editorial previews. */
+
+.home-feature-section{
+  background-color: #fbfefd;
+  background-image:
+    radial-gradient(circle, rgba(0, 158, 153, 0.1) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 152, 0, 0.1) 0 2px, transparent 2.5px);
+  background-size:
+    96px 88px,
+    128px 116px;
+}
+
+.section-head-centered{
+  justify-content: center;
+  text-align: center;
+}
+
+.home-feature-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-feature-card{
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #c2e1df;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 61, 65, 0.07);
+}
+
+.home-feature-card > img{
+  display: block;
+  width: 100%;
+  height: 126px;
+  object-fit: cover;
+}
+
+.home-feature-card > div{
+  padding: 14px 15px 17px;
+}
+
+.home-feature-card h3{
+  margin: 0 0 6px;
+  color: #173138;
+  line-height: 1.4;
+}
+
+.home-feature-card p{
+  margin: 0;
+  color: var(--rezona-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.home-feature-card-icon{
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: linear-gradient(150deg, #fff, #edfbf9);
+}
+
+.home-feature-card-icon > img{
+  width: 74px;
+  height: 74px;
+  margin: 20px auto 0;
+  object-fit: contain;
+}
+
+.home-feature-card-icon > div{
+  padding-top: 8px;
+}
+
+ /* Keep every official subpage hero on the same visual contract. */
+@media (max-width: 860px){
+  .home-feature-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .home-feature-grid{
+    gap: 10px;
+  }
+  .home-feature-card > img{
+    height: 104px;
+  }
+  .home-feature-card > div{
+    padding: 12px;
+  }
+  .home-feature-card p{
+    font-size: 11px;
+  }
+  .home-feature-card-icon > img{
+    width: 58px;
+    height: 58px;
+    margin-top: 14px;
+  }
+} /* ===========================================================
+   お知らせ一覧: 店舗案内と同じ写真ヒーロー＋販促導線の構成
+   =========================================================== */
+
+body[data-page-slug="rezona_home"].rezona-news-page main{
+  overflow-x: hidden;
+  background-color: #fff;
+  background-image:
+    radial-gradient(circle at 4% 31%, rgba(0, 158, 153, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 96% 46%, rgba(255, 114, 0, 0.25) 0 2px, transparent 3px);
+  background-size:
+    112px 128px,
+    136px 118px;
+}
+
+.rezona-news-page .news-page-section{
+  padding: 0 0 28px;
+  background: transparent;
+}
+
+.rezona-news-page .news-page-intro{
+  margin-top: 14px;
+}
+
+.rezona-news-page .news-articles{
+  max-width: none;
+  gap: 0;
+  border: 1px solid #bededc;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(20, 61, 65, 0.07);
+  overflow: hidden;
+}
+
+.rezona-news-page .news-category-equipment{
+  background: linear-gradient(135deg, #10aebb, #00a6a0);
+  color: #fff;
+}
+.rezona-news-page .news-category-campaign{
+  background: var(--rezona-orange-gradient);
+  color: #fff;
+}
+.rezona-news-page .news-category-price{
+  background: linear-gradient(135deg, #00bcab, #00958e);
+  color: #fff;
+}
+
+.rezona-news-page .news-category-notice{
+  background: linear-gradient(135deg, #ffb800, #f28a00);
+  color: #fff;
+}
+
+
+ /* トップとお知らせ一覧で同じ記事行を使う。 */
+.news-category-equipment{
+  background: linear-gradient(135deg, #10aebb, #00a6a0);
+  color: #fff;
+}
+.news-category-campaign{
+  background: var(--rezona-orange-gradient);
+  color: #fff;
+}
+.news-category-price{
+  background: linear-gradient(135deg, #00bcab, #00958e);
+  color: #fff;
+}
+
+.news-category-notice{
+  background: linear-gradient(135deg, #ffb800, #f28a00);
+  color: #fff;
+}
+
+.news-related-section{
+  margin-top: 24px;
+  padding: 0 0 26px;
+  background: transparent;
+}
+
+.news-quick-guide{
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 170px;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  border: 1px solid #bededc;
+  border-radius: 16px;
+  background: linear-gradient(118deg, #fff 0 72%, #fff4cb 100%);
+  box-shadow: 0 7px 20px rgba(20, 61, 65, 0.07);
+}
+
+.news-chat-guide-copy{
+  min-width: 0;
+}
+
+.news-quick-guide h2{
+  margin: 0;
+  padding: 17px 20px 12px;
+  border-bottom: 1px solid #dbeceb;
+}
+
+.news-quick-guide h2::before{
+  content: "?";
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  margin-right: 9px;
+  place-items: center;
+  border: 2px solid var(--rezona-main);
+  border-radius: 50%;
+  color: var(--rezona-main);
+  line-height: 1;
+  vertical-align: 1px;
+}
+
+.news-chat-guide-content{
+  padding: 15px 20px;
+}
+
+.news-chat-guide-content h3{
+  margin: 0 0 7px;
+  color: var(--rezona-ink);
+}
+
+.news-chat-guide-content p{
+  margin: 0;
+  color: inherit;
+  line-height: 1.65;
+}
+
+.news-faq-mascot{
+  position: absolute;
+  right: 35px;
+  bottom: -34px;
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border: 7px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  filter: drop-shadow(0 7px 12px rgba(0, 135, 130, 0.15));
+}
+@media (max-width: 860px) {
+  .rezona-news-page .news-page-intro{
+    width: calc(100% - 40px);
+  }
+  .rezona-news-page .news-articles{
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 560px) {
+  .rezona-news-page .news-page-intro{
+    width: calc(100% - 24px);
+    margin-top: 10px;
+  }
+
+  .rezona-news-page .news-articles{
+    width: calc(100% - 24px);
+    border-radius: 12px;
+  }
+  .news-related-section{
+    margin-top: 20px;
+    padding-bottom: 22px;
+  }
+  .news-quick-guide{
+    height: 190px;
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+  .news-quick-guide h2{
+    padding: 14px;
+  }
+  .news-chat-guide-content{
+    padding: 12px 14px;
+  }
+  .news-chat-guide-content p{
+    max-width: 220px;
+    line-height: 1.55;
+  }
+  .news-faq-mascot{
+    right: -10px;
+    bottom: -20px;
+    width: 120px;
+    height: 120px;
+    border-width: 5px;
+  }
+} /* ===========================================================
+   キャンペーン一覧: 店舗サイトの販促ページとして統一
+   =========================================================== */
+
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) main{
+  overflow-x: hidden;
+  background-color: #fff;
+  background-image:
+    radial-gradient(circle at 8% 6%, rgba(0, 158, 153, 0.2) 0 2px, transparent 3px),
+    radial-gradient(circle at 18% 12%, rgba(255, 114, 0, 0.25) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 20%, rgba(255, 196, 42, 0.32) 0 2px, transparent 3px);
+  background-size:
+    74px 92px,
+    108px 124px,
+    128px 112px;
+}
+
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) main > .campaign-section{
+  padding: 20px 0 24px;
+  background: transparent;
+}
+
+.rezona-campaign-page.campaign-list-page:not(.rezona-campaign-detail-page)
+  main
+  > .campaign-section-2{
+  margin-top: -18px;
+}
+
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .section-head{
+  position: relative;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .section-head h2{
+  line-height: 1.08;
+}
+.rezona-campaign-page.campaign-list-page:not(.rezona-campaign-detail-page)
+  .section-head
+  h2::before{
+  width: 22px;
+  height: 22px;
+}
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .section-head p{
+  line-height: 1.4;
+}
+
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .section.soft{
+  margin-top: 0;
+  background: linear-gradient(135deg, rgba(234, 244, 243, 0.92), rgba(247, 251, 250, 0.96));
+  border-radius: 24px 24px 0 0;
+}
+.rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .campaign-status{
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 7px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(65, 79, 84, 0.88);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+body[data-page-slug="rezona_home"].campaign-list-page #page-counter{
+  display: none;
+}
+@media (max-width: 560px) {
+  .rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .section-head{
+    align-items: flex-start;
+  }
+  .rezona-campaign-page.campaign-page:not(.rezona-campaign-detail-page) .section.soft{
+    border-radius: 16px 16px 0 0;
+  }
+} /* ===========================================================
+   キャンペーン詳細: 共通ヒーロー＋概要＋縦型詳細
+   =========================================================== */
+
+.rezona-campaign-detail-page main{
+  background-color: #fff;
+  background-image:
+    radial-gradient(circle at 8% 5%, rgba(0, 158, 153, 0.16) 0 2px, transparent 3px),
+    radial-gradient(circle at 21% 17%, rgba(255, 114, 0, 0.18) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 13%, rgba(255, 190, 0, 0.22) 0 2px, transparent 3px);
+  background-size:
+    88px 104px,
+    126px 118px,
+    146px 138px;
+}
+
+.rezona-campaign-detail-page main > .section{
+  background: transparent;
+}
+
+/* キャンペーン詳細の本文と区切り線は、カードの幅をそのまま使う。
+   共通の読み幅（--rez-doc-measure）だと、行もラインもカードの途中で切れる。 */
+.rezona-campaign-detail-page .content-card .campaign-copy{
+  max-width: none;
+}
+
+.rezona-campaign-detail-page .campaign-start-date{
+  width: max-content;
+  margin: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #e2f4f2;
+  color: var(--rezona-main);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rezona-campaign-detail-page .campaign-start-date span{
+  padding: 0;
+  background: transparent;
+}
+.rezona-campaign-detail-page .campaign-start-date time{
+  font-weight: 800;
+}
+.rezona-campaign-detail-page .campaign-detail-row{
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 58px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid #d7e7e5;
+}
+.rezona-campaign-detail-page .campaign-detail-row h2{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--rezona-main);
+  line-height: 1.4;
+}
+.rezona-campaign-detail-page .campaign-detail-row h2::before{
+  content: "";
+  width: 25px;
+  height: 25px;
+  flex: none;
+  background: url("../../media/rezona_icon_deco_campaign.svg?v=20260825") center/contain no-repeat;
+}
+.rezona-campaign-detail-page .campaign-detail-row--music h2::before{
+  background-image: url("../../media/rezona_icon_deco_news.svg?v=20260825");
+}
+.rezona-campaign-detail-page .campaign-detail-row--microphone h2::before{
+  background-image: url("../../media/rezona_icon_deco_room.svg?v=20260825");
+}
+.rezona-campaign-detail-page .campaign-detail-row--caution h2::before{
+  background-image: url("../../media/rezona_icon_deco_caution.svg?v=20260825");
+}
+.rezona-campaign-detail-page .campaign-detail-row--calendar h2::before{
+  background-image: url("../../media/rezona_icon_deco_time.svg?v=20260825");
+}
+.rezona-campaign-detail-page .campaign-detail-row--gift h2::before{
+  background-image: url("../../media/rezona_icon_deco_campaign.svg?v=20260825");
+}
+.rezona-campaign-detail-page .campaign-detail-row--people h2::before{
+  background-image: url("../../media/rezona_icon_deco_access.svg?v=20260825");
+}
+.rezona-campaign-detail-page .campaign-detail-row p,
+.rezona-campaign-detail-page .campaign-detail-row ul{
+  margin: 0;
+  color: #40525b;
+  line-height: 1.55;
+}
+.rezona-campaign-detail-page .campaign-detail-row ul{
+  padding-left: 1.2em;
+}
+.rezona-campaign-detail-page .campaign-detail-row li + li{
+  margin-top: 1px;
+}
+
+
+.rezona-campaign-detail-page .campaign-apply{
+  margin: 12px 0 2px;
+  text-align: center;
+}
+.rezona-campaign-detail-page .campaign-apply .button{
+  min-width: 240px;
+  background: var(--rezona-orange-gradient);
+  box-shadow: var(--rezona-orange-shadow);
+}
+
+.rezona-campaign-detail-page .campaign-related-section{
+  padding: 18px 0 28px;
+}
+.rezona-campaign-detail-page .campaign-related-section .section-head{
+  align-items: center;
+  margin-bottom: 10px;
+}
+.rezona-campaign-detail-page .campaign-related-section .section-head h2::before{
+  content: "";
+  width: 25px;
+  height: 25px;
+  background: url("../../media/rezona_icon_deco_campaign.svg?v=20260825") center/contain no-repeat;
+}
+.campaign-related-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body[data-page-slug="rezona_home"].rezona-campaign-detail-page #page-counter{
+  display: none;
+}
+@media (max-width: 860px) {
+  .rezona-campaign-detail-page .campaign-detail-row{
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .campaign-related-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .rezona-campaign-detail-page .campaign-detail-row{
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 10px 0;
+  }
+  .rezona-campaign-detail-page .campaign-related-section{
+    padding: 16px 0 24px;
+  }
+  .rezona-campaign-detail-page .campaign-related-section .section-head{
+    align-items: flex-start;
+  }
+  .campaign-related-grid{
+    grid-template-columns: 1fr;
+  }
+} /* Do not vary the page hero by content type: price, rooms, menu, campaigns,
+   news and access all use the shared REZONA heading treatment. */ /* Pricing page: compact, three-column rate cards inspired by the store price guide.
+   The table data remains in its original table markup; these rules only arrange it. */
+
+body[data-page-slug="rezona_home"].rezona-price-page{
+  overflow-x: hidden;
+}
+
+html:has(body[data-page-slug="rezona_home"].rezona-price-page){
+  overflow-x: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body[data-page-slug="rezona_home"].rezona-price-page main > .price-page-section{
+  padding: 26px 0 30px;
+}
+
+body[data-page-slug="rezona_home"].rezona-price-page .price-overview{
+  width: min(var(--rezona-container), calc(100% - 48px));
+}
+
+.store-panel-price .price-summary{
+  grid-template-columns: 72px minmax(0, 1fr) minmax(230px, 0.8fr);
+  gap: 8px 20px;
+  min-height: 116px;
+  padding: 20px 24px;
+  border: 1px solid #c9e4e1;
+  background: linear-gradient(104deg, #fff 0%, #f5fffd 64%, #fff8eb 100%);
+  box-shadow: 0 8px 22px rgba(20, 61, 65, 0.07);
+}
+
+.store-panel-price .price-summary::before{
+  width: 60px;
+  height: 60px;
+  grid-row: 1/3;
+}
+
+.store-panel-price .price-summary::before{
+  grid-row: 1/4;
+}
+
+.store-panel-price .price-summary > strong{
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  color: var(--rezona-main);
+  font-size: 24px;
+}
+
+.store-panel-price .price-summary > span{
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  color: #263941;
+  font-family: var(--rezona-font-display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.store-panel-price .price-summary > small{
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+  color: var(--rezona-muted);
+  font-size: 12px;
+}
+
+.store-panel-price .price-summary-option{
+  grid-column: 3;
+  grid-row: 1/4;
+  align-self: center;
+  min-width: 0;
+  padding-left: 20px;
+  border-left: 1px solid #d3e7e4;
+}
+
+.store-panel-price .price-summary-option p{
+  margin: 0 0 7px;
+  color: #263941;
+  font-family: var(--rezona-font-display);
+  font-weight: 800;
+}
+
+.store-panel-price .price-summary-option p small{
+  color: var(--rezona-muted);
+  font-family: var(--rezona-font-body);
+  font-weight: 500;
+}
+
+.store-panel-price .price-summary-option dl{
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.store-panel-price .price-summary-option dl > div{
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.45;
+}
+
+.store-panel-price .price-summary-option dt{
+  color: var(--rezona-main);
+  font-weight: 800;
+}
+
+.store-panel-price .price-summary-option dd{
+  margin: 0;
+  color: #263941;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.store-panel-price .price-block{
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 178px;
+  align-items: stretch;
+  gap: 18px;
+  min-height: 184px;
+  height: 184px;
+  margin-top: 16px;
+  padding: 14px;
+  border-color: #c4e1df;
+  box-shadow: 0 7px 20px rgba(20, 61, 65, 0.06);
+}
+
+.store-panel-price .price-rate-label{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.store-panel-price .price-rate-label > img{
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  margin-bottom: 7px;
+}
+
+.store-panel-price .price-rate-label h2{
+  margin: 0;
+  color: var(--rezona-main);
+  line-height: 1.25;
+}
+
+.store-panel-price .price-rate-label p{
+  margin: 5px 0 3px;
+  color: #31434a;
+  font-family: var(--rezona-font-display);
+}
+
+.store-panel-price .price-rate-label small{
+  color: var(--rezona-muted);
+  line-height: 1.5;
+}
+
+.store-panel-price .price-day .price-rate-label h2{
+  color: #f06f00;
+}
+
+.store-panel-price .price-block > .table-wrap{
+  align-self: center;
+  width: 100%;
+  border-color: #d1e3e1;
+  border-radius: 9px;
+}
+
+.store-panel-price .price-table th,
+.store-panel-price .price-table td{
+  padding: 7px 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.store-panel-price .price-table tbody th{
+  text-align: center;
+  background: #f3f8f7;
+  color: #263941;
+  font-family: var(--rezona-font-display);
+  font-weight: 800;
+}
+
+.store-panel-price .price-table strong{
+  font-size: 17px;
+}
+
+
+
+.store-panel-price .price-information-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.store-panel-price .price-information-card{
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #c7e1df;
+  border-radius: 12px;
+  background: linear-gradient(130deg, #f6fffe, #fff);
+  box-shadow: 0 6px 17px rgba(20, 61, 65, 0.05);
+}
+
+.store-panel-price .price-information-card:last-child{
+  background: linear-gradient(130deg, #fffdf7, #fff);
+}
+
+.price-information-heading{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.price-information-heading img{
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.price-information-heading h2{
+  margin: 0;
+  color: var(--rezona-main);
+}
+
+.store-panel-price .price-information-card ul{
+  margin: 0;
+  padding-left: 18px;
+  color: #43545b;
+  font-size: 12px;
+  line-height: 1.85;
+}
+@media (max-width: 860px) {
+  body[data-page-slug="rezona_home"].rezona-price-page .price-overview{
+    width: min(100% - 40px, var(--rezona-container));
+  }
+
+  .store-panel-price .price-summary{
+    grid-template-columns: 58px minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .store-panel-price .price-summary::before{
+    width: 52px;
+    height: 52px;
+  }
+
+  .store-panel-price .price-summary > span,
+  .store-panel-price .price-summary > small{
+    grid-column: 2;
+  }
+
+  .store-panel-price .price-summary-option{
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: 4px;
+    padding: 12px 0 0;
+    border-top: 1px solid #d3e7e4;
+    border-left: 0;
+  }
+
+  .store-panel-price .price-block{
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .store-panel-price .price-free .price-table th,
+  .store-panel-price .price-free .price-table td{
+    padding: 5px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 620px) {
+  
+
+  
+
+  body[data-page-slug="rezona_home"].rezona-price-page .price-overview{
+    width: calc(100% - 24px);
+  }
+
+  body[data-page-slug="rezona_home"].rezona-price-page main > .price-page-section{
+    padding: 22px 0 26px;
+  }
+
+  .store-panel-price .price-summary{
+    grid-template-columns: 48px minmax(0, 1fr);
+    min-height: 0;
+    padding: 15px;
+  }
+
+  .store-panel-price .price-summary::before{
+    width: 44px;
+    height: 44px;
+  }
+
+  .store-panel-price .price-summary strong{
+    font-size: 20px;
+  }
+  .store-panel-price .price-summary span{
+    font-size: 14px;
+  }
+
+  .store-panel-price .price-summary-option dl > div{
+    display: block;
+  }
+  .store-panel-price .price-summary-option dd{
+    margin-top: 1px;
+    white-space: normal;
+  }
+
+  .store-panel-price .price-block{
+    grid-template-columns: 1fr;
+    gap: 8px;
+    height: auto;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .store-panel-price .price-rate-label{
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    align-items: center;
+    justify-content: start;
+    padding: 1px 2px;
+    text-align: left;
+  }
+
+  .store-panel-price .price-rate-label > img{
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    grid-row: 1/3;
+  }
+  .store-panel-price .price-rate-label p{
+    margin: 0;
+  }
+  .store-panel-price .price-rate-label small{
+    grid-column: 3;
+    grid-row: 1/3;
+    text-align: right;
+  }
+
+  .store-panel-price .price-table th,
+  .store-panel-price .price-table td{
+    padding: 8px 3px;
+    font-size: 11px;
+  }
+  .store-panel-price .price-table strong{
+    font-size: 14px;
+  }
+
+  .store-panel-price .price-information-grid{
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-top: 17px;
+  }
+
+  .store-panel-price .price-information-card{
+    padding: 15px;
+  }
+} /* Mobile density: keep the storefront information compact without hiding it. */
+
+.home-campaign-section .section-head::after,
+.home-news-section .section-head::after{
+  content: none;
+}
+@media (max-width: 620px) {
+  /* Room cards retain their image and essential capacity note in a compact 70% height. */
+
+  .store-panel-rooms .room-grid{
+    gap: 10px;
+  }
+
+  .store-panel-rooms .room-card{
+    grid-template-columns: 43% 57%;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 154px;
+    height: 154px;
+  }
+
+  .store-panel-rooms .room-card > img{
+    min-height: 154px;
+  }
+
+  .store-panel-rooms .room-card > h2{
+    padding: 8px 11px 2px;
+    line-height: 1.25;
+  }
+
+  .store-panel-rooms .room-card > h2::after{
+    right: 11px;
+    left: 11px;
+  }
+
+  .store-panel-rooms .room-card > dl{
+    padding: 0 11px;
+  }
+
+  .store-panel-rooms .room-spec-list > div{
+    padding: 2px 0;
+  }
+
+  .store-panel-rooms .room-spec-list dt{
+    font-size: 10px;
+  }
+
+  .store-panel-rooms .room-spec-list dd{
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .store-panel-rooms .room-card > p{
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 3px 11px 8px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  } 
+  .store-panel-rooms > .section .equipment-grid{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .store-panel-rooms .equipment-chip{
+    min-height: 76px;
+    padding: 7px 3px;
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .store-panel-rooms .equipment-chip::before{
+    width: 30px;
+    height: 30px;
+  } /* Icon, rate name, time and unit are deliberately kept on one line. */
+
+  .store-panel-price .price-rate-label{
+    grid-template-columns: 34px max-content max-content minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    column-gap: 7px;
+    min-height: 36px;
+    padding: 1px 0;
+    white-space: nowrap;
+  }
+
+  .store-panel-price .price-rate-label > img{
+    grid-column: 1;
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+  }
+
+  .store-panel-price .price-rate-label h2{
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .store-panel-price .price-rate-label p{
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .store-panel-price .price-rate-label small{
+    grid-column: 4;
+    grid-row: 1;
+    text-align: right;
+    line-height: 1.2;
+  }
+} /* Shared content-frame normalization.
+   Price and rooms establish the reference density: the remaining store pages
+   use the same readable line length, gutters and text hierarchy. */
+
+.rezona-home-page .home-feature-card p,
+.store-panel-menu .menu-item-row,
+.store-panel-access .access-facts,
+.store-panel-access .access-route{
+  line-height: 1.7;
+} /* Storefront composition. Home-only layout rules live here to avoid reopening old overrides. */
+
+.rezona-home-page{
+  overflow-x: hidden;
+  background: #fff;
+}
+
+.rezona-home-page .store-quick-facts{
+  position: relative;
+  z-index: 5;
+  margin: -30px 0 0;
+}
+
+.rezona-home-page .store-quick-facts dl{
+  min-height: 68px;
+  padding: 5px 12px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(20, 61, 65, 0.09);
+}
+
+.rezona-home-page .store-quick-facts dl > div{
+  position: relative;
+  padding: 3px 18px 3px 58px;
+  text-align: left;
+}
+
+.rezona-home-page .store-quick-facts dl > div::before{
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  background: center/contain no-repeat;
+}
+
+.rezona-home-page .store-quick-facts dl > div:nth-child(1)::before{
+  background-image: url("../../media/rezona_icon_deco_time.svg?v=20260825");
+}
+
+.rezona-home-page .store-quick-facts dl > div:nth-child(2)::before{
+  background-image: url("../../media/rezona_icon_deco_access.svg?v=20260825");
+}
+
+.rezona-home-page .store-quick-facts dl > div:nth-child(3)::before{
+  background-image: url("../../media/rezona_icon_ui_wifi.png?v=20260825");
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .section.home-feature-section{
+  background: #fff;
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .home-feature-section .section-head{
+  margin-bottom: 8px;
+}
+
+.rezona-home-page .home-feature-grid{
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+
+.rezona-home-page .home-feature-card{
+  display: grid;
+  grid-template-rows: 88px 92px;
+  height: 180px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(20, 61, 65, 0.07);
+}
+
+.rezona-home-page .home-feature-card > img{
+  width: 100%;
+  height: 88px;
+  margin: 0;
+  object-fit: cover;
+}
+
+.rezona-home-page .home-feature-card > div{
+  min-height: 0;
+  padding: 9px 12px;
+}
+
+.rezona-home-page .home-feature-card p{
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rezona-home-page .home-feature-card-icon{
+  place-items: stretch;
+  text-align: left;
+  background: #fff;
+}
+
+.rezona-home-page .home-feature-card-icon > img{
+  width: 100%;
+  height: 88px;
+  padding: 16px;
+  object-fit: contain;
+  background: linear-gradient(145deg, #effbf8, #fff7dc);
+}
+
+.rezona-home-page .home-feature-card-icon > div{
+  padding: 9px 12px;
+}
+
+
+
+
+
+body[data-page-slug="rezona_home"].rezona-home-page .section.home-campaign-section{
+  position: relative;
+  background: #f2fbf9;
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .home-campaign-section .section-head{
+  margin-bottom: 8px;
+}
+
+.rezona-home-page .home-campaign-section::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50% 50% 0 0/45% 45% 0 0;
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .section.home-news-section{
+  background: #fff;
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .section-head{
+  margin-bottom: 6px;
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .section-head{
+  height: 29px;
+}
+
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .home-news-all{
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.rezona-home-page .home-feature-section .section-head h2,
+.rezona-home-page .home-campaign-section .section-head h2,
+.rezona-home-page .home-news-section .section-head h2{
+  line-height: 1.2;
+}
+
+.rezona-home-page .home-feature-section .section-head h2::before,
+.rezona-home-page .home-campaign-section .section-head h2::before,
+.rezona-home-page .home-news-section .section-head h2::before{
+  width: 24px;
+  height: 24px;
+} /* 最終表示順で料金・ルーム・メニュー・アクセスを調整する */
+@media (min-width: 861px){
+  .store-panel-price .price-summary{
+    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .store-panel-price .price-summary-option{
+    width: 100%;
+  }
+}
+
+.store-panel-price .price-table tbody th{
+  color: #20323d;
+}
+
+.store-panel-rooms .room-spec-list > div{
+  display: block;
+  width: max-content;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4781a;
+  color: #fff;
+}
+
+.store-panel-rooms .room-card > dl > div{
+  display: block;
+  width: max-content;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4781a;
+  color: #fff;
+}
+
+.store-panel-rooms .room-spec-list dt{
+  color: #fff;
+}
+
+.store-panel-rooms .room-card > dl > dt{
+  color: #fff;
+}
+
+.store-panel-rooms .room-spec-list dd{
+  margin: 2px 0 0;
+  color: #fff;
+}
+
+.store-panel-rooms .room-card > dl > dd{
+  margin: 2px 0 0;
+  color: #fff;
+}
+
+.store-panel-rooms .facility-note::before{
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: url("../../media/rezona_icon_deco_info.svg?v=20260825") center/contain no-repeat;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row::before{
+  background-size: cover;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="2"]::before{
+  background-position: center;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row[data-menu-item="3"]::before{
+  background-position: center;
+}
+
+.store-panel-access .access-route-cards li:not(:last-child)::after{
+  content: ">";
+}
+@media (max-width: 960px) {
+  .rezona-home-page .home-campaign-section,
+  .rezona-home-page .home-news-section{
+    padding-block: 44px;
+  }
+}
+@media (max-width: 560px) {
+  .rezona-home-page .store-quick-facts{
+    margin: 0;
+  }
+  .rezona-home-page .store-quick-facts dl{
+    border-radius: 0;
+  }
+
+  .rezona-home-page .store-quick-facts dl > div{
+    padding-left: 58px;
+  }
+  .rezona-home-page .store-quick-facts dl > div::before{
+    left: 16px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .rezona-home-page .home-feature-section{
+    padding: 40px 0 48px;
+  }
+  .rezona-home-page .home-feature-grid{
+    gap: 10px;
+  }
+
+  .rezona-home-page .home-feature-card{
+    height: auto;
+    grid-template-rows: 104px minmax(112px, 1fr);
+  }
+  .rezona-home-page .home-feature-card > img,
+  .rezona-home-page .home-feature-card-icon > img{
+    height: 104px;
+  }
+
+  .rezona-home-page .home-campaign-section,
+  .rezona-home-page .home-news-section{
+    padding: 26px 0;
+  }
+} /* 2026-08-18 page compositions aligned to the shared REZONA contract. */
+
+.rezona-home-page .home-feature-card,
+.rezona-home-page .home-feature-card-icon{
+  grid-template-rows: 104px minmax(104px, 1fr);
+  height: 208px;
+}
+
+.rezona-home-page .home-feature-card > img,
+.rezona-home-page .home-feature-card-icon > img{
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+}
+
+.rezona-home-page .home-feature-card-icon > img{
+  padding: 19px;
+  object-fit: contain;
+  background: linear-gradient(135deg, #effbf8, #fff5cf);
+}
+
+.rezona-home-page .home-feature-section{
+  background: linear-gradient(180deg, #fff, #f4fbfa);
+}
+
+.rezona-home-page .home-campaign-section{
+  background: linear-gradient(135deg, #fff8e5, #fff2dc);
+}
+
+.store-panel-price .price-overview{
+  display: grid;
+  gap: var(--rezona-gap-card);
+}
+
+.store-panel-price .price-block{
+  min-height: 184px;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr) minmax(180px, 24%);
+  gap: var(--rezona-gap-card);
+  border-radius: var(--rezona-radius-lg);
+}
+
+.store-panel-price .price-summary{
+  width: 100%;
+  margin-inline: auto;
+  border-radius: var(--rezona-radius-lg);
+}
+
+.store-panel-rooms .room-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.store-panel-rooms .room-card{
+  display: grid;
+  min-height: 224px;
+  grid-template-columns: 45% 55%;
+  grid-template-rows: 1fr;
+}
+
+.store-panel-rooms .room-card > img{
+  width: 100%;
+  height: 100%;
+  min-height: 224px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.store-panel-rooms .room-card > div{
+  padding: 18px;
+}
+
+.store-panel-rooms .room-spec-list,
+.store-panel-rooms .room-card > dl{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.store-panel-rooms .room-spec-list > div,
+.store-panel-rooms .room-card > dl > div{
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff2e5;
+  color: #c65d00;
+}
+
+.store-panel-rooms .room-spec-list dt,
+.store-panel-rooms .room-spec-list dd,
+.store-panel-rooms .room-card > dl dt,
+.store-panel-rooms .room-card > dl dd{
+  display: inline;
+  margin: 0;
+  color: inherit;
+}
+
+.store-panel-rooms .equipment-grid{
+  align-items: stretch;
+}
+.store-panel-rooms .equipment-chip{
+  height: 100%;
+  min-height: 132px;
+}
+
+.store-panel-menu .menu-feature{
+  min-height: 250px;
+  grid-template-columns: 45% 55%;
+}
+.store-panel-menu .menu-feature-copy{
+  padding: 22px 26px;
+}
+
+.store-panel-menu .menu-category-card{
+  height: 100%;
+  min-height: 310px;
+  padding: 0 18px 16px;
+}
+
+.store-panel-menu .menu-item-row{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+}
+.store-panel-menu .menu-item-row b{
+  justify-self: end;
+  text-align: right;
+}
+
+
+.store-panel-menu .facility-note{
+  box-shadow: none;
+  background: #fffdf6;
+}
+
+
+
+
+
+
+
+
+
+
+
+.rezona-campaign-detail-page .campaign-related-section{
+  padding-top: 14px;
+}
+
+.store-panel-access .access-grid{
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: var(--rezona-gap-card);
+}
+.store-panel-access .access-map{
+  box-shadow: var(--rezona-shadow);
+}
+
+.store-panel-access .access-route-cards{
+  align-items: stretch;
+  gap: var(--rezona-gap-card);
+}
+.store-panel-access .access-route-cards > li{
+  height: 100%;
+}
+
+
+@media (max-width: 860px) {
+  .store-panel-price .price-block{
+    grid-template-columns: 1fr;
+  }
+  .store-panel-rooms .room-grid{
+    grid-template-columns: 1fr;
+  }
+  .store-panel-access .access-grid{
+    grid-template-columns: 1fr;
+  }
+  
+}
+@media (max-width: 560px) {
+  .store-panel-rooms .room-card{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  .store-panel-rooms .room-card > img{
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16/9;
+  }
+  .store-panel-menu .menu-feature{
+    grid-template-columns: 1fr;
+  }
+  
+  
+  
+  
+} /* Lower-page shell wins over legacy page-specific hero and container sizes. */ /* Editorial page rhythm: reserve framed cards for actions, not every fact. */
+
+.store-panel-price .price-block{
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(90deg, #f1fbfa, #fff);
+  padding: 28px 0;
+  border-top: 1px solid #b9dfdb;
+}
+
+.store-panel-price .price-block:nth-of-type(even){
+  background: linear-gradient(90deg, #fff7e4, #fff);
+}
+
+.store-panel-rooms .room-card{
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border-top: 1px solid #c8e2df;
+}
+
+.store-panel-rooms .room-card > div{
+  background: #fff;
+}
+.store-panel-rooms .equipment-chip{
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border-bottom: 1px solid #d6e9e6;
+}
+
+.store-panel-menu .menu-category-card{
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.store-panel-menu .menu-item-row{
+  border-top: 1px solid #cde3e0;
+}
+
+/* Final HERO system: the storefront is expressive; every inner page is a calm, shared entry band. */
+/* Photo-first HERO reset: content sits in a compact information card, never a page-sized shape. */
+/* HERO visual direction: one soft sound-wave panel joins the copy to a full-bleed photo. */
+/* Final HERO composition: a photograph with one restrained information card. */
+/* Final content-card geometry: preserve every existing datum without clipping. */
+
+.store-panel-rooms .room-card{
+  display: grid;
+  grid-template-columns: 45% minmax(0, 55%);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-height: 224px;
+  overflow: hidden;
+}
+
+.store-panel-rooms .room-card > img{
+  grid-column: 1;
+  grid-row: 1 / -1;
+  min-width: 0;
+  height: 100%;
+  min-height: 224px;
+  object-fit: cover;
+}
+
+.store-panel-rooms .room-card h2{
+  grid-column: 2;
+  min-width: 0;
+  margin: 17px 18px 7px;
+  overflow-wrap: anywhere;
+}
+
+.store-panel-rooms .room-card dl{
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 18px;
+}
+
+.store-panel-rooms .room-card dl > div{
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff2e5;
+  color: #c65d00;
+}
+
+.store-panel-rooms .room-card dl dt,
+.store-panel-rooms .room-card dl dd{
+  display: inline;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.store-panel-rooms .room-card p{
+  grid-column: 2;
+  min-width: 0;
+  margin: 8px 18px 14px;
+  overflow-wrap: anywhere;
+}
+
+.store-panel-menu .menu-category-card{
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.store-panel-menu .menu-category-card h2{
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 11px;
+  border-bottom: 1px solid #9ecbc7;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 16px;
+  min-height: 0;
+  padding: 14px 0;
+  border-top: 0;
+  border-bottom: 1px solid #cde3e0;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row::before{
+  display: none;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row span{
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row b{
+  align-self: center;
+  justify-self: end;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row:last-child{
+  border-bottom: 0;
+}
+@media (max-width: 560px) {
+  .store-panel-rooms .room-card{
+    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(48px, 1fr);
+    min-height: 200px;
+  }
+  .store-panel-rooms .room-card > img{
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    aspect-ratio: auto;
+  }
+  .store-panel-rooms .room-card h2{
+    margin: 13px 12px 6px;
+  }
+  .store-panel-rooms .room-card dl{
+    gap: 5px;
+    margin: 0 12px;
+  }
+  .store-panel-rooms .room-card dl > div{
+    padding: 4px 7px;
+  }
+  .store-panel-rooms .room-card p{
+    margin: 7px 12px 12px;
+    line-height: 1.55;
+  }
+  .store-panel-menu .menu-category-card .menu-item-row{
+    gap: 12px;
+    padding: 12px 0;
+  }
+}
+
+.rezona-home-page .home-campaign-all a,
+.rezona-home-page .home-news-all a{
+  font-size: 14px;
+}
+@media (min-width: 861px) {
+  .rezona-home-page .home-news-section .home-news-all{
+    font-size: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .rezona-home-page .home-campaign-all a,
+  .rezona-home-page .home-news-all a{
+    font-size: 13px;
+  }
+} /* ============================================================
+   店舗トップのヒーロー
+   見出し帯（rezona_design_system.css）と同じ視覚言語を使う。
+   写真を全面に敷き、左から濃い青緑をかけ、文字は写真の上に直接置く。
+   トップだけ背が高く文字が大きい。カードで文字を囲まない。
+   ============================================================ */
+
+.shop-hero{
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 440px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.shop-hero > img{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  clip-path: none;
+}
+
+.shop-hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(255, 255, 255, 0.96) 36%,
+    rgba(255, 255, 255, 0.74) 52%,
+    rgba(255, 255, 255, 0.18) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.shop-hero::after{
+  content: none;
+}
+
+.shop-hero-inner{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 440px;
+  align-items: center;
+}
+
+.shop-hero-copy{
+  width: min(620px, 100%);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hero-station-badge{
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e7f8f5;
+  color: var(--rezona-main);
+  font-family: var(--rezona-font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.shop-hero h1{
+  margin: 0;
+  color: var(--rezona-main);
+  font-family: var(--rezona-font-display);
+  font-size: clamp(36px, 4.2vw, 58px);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: 0.03em;
+  text-shadow: none;
+}
+
+.hero-title-line{
+  display: block;
+  white-space: nowrap;
+}
+
+.shop-lead{
+  max-width: 520px;
+  margin: 16px 0 24px;
+  color: #243940;
+  font-family: var(--rezona-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.hero-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions > a{
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-family: var(--rezona-font-display);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+} /* 主導線は青緑、次点はオレンジ。ガイドライン §6 のとおり、
+   オレンジの矢印はこのオレンジボタンの中だけで使う。 */
+
+.hero-actions > .button{
+  background: var(--rezona-main);
+  color: #fff;
+}
+
+.hero-action-price,
+.hero-action-price:link,
+.hero-action-price:visited,
+.hero-action-price:hover,
+.hero-action-price:focus{
+  background: var(--rezona-orange-gradient);
+  color: #fff;
+  box-shadow: var(--rezona-orange-shadow);
+}
+@media (max-width: 860px) {
+  .shop-hero,
+  .shop-hero-inner{
+    min-height: 380px;
+  }
+
+  .shop-hero > img{
+    object-position: 66% center;
+  }
+
+  .shop-hero h1{
+    font-size: clamp(32px, 5.2vw, 44px);
+  }
+}
+@media (max-width: 560px) {
+  .shop-hero,
+  .shop-hero-inner{
+    min-height: 330px;
+  }
+
+  .shop-hero > img{
+    object-position: 64% center;
+  }
+
+  .shop-hero::before{
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.92) 54%,
+      rgba(255, 255, 255, 0.3) 78%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  .shop-hero-copy{
+    width: 100%;
+  }
+
+  .hero-station-badge{
+    margin-bottom: 11px;
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+
+  .shop-hero h1{
+    font-size: clamp(22px, 6.2vw, 28px);
+  }
+
+  .hero-title-line{
+    white-space: normal;
+  }
+
+  .shop-lead{
+    margin: 12px 0 18px;
+    font-size: 14px;
+  }
+
+  .hero-actions > a{
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+} /* --- ページ見出し帯の写真だけをページごとに差し替える -------------
+   文字が焼き込まれたバナー画像（キャンペーン告知画像など）は、
+   見出しの文字と重なって読めなくなるため背景には使わない。 */
+
+.rezona-price-page .page-hero{
+  --rez-hero-photo: url("../../media/rezona_home_guide_price.webp?v=20260825");
+}
+
+.rezona-rooms-page .page-hero{
+  --rez-hero-photo: url("../../media/rezona_home_room_party.webp?v=20260825");
+}
+
+.rezona-menu-page .page-hero{
+  --rez-hero-photo: url("../../media/rezona_food_drink_spread_20260816.jpg?v=20260825");
+}
+
+.rezona-campaign-page .page-hero{
+  --rez-hero-photo: url("../../media/rezona_home_hero_room.webp?v=20260825");
+}
+
+.rezona-news-page .page-hero{
+  --rez-hero-photo: url("../../media/rezona_photo_store_exterior.webp?v=20260825");
+}
+
+.rezona-access-page .page-hero{
+  --rez-hero-photo: url("../../media/rezona_photo_store_exterior.webp?v=20260825");
+}
+
+/* 2026-08-20: 店舗案内のカード表示と配置を最終表示順で補正する。 */
+.rezona-home-page .store-quick-facts dl > div{
+  display: grid;
+  grid-template-columns: 30px minmax(0, 180px);
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 8px;
+  text-align: left;
+}
+
+.rezona-home-page .store-quick-facts dl > div::before{
+  position: static;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  transform: none;
+}
+
+.rezona-home-page .store-quick-facts dt{
+  grid-column: 2;
+}
+
+.rezona-home-page .store-quick-facts dd{
+  grid-column: 2;
+}
+
+.store-panel-price .price-block{
+  grid-template-columns: minmax(160px, 24%) minmax(0, 1fr);
+  height: auto;
+  min-height: 184px;
+  padding: 18px;
+  border: 1px solid #c4e1df;
+  border-radius: var(--rezona-radius-lg);
+  background: #fff;
+  box-shadow: var(--rezona-shadow);
+}
+
+.store-panel-price .price-block:nth-of-type(even){
+  background: #fff;
+}
+
+.store-panel-rooms .room-card{
+  overflow: hidden;
+  border: 1px solid #c8e2df;
+  border-radius: var(--rezona-radius-lg);
+  background: #fff;
+  box-shadow: var(--rezona-shadow);
+}
+
+.store-panel-rooms .room-card dl{
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+
+.store-panel-rooms .room-card dl > div{
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: max-content minmax(0, 1fr);
+  border-radius: 9px;
+}
+
+.store-panel-rooms .equipment-chip{
+  min-height: 112px;
+  overflow: hidden;
+  border: 1px solid #c9e4e2;
+  border-radius: var(--rezona-radius-lg);
+  background: #fff;
+  box-shadow: var(--rezona-shadow);
+}
+
+.store-panel-rooms .equipment-chip::after{
+  border-radius: inherit;
+}
+
+.store-panel-menu .menu-grid{
+  align-items: start;
+}
+
+.store-panel-menu .menu-category-card{
+  align-self: start;
+  height: auto;
+  min-height: 0;
+  padding: 16px;
+  border: 1px solid #c9e4e2;
+  border-radius: var(--rezona-radius-lg);
+  background: #fff;
+  box-shadow: var(--rezona-shadow);
+}
+
+.store-panel-menu .menu-category-card-1{
+  border-color: #f2c69d;
+  background: linear-gradient(145deg, #fff, #fffaf4);
+}
+
+.store-panel-menu .menu-category-card-2{
+  background: linear-gradient(145deg, #fff, #f4fcfb);
+}
+
+.store-panel-menu .menu-category-card-3{
+  border-color: #efd8a0;
+  background: linear-gradient(145deg, #fff, #fffbef);
+}
+
+.store-panel-menu .menu-category-card-4{
+  border-color: #b9dedd;
+  background: linear-gradient(145deg, #fff, #f2fbfd);
+}
+
+.store-panel-menu .menu-category-card h2{
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dotted #9ebbbb;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row{
+  grid-template-columns: 58px minmax(0, 1fr) max-content;
+  min-height: 64px;
+  padding: 6px 0;
+}
+
+.store-panel-menu .menu-category-card .menu-item-row::before{
+  display: block;
+}
+
+.rezona-news-page .news-page-intro{
+  margin-top: 18px;
+}
+
+.rezona-news-page .news-page-intro .news-index-heading{
+  margin: 18px 0 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.rezona-news-page .news-quick-guide{
+  height: auto;
+  min-height: 120px;
+}
+
+.rezona-news-page .news-chat-guide-content{
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.rezona-news-page .news-faq-mascot{
+  right: 28px;
+  bottom: -28px;
+  width: 145px;
+  height: 145px;
+}
+
+@media (max-width: 860px) {
+  .store-panel-price .price-block{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .rezona-home-page .store-quick-facts dl > div{
+    padding-inline: 8px;
+  }
+
+  .store-panel-price .price-block{
+    padding: 14px;
+  }
+
+  .store-panel-rooms .equipment-chip{
+    min-height: 76px;
+  }
+
+  .store-panel-menu .menu-category-card{
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .store-panel-menu .menu-category-card .menu-item-row{
+    grid-template-columns: 48px minmax(0, 1fr) max-content;
+  }
+
+  .store-panel-menu .menu-category-card .menu-item-row::before{
+    width: 48px;
+    height: 42px;
+  }
+
+  
+
+  
+
+  
+
+  
+
+  .rezona-news-page .news-quick-guide{
+    min-height: 110px;
+  }
+
+  .rezona-news-page .news-faq-mascot{
+    right: -4px;
+    bottom: -18px;
+    width: 110px;
+    height: 110px;
+  }
+}
+ /* ============================================================
+   トップの「キャンペーン一覧を見る」「お知らせ一覧を見る」
+   別ページへ遷移することが一目でわかるボタン表示にする。
+   ============================================================ */
+.home-campaign-all,
+.home-news-all{
+  text-align: right;
+}
+.rezona-home-page .home-campaign-all a,
+.rezona-home-page .home-news-all a,
+.home-campaign-all a,
+.home-news-all a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1px solid var(--rezona-main);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rezona-main);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.home-campaign-all a .ui-link-arrow,
+.home-news-all a .ui-link-arrow{
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.2 4.4 20.8 12l-7.6 7.6-1.6-1.6 4.9-4.9H3.2v-2.2h13.3l-4.9-4.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.2 4.4 20.8 12l-7.6 7.6-1.6-1.6 4.9-4.9H3.2v-2.2h13.3l-4.9-4.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .15s ease;
+}
+.home-campaign-all a:hover,
+.home-news-all a:hover,
+.home-campaign-all a:focus-visible,
+.home-news-all a:focus-visible{
+  background: var(--rezona-main);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 166, 160, .28);
+}
+.home-campaign-all a:hover .ui-link-arrow,
+.home-news-all a:hover .ui-link-arrow{
+  transform: translateX(3px);
+}
+@media (min-width: 861px){
+  .rezona-home-page .home-news-section .home-news-all a{
+    font-size: 14px;
+  }
+}
+@media (max-width: 560px){
+  .home-campaign-all,
+  .home-news-all{
+    width: 100%;
+    margin: 14px 0 0;
+  }
+  .rezona-home-page .home-campaign-all a,
+  .rezona-home-page .home-news-all a,
+  .home-campaign-all a,
+  .home-news-all a{
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+}
+ /* ============================================================
+   スマホのアクセスページ：周辺地図を全体表示する
+   固定高さ＋object-fit:cover で地図の上下が切れていたため、
+   860px以下では画像本来の比率（1672×941）で全体を表示する。
+   ============================================================ */
+@media (max-width: 860px){
+  .store-panel-access .access-map-card,
+  .store-panel-access .access-map{
+    height: auto;
+    min-height: 0;
+  }
+  .store-panel-access .access-map-card img,
+  .store-panel-access .access-map img{
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: 1672 / 941;
+    object-fit: contain;
+    background: #f2f8f7;
+  }
+  .store-panel-access .access-map-card figcaption{
+    min-height: 0;
+  }
+}
+ /* ============================================================
+   2026-08-27 スマホのお知らせ行
+   flex の折り返し任せで、日付・見出し・矢印の位置と行間が
+   PC版と揃わなかったため、明示的な2列グリッドにする。
+   左列＝日付＋カテゴリ／見出し、右列＝矢印（縦中央）。
+   ============================================================ */
+@media (max-width: 560px){
+  body[data-page-slug^="rezona_"] .home-news-row .ui-list-row{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 10px;
+    padding: 11px 12px;
+  }
+  body[data-page-slug^="rezona_"] .home-news-row .news-index-meta{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  body[data-page-slug^="rezona_"] .home-news-row .news-index-title{
+    grid-column: 1;
+    grid-row: 2;
+    line-height: 1.5;
+  }
+  body[data-page-slug^="rezona_"] .home-news-row .news-index-arrow{
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+}
+
+/* ============================================================
+   2026-08-27 スマホ表示の追加調整（トップページ）
+   ============================================================ */
+/* ヒーロー写真が途中で切れていた。
+   body[data-page-slug^="rezona_"] img { height: auto } が
+   .shop-hero > img { height: 100% } より詳細度が高く勝っており、
+   写真が本来の縦横比の高さ（約211px）までしか敷かれず、
+   その下がヒーローの白い余白として残っていた。 */
+body[data-page-slug^="rezona_"] .shop-hero > img{
+  height: 100%;
+}
+
+@media (max-width: 560px){
+  /* リード文が本文より大きく見えていたので落とす。 */
+  body[data-page-slug^="rezona_"] .shop-lead{
+    margin: 10px 0 16px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  /* ボタンの下に高さ指定ぶんの空きが残っていたので、内容なりの高さにする。 */
+  body[data-page-slug^="rezona_"] .shop-hero,
+  body[data-page-slug^="rezona_"] .shop-hero-inner{
+    min-height: 0;
+  }
+  body[data-page-slug^="rezona_"] .shop-hero-inner{
+    padding: 24px 0 26px;
+  }
+  body[data-page-slug^="rezona_"] .store-quick-facts{
+    margin-top: 0;
+    padding-top: 14px;
+  }
+}
+
+/* トップのお知らせを、お知らせ一覧と同じ「白い囲み＋行間の罫線」にする。 */
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .news-list{
+  border: 1px solid #bededc;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(20, 61, 65, 0.07);
+  overflow: hidden;
+}
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .news-list > li + li .home-news-row{
+  border-top: 1px solid #e3eeed;
+}
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .home-news-row{
+  border-bottom: 0;
+}
+body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .home-news-row .ui-list-row{
+  padding: 13px 16px;
+}
+
+/* スマホのヒーロー：白のかぶせは写真が見える程度に留める。 */
+@media (max-width: 560px){
+  body[data-page-slug^="rezona_"] .shop-hero::before{
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.86) 42%,
+      rgba(255, 255, 255, 0.42) 72%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+  }
+}
+
+@media (max-width: 560px){
+  /* 見出し帯に固定高さ29pxが入っており、スマホでは英字ラベルと見出しが
+     縦に積まれて高さが足りず、お知らせのカードに重なっていた。 */
+  body[data-page-slug="rezona_home"].rezona-home-page .home-news-section .section-head{
+    height: auto;
+  }
+  /* 一番下のボタンがレゾナくんチャットと重なるため、下に逃げ場をつくる。 */
+  body[data-page-slug="rezona_home"].rezona-home-page .home-news-section{
+    padding-bottom: 92px;
+  }
+}

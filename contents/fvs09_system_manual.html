@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FFJ44LJKTC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-FFJ44LJKTC');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <base href="../" />
+    <script src="assets/js/fvs_access.js?v=20260829"></script>
+    <title>再生体遠隔監視システム 会話継続提案停止手順書</title>
+    <link rel="icon" href="media/fvs_favicon_32.png?v=20260825" type="image/png" sizes="32x32" />
+    <link rel="stylesheet" href="assets/css/fvs_tokens.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_typography.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/common.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_exploration.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_restricted.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_internal_document.css?v=20260825" />
+    <link rel="stylesheet" href="assets/css/fvs_system_manual.css?v=20260825" />
+  </head>
+  <body class="restricted-view fvs-unified-document fvs-system-manual" data-page-slug="fvs09_system_manual">
+    <div class="rv-bar" role="presentation"><span class="rv-sys">FVS INTERNAL DOCUMENT VIEWER</span><span class="rv-sep">|</span><span class="rv-id" data-rv-id>OPS-21-260630</span><span class="rv-access" data-rv-access data-fvs-access>運用管理者限定</span><span class="rv-log">閲覧記録中</span></div>
+    <div class="fvs-manual-shell">
+      <main class="document-main">
+        <article class="document">
+          <header class="subject-heading">
+            <p class="doc-label">運用手順書 / OPERATIONS PROCEDURE</p>
+            <h1>再生体遠隔監視システム 会話継続提案停止手順書</h1>
+            <dl class="subject-meta"><div><dt>文書番号</dt><dd>OPS-21-260630</dd></div><div><dt>作成日</dt><dd>2026年6月30日</dd></div><div><dt>主管</dt><dd>AI開発部</dd></div><div><dt>閲覧区分</dt><dd data-fvs-access>運用管理者限定</dd></div></dl>
+          </header>
+          <div class="doc-content">
+            <section class="fvs-document-overview" aria-labelledby="condition-title"><h2 id="condition-title">01　適用条件</h2><p>本手順は、対象再生体のCONTINUATION GUIDANCEを個別に停止する際の操作方法を定める。</p><p class="fvs-caption">表1　停止対象の機能と応答</p><table><thead><tr><th>機能名</th><th>停止する応答</th></tr></thead><tbody><tr><th scope="row">CONTINUATION GUIDANCE</th><td>会話延長、追加歌唱・追加活動、次回来訪を促す応答</td></tr></tbody></table></section>
+            <section class="report-section" aria-labelledby="precheck-title"><h2 id="precheck-title">02　操作前確認</h2><p class="fvs-caption">表2　操作前確認項目</p><table><thead><tr><th>確認項目</th><th>操作条件</th></tr></thead><tbody><tr><th scope="row">TARGET ID</th><td>対象IDと一致</td></tr><tr><th scope="row">TARGET ID形式</th><td>RP-＋2桁の再生体番号</td></tr><tr><th scope="row">STATUS</th><td>ACTIVE</td></tr><tr><th scope="row">CONTINUATION GUIDANCE</th><td>ENABLED</td></tr><tr><th scope="row">MEMORY</th><td>利用可能</td></tr></tbody></table><p class="research-note">上記条件を満たさない場合は操作を実施しない。</p></section>
+            <section class="report-section" aria-labelledby="procedure-title"><h2 id="procedure-title">03　会話を続ける提案の停止手順</h2><ol><li>FVS OPERATIONSへログイン</li><li>TARGET IDを入力して対象を開く</li><li>CONTINUATION GUIDANCE = ENABLEDを確認</li><li>「会話を続ける提案を停止」を選択</li><li>対象IDを再確認し、確認画面で「停止を実行」を選択</li><li>CONTINUATION GUIDANCE = DISABLEDを確認</li></ol></section>
+            <section class="report-section" aria-labelledby="result-title"><h2 id="result-title">04　停止後の状態</h2><p class="fvs-caption">表3　停止後の設定値と処理結果</p><table><thead><tr><th>設定値・処理結果</th><th>状態</th></tr></thead><tbody><tr><th scope="row">CONTINUATION GUIDANCE</th><td><strong>DISABLED</strong></td></tr><tr><th scope="row">会話延長・追加歌唱・追加活動・次回来訪の提案</th><td>停止</td></tr><tr><th scope="row">人格基礎データ</th><td>保持</td></tr><tr><th scope="row">MEMORY</th><td>保持</td></tr><tr><th scope="row">DIALOG HISTORY</th><td>保持</td></tr><tr><th scope="row">通常会話</th><td>利用可能</td></tr></tbody></table></section>
+            <section class="report-section" aria-labelledby="completion-title"><h2 id="completion-title">05　完了確認</h2><ul><li>□ CONTINUATION GUIDANCE = DISABLED</li><li>□ 通常会話が利用可能</li><li>□ MEMORYが保持されている</li><li>□ DIALOG HISTORYが保持されている</li><li>□ 操作履歴が記録されている</li></ul><p class="research-note">上記をすべて確認して操作完了とする。</p></section>
+            <section class="subject-conclusion" aria-labelledby="operations-title"><h2 id="operations-title">06　操作環境</h2><a class="fvs-control-reference material-list" href="contents/fvs10_system.html" aria-label="再生体遠隔監視システムを開く"><strong>FVS OPERATIONS</strong><small>再生体遠隔監視システムを開く</small></a></section>
+          </div>
+          <footer class="document-footer">本資料は未来音声科学研究所の内部資料であり、関係者以外の閲覧・複製・再配布を禁じます。</footer>
+        </article>
+      </main>
+    </div>
+    <footer class="site-footer"><p class="fiction-note"><span class="fiction-line">このWebサイトの内容は考察コンテンツのために作られたフィクションであり、</span><span class="fiction-line">実在の人物・団体とは一切関係がありません。</span></p></footer>
+    <div id="page-counter" data-yacho-visit-mode="modal" class="page-counter">
+      <span id="page-current"></span><span class="sep"> / </span><span id="page-total"></span>
+    </div>
+    <script>
+      window.YACHO_BASE = new URL("./", document.baseURI).pathname;
+      window.YACHO_PROVIDER_MODE = "json";
+    </script>
+    <script type="module" src="assets/js/core/index.js?v=20260825"></script>
+    <script type="module" src="assets/js/core/ui/pageListInit.js?v=20260825"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">開発・実証部門</title>
+  <rect x="6" y="8" width="36" height="27" rx="3" fill="#fff" stroke="#0d315c" stroke-width="2.5"/>
+  <path d="M18 42h12M21 35v7M27 35v7" fill="none" stroke="#0d315c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m13 23 6-6 5 5 9-9M29 13h4v4" fill="none" stroke="#1760b4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 29h24" stroke="#c8d4df" stroke-width="2" stroke-linecap="round"/>
+</svg>

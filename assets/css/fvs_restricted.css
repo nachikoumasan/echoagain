@@ -1,0 +1,307 @@
+@charset "utf-8";
+/* fvs_restricted.css — 検索しないと到達できないFVS文書（限定公開／所内限定／機密）の暗色テーマ。
+   読み込み元: contents/fvs01_echo_subject.html, fvs02_subject_na0411.html,
+   fvs03_lpcd.html, fvs04_rp18_observation.html,
+   fvs06_tsugubito_plan.html, fvs07_rp01_creation.html,
+   fvs08_ethics_inquiry.html, fvs08_safety_request.html,
+   fvs09_system_manual.html。
+   前提: 各ページのCSSの最後に読み込み、body に restricted-view を付与する。
+   役割: 公開サイト（白地）と運用システム（FVS OPERATIONS）の中間層として、
+   「所内ビューアで閲覧している文書」という見え方を与える。 */
+
+:root {
+  --rv-bg: #06090c;
+  --rv-panel: #0c1218;
+  --rv-panel-2: #101922;
+  --rv-panel-3: #14202b;
+  --rv-line: #22323f;
+  --rv-line-strong: #2e4a5e;
+  --rv-text: #c2d1dc;
+  --rv-text-strong: #dfeaf2;
+  --rv-dim: #7e93a3;
+  --rv-dim-2: #6a7f8f;
+  --rv-head: #8ed2f0;
+  --rv-head-2: #6fb6d8;
+  --rv-accent: #3f9dc8;
+  --rv-warn: #d9913f;
+  --rv-mono: var(--fvs-font-mono, "Cascadia Mono", Consolas, monospace);
+}
+
+/* ============================================================
+   1. ビューアの外枠
+   ============================================================ */
+body.restricted-view{
+  --fiction-footer-bg: var(--rv-bg);
+  --fiction-footer-fg: #5d707e;
+  --fiction-footer-index-height: 62px;
+  margin: 0;
+  padding-top: 34px;
+  background: var(--rv-bg);
+  color: var(--rv-text);
+}
+body.restricted-view::before{
+  content: "";
+  position: fixed;
+  inset: 34px 0 auto 0;
+  height: 220px;
+  background: radial-gradient(120% 100% at 50% 0, #0e1c26 0, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.rv-bar{
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid #1b2a35;
+  background: #04070a;
+  color: var(--rv-dim);
+  font: 11px/1 var(--rv-mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rv-bar .rv-sys{
+  color: var(--rv-head-2);
+}
+.rv-bar .rv-sep{
+  color: #22333f;
+}
+.rv-bar .rv-id{
+  color: var(--rv-text-strong);
+}
+.rv-bar .rv-access{
+  padding: 3px 7px;
+  border: 1px solid #4a3a1c;
+  border-radius: 2px;
+  background: #1d1509;
+  color: var(--rv-warn);
+}
+.rv-bar .rv-log{
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+.rv-bar .rv-log::before{
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c0483f;
+  animation: rv-blink 2.4s steps(1, end) infinite;
+}
+@keyframes rv-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@media (max-width: 700px) {
+  .rv-bar .rv-sys,
+  .rv-bar .rv-sep{
+    display: none;
+  }
+}
+
+.restricted-view main,
+.restricted-view .document-main{
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   2. 文書カード共通
+   ============================================================ */
+.restricted-view .document{
+  position: relative;
+  border: 1px solid var(--rv-line-strong);
+  background: var(--rv-panel);
+  box-shadow:
+    0 0 0 1px #04080b,
+    0 18px 50px #000000a8;
+}
+.restricted-view .document::before{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2b6f8e, #17303e 60%, transparent);
+}
+
+/* 見出し・書誌 */
+.restricted-view .subject-heading,
+.restricted-view .doc-label,
+.restricted-view .subject-heading h1,
+.restricted-view .subject-meta,
+.restricted-view .subject-meta div,
+.restricted-view .subject-meta dt,
+.restricted-view .subject-meta dd,
+/* 本文ブロック */
+.restricted-view .report-section,
+.restricted-view .subject-conclusion,
+.restricted-view .usage-panel{
+  border-color: var(--rv-line);
+  background: var(--rv-panel-2);
+}
+.restricted-view .subject-conclusion{
+  background: var(--rv-panel-3);
+}
+.restricted-view .doc-content h2,
+.restricted-view .doc-content h3,
+.restricted-view .usage-panel h2,
+.restricted-view .doc-content .report-section > h2,
+.restricted-view .doc-content .subject-conclusion > h2,
+.restricted-view .doc-content .report-section > h2::first-letter,
+.restricted-view .doc-content .subject-conclusion > h2::first-letter{
+  color: var(--rv-head);
+}
+.restricted-view .psychology-record h3{
+  color: var(--rv-head-2);
+}
+
+.restricted-view .subject-conclusion p,
+.restricted-view .psychology-record p,
+.restricted-view p,
+.restricted-view li,
+.restricted-view dd{
+  color: var(--rv-text);
+}
+.restricted-view .research-note,
+.restricted-view .material-list small,
+.restricted-view figure figcaption{
+  color: var(--rv-dim);
+}
+
+.restricted-view .research-note{
+  border-top-color: var(--rv-line);
+}
+
+/* 構成ナビ（旧 doc-notice） */
+
+.restricted-view a{
+  color: var(--rv-accent);
+}
+.restricted-view a:hover{
+  color: #67c4ee;
+}
+
+/* 表 */
+.restricted-view .doc-content th,
+.restricted-view .doc-content td,
+.restricted-view .psychology-record th,
+.restricted-view .psychology-record td,
+.restricted-view .usage-table-panel th,
+.restricted-view .usage-table-panel td{
+  border-color: var(--rv-line);
+  color: var(--rv-text);
+}
+.restricted-view .doc-content th,
+.restricted-view .psychology-record th,
+.restricted-view .usage-table-panel thead th{
+  background: #16242f;
+  color: var(--rv-head-2);
+}
+.restricted-view .usage-table-panel tbody th{
+  background: #131f29;
+  color: var(--rv-text-strong);
+}
+.restricted-view .psychology-record{
+  border-color: var(--rv-line);
+  background: var(--rv-panel-2);
+}
+.restricted-view .psychology-record h3{
+  border-bottom-color: var(--rv-line);
+  background: #16242f;
+  color: var(--rv-head-2);
+}
+.restricted-view .psychology-record p{
+  border-top-color: var(--rv-line);
+}
+
+/* 発話・ヒアリング */
+
+/* 所見（左罫） */
+
+/* 主要数値 */
+
+/* 関連資料 */
+.restricted-view .material-list > div,
+.restricted-view .material-list a{
+  border-color: var(--rv-line-strong);
+  background: #0e1720;
+  color: var(--rv-text);
+}
+.restricted-view .material-list a:hover{
+  border-color: var(--rv-accent);
+  background: #12212c;
+}
+.restricted-view .material-list > div > span,
+.restricted-view .material-list a > span{
+  border-color: #7a3a34;
+  color: #d8756a;
+}
+
+/* 図 */
+
+/* 相互作用図（LPCD 図1） */
+
+/* 要請と回答の対照（安全性照会 図1） */
+
+/* 単系列棒グラフ（NA-0411 図2） */
+
+/* 付図欄（利用状況分析報告） */
+
+/* 倫理照会のフロー図（presentation attribute を上書き） */
+
+/* 継人計画のフェーズ図 */
+
+/* 折れ線・帯グラフ（利用状況） */
+.restricted-view .usage-bars i{
+  background: linear-gradient(90deg, #2f83b4, #7fd0f0);
+}
+.restricted-view .usage-bars b,
+.restricted-view .usage-bars em{
+  color: var(--rv-text);
+}
+.restricted-view .usage-axis{
+  border-top-color: var(--rv-line);
+  color: var(--rv-dim-2);
+}
+
+/* ボタン・脚注 */
+
+.restricted-view .document-footer,
+.restricted-view .site-footer{
+  background: var(--fiction-footer-bg);
+  color: var(--fiction-footer-fg);
+  min-height: var(--fiction-footer-index-height);
+}
+.restricted-view .site-footer .fiction-note{
+  background: transparent;
+  min-height: var(--footer-notice-height);
+  padding-block: var(--fiction-footer-pad);
+  color: inherit;
+  font-size: var(--fiction-footer-size);
+  line-height: var(--fiction-footer-line-height);
+}
+@media (max-width: 640px) {
+  body.restricted-view{
+    --fiction-footer-index-height: 98px;
+  }
+}
+.restricted-view .reference{
+  color: var(--rv-head-2);
+  font-family: var(--rv-mono);
+}
+.restricted-view img{
+  filter: brightness(0.86) contrast(1.05);
+}

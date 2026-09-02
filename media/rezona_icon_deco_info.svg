@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="情報">
+  <circle cx="20" cy="20" r="18" fill="#0b9690"/>
+  <path fill="#fff" d="M18.4 16.4h3.2V29h-3.2zM20 9.4a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z"/>
+</svg>

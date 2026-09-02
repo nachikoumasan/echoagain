@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /
+Allow: /$
+Allow: /index.html
+Allow: /hint.html
+Allow: /media/index_ogp.jpg
+Allow: /media/hint_ogp.jpg
+Allow: /echoagain_image.png

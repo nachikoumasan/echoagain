@@ -1,0 +1,211 @@
+/**
+ * fvs00_not_found.css — 未来音声科学研究所の404ページ。
+ * 読み込み元: contents/fvs00_not_found.html。
+ * 依存: fvs_tokens.css（--fvs-* 変数）、common.css（フッター、ページカウンター）、
+ *       fvs_typography.css（書体）。
+ * 役割: 暗色の404画面と、左上に固定するブランド表示。
+ *
+ * fvs_design_system.css は読み込まない。561セレクタ中このページに効くのは7つだけで、
+ * 実質の寄与は下の border-radius とフッターの余白だけだったため、ここへ移して外した。
+ * 404は本体が壊れているときにも出る画面なので、依存は少ないほうがよい。
+ */
+
+:root {
+  --fvs-notfound-bg: #080c10;
+  --fvs-notfound-muted: #9ba6b2;
+
+  /* common.css のフッターへ渡す値 */
+  --fiction-footer-bg: rgba(8, 11, 14, 0.92);
+  --fiction-footer-fg: var(--fvs-inverse-text);
+}
+
+/* ---------------------------------------------------------------- 土台 */
+
+html {
+  background: var(--fvs-notfound-bg);
+  color: var(--fvs-inverse-text);
+  font-family: var(--fvs-font-sans);
+  font-size: 14px;
+  line-height: 1.85;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 42%, #111820 0, #090e13 45%, #06090c 100%);
+  color: #e8edf2;
+}
+
+/* -------------------------------------------------------------- 404本体 */
+
+.not-found-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 72px 24px;
+}
+.not-found-panel {
+  width: min(100%, 820px);
+  padding: 64px 48px;
+  border: 1px solid var(--fvs-inverse-line);
+  border-radius: 4px;
+  background: rgba(7, 11, 15, 0.52);
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.28);
+}
+.status-code {
+  margin: 0 0 24px;
+  color: var(--fvs-inverse-accent);
+  font:
+    700 11px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.2em;
+}
+.not-found-panel h1 {
+  margin: 0;
+  font-family: var(--fvs-font-serif);
+  font-size: var(--fvs-size-page-title, 31px);
+  font-weight: 600;
+  font-feature-settings: "palt" 1;
+  font-kerning: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.55;
+}
+.divider {
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 26px auto;
+  background: var(--fvs-inverse-accent);
+}
+.not-found-lead {
+  margin: 0;
+  color: var(--fvs-notfound-muted);
+  font-size: var(--fvs-size-body, 14px);
+  letter-spacing: 0.015em;
+  line-height: 1.95;
+}
+
+/* -------------------------------------------------------------- フッター */
+
+.not-found-footer {
+  position: relative;
+  margin-top: 0;
+  padding-block: 22px 18px;
+  border-top: 1px solid var(--fvs-inverse-line);
+  color: #c7cfd7;
+}
+.not-found-footer .fiction-note {
+  color: #aeb8c2;
+}
+
+/* ------------------------------------------------------- 左上のブランド */
+
+.persistent-brand {
+  position: fixed;
+  z-index: 100100;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px;
+  color: #c7cbcf;
+  background: rgba(8, 12, 16, 0.72);
+  border-radius: 4px;
+  isolation: isolate;
+  pointer-events: none;
+}
+.persistent-brand img {
+  display: block;
+  flex: 0 0 auto;
+  width: 39px;
+  height: 39px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.9;
+}
+.persistent-brand > div {
+  min-width: 0;
+}
+.persistent-brand strong,
+.persistent-brand span {
+  display: block;
+}
+.persistent-brand strong {
+  font-family: var(--fvs-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.persistent-brand span {
+  margin-top: 2px;
+  color: #777e84;
+  font:
+    600 8px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+
+/* -------------------------------------------------------------- 横幅対応 */
+
+@media (max-width: 1000px) {
+  .persistent-brand span {
+    display: none;
+  }
+  .persistent-brand strong {
+    font-size: clamp(13px, 3.8vw, 16px);
+    letter-spacing: 0.035em;
+  }
+}
+
+@media (max-width: 720px) {
+  .not-found-main {
+    padding: 40px 15px;
+  }
+  .not-found-panel {
+    padding: 48px 22px;
+  }
+  .status-code {
+    margin-bottom: 20px;
+  }
+  .not-found-panel h1 {
+    font-size: var(--fvs-size-page-title, 27px);
+  }
+  .divider {
+    margin: 24px auto;
+  }
+  .persistent-brand {
+    top: max(10px, env(safe-area-inset-top, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
+    gap: 8px;
+  }
+  .persistent-brand img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* 横向きの低い画面ではブランドを画面端へ寄せる。 */
+@media (max-height: 420px) {
+  .persistent-brand {
+    top: max(6px, env(safe-area-inset-top, 0px));
+    left: max(6px, env(safe-area-inset-left, 0px));
+  }
+}
+
+/* このページで動くのは common.css のページカウンターのホバーだけ。
+ * 以前は「* に transition: none !important」で全体を止めていたが、
+ * 対象を名指しすれば !important も全称セレクタも要らない。 */
+@media (prefers-reduced-motion: reduce) {
+  #page-counter {
+    transition: none;
+  }
+}

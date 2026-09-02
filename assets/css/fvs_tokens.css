@@ -1,0 +1,80 @@
+@charset "utf-8";
+/* FVS系ページ共通のブランド基礎値。
+   ここが値の正本。各画面のCSSは値を直書きせず、必ずこの層を参照する。
+   旧変数名は後方互換のため残しているが、新規実装では semantic トークンを使う。 */
+:root {
+  /* ---------------- フォント ---------------- */
+  --fvs-font-sans:
+    "BIZ UDPGothic", "Yu Gothic Medium", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo,
+    sans-serif;
+  --fvs-font-sans-ui: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic Medium", Meiryo, sans-serif;
+  --fvs-font-serif: YuMincho, "Yu Mincho", "Hiragino Mincho ProN", "BIZ UDPMincho", serif;
+  --fvs-font-mono: "Cascadia Mono", Consolas, "BIZ UDGothic", monospace;
+
+  /* ---------------- 文字階層 ---------------- */
+  --fvs-type-body: 15px;
+  --fvs-type-small: 12px;
+  --fvs-type-page-title: 30px;
+
+  /* ---------------- 色（正本） ----------------
+     従来は同系の色が公開サイト／Research Archive／404で個別に定義され、
+     ネイビー5種・青3種・淡色4種・罫線4種に分裂していた。以下に集約する。 */
+
+  /* 濃紺：ヘッダー地、フッター地、大見出し */
+  --fvs-color-navy: #0d315c;
+  --fvs-color-navy-mid: #123f6e;
+
+  /* 共通フィクションフッター */
+  --fiction-footer-bg: var(--fvs-color-navy);
+  --fiction-footer-fg: var(--fvs-color-surface-strong);
+
+  /* 青：リンク、アクセント、押下可能な要素 */
+  --fvs-color-accent: #1760b4;
+  --fvs-color-accent-strong: #14508a;
+
+  /* 文字 */
+  --fvs-color-heading: #16283d;
+  --fvs-color-text: #344b62;
+  --fvs-color-muted: #687b8f;
+
+  /* 面 */
+  --fvs-color-bg: #fff;
+  --fvs-color-surface: #f3f7fb;
+  --fvs-color-surface-accent: #edf5fc;
+  --fvs-color-surface-strong: #e9f1f8;
+
+  /* 罫線 */
+  --fvs-color-line: #cfdeec;
+  --fvs-color-line-strong: #cbd7e2;
+  --fvs-color-line-soft: #eaeff5;
+
+  /* 状態色 */
+
+  /* ---------------- 角丸 ---------------- */
+  --fvs-radius: 4px;
+
+  /* ---------------- 余白（4pxグリッド） ---------------- */
+  --fvs-space-4: 16px;
+  --fvs-space-5: 20px;
+  --fvs-space-11: 44px;
+
+  /* ---------------- 影 ---------------- */
+  --fvs-shadow-soft: 0 8px 24px rgba(18, 58, 102, 0.055);
+
+  /* ---------------- レイアウト ---------------- */
+  --fvs-layout-main: 1080px;
+  --fvs-layout-wide: 1180px;
+
+  /* ================================================================
+     以下は後方互換エイリアス。個別CSSの旧変数名を上のトークンへ束ねる。
+     新規実装では使わない。 */
+
+  /* 公開サイト */
+
+  /* Research Archive / Safety Control */
+
+  /* 404など暗色画面（意図的に別系統。統合対象外） */
+  --fvs-inverse-accent: #6c9dc7;
+  --fvs-inverse-text: #eef1f4;
+  --fvs-inverse-line: #2b3137;
+}

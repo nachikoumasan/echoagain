@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+/* fvs_system_manual.css — fvs09 運用手順書のページ固有指定。
+   2026-08-27: 他の所内文書（fvs01〜fvs08）と体裁を統一するため、
+   等幅フォント・独自パレット・枠なしの節・dtへのラベル付加・
+   独自の見出し色を廃止し、fvs_internal_document.css の共通表示に揃えた。
+   このファイルに残すのは、このページだけが持つ外枠（.fvs-manual-shell）の
+   余白調整のみとする。 */
+
+body.fvs-system-manual .fvs-manual-shell{
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--fvs-doc-max-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+body.fvs-system-manual .document-main{ max-width: none; }
