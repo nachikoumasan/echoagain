@@ -1,0 +1,9 @@
+.git/
+.github/
+.wrangler/
+docs/
+README.md
+.editorconfig
+.prettierrc
+wrangler.jsonc
+.assetsignore
