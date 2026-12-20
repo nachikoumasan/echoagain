@@ -1,0 +1,70 @@
+#ad-modal {
+  width: min(94vw, 640px);
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.ad-release.after-music {
+  padding: 40px 26px 24px;
+  background: linear-gradient(145deg, #06172f, #163754);
+}
+
+.after-music-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.after-music-tracks {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.after-music-track {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.after-music-new {
+  border-color: rgba(164, 206, 242, 0.6);
+}
+
+.after-music-track h3,
+.after-music-track h4 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.after-music-track audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+}
+
+.after-music-previous {
+  margin: 5px 0 0;
+  color: #c3d8e9;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .ad-release.after-music {
+    padding: 38px 14px 18px;
+  }
+
+  .after-music-track {
+    padding: 10px;
+  }
+}

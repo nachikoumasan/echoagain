@@ -120,13 +120,25 @@
     `<dialog id="photo-modal" aria-labelledby="modal-title"><div class="modal-box"><button class="close" type="button" aria-label="画像を閉じる"><span aria-hidden="true">×</span></button><h2 id="modal-title">写真を拡大</h2><div class="modal-content"></div></div></dialog>`;
   const adModal = () => `
     <dialog id="ad-modal" class="ad-modal" aria-labelledby="ad-title">
-      <div class="ad-release ad-splash">
+      <div class="ad-release ad-splash after-music">
         <button class="ad-close" type="button" data-ad-close aria-label="広告を閉じる">×</button>
-        <div class="ad-splash-hero"><section class="ad-release-info">
-          <p class="ad-release-label">NEW DIGITAL SINGLE</p>
-          <h2 id="ad-title">Tommorow Again</h2>
-          <p class="ad-release-copy">ニューシングル リリース</p>
-        </section></div>
+        <h2 id="ad-title" class="sr-only">Nachiko 楽曲リリース</h2>
+        <img class="after-music-banner" src="media/blog_ad_tommorow_again_dawn.png" width="1672" height="941" alt="Tommorow Again — NEW DIGITAL SINGLE, OUT NOW">
+        <section class="after-music-tracks" aria-label="楽曲を聴く">
+          <div class="after-music-track after-music-new">
+            <h3>Tommorow Again</h3>
+            <audio controls controlslist="nodownload" preload="none" src="media/after_tommorow_again_full.mp3" aria-label="Tommorow Againを再生">お使いのブラウザは音声再生に対応していません。</audio>
+          </div>
+          <h3 class="after-music-previous">過去の楽曲</h3>
+          <div class="after-music-track">
+            <h4>One More Song</h4>
+            <audio controls controlslist="nodownload" preload="none" src="media/after_one_more_song_full.mp3" aria-label="One More Songを再生">お使いのブラウザは音声再生に対応していません。</audio>
+          </div>
+          <div class="after-music-track">
+            <h4>Sing With Me</h4>
+            <audio controls controlslist="nodownload" preload="none" src="media/after_sing_with_me_full.mp3" aria-label="Sing With Meを再生">お使いのブラウザは音声再生に対応していません。</audio>
+          </div>
+        </section>
       </div>
     </dialog>`;
   const shell = (content) =>
@@ -336,6 +348,12 @@
     bind();
   };
   const route = () => {
+    const openAd = document.querySelector("#ad-modal[open]");
+    if (openAd) {
+      openAd.querySelectorAll("audio").forEach((audio) => audio.pause());
+      openAd.close();
+      document.body.classList.remove("locked");
+    }
     const match = location.hash.match(/^#\/entry\/(\d{2})$/);
     if (match) {
       renderArticle(match[1]);
@@ -372,6 +390,10 @@
       adOpener = open;
       document.body.classList.add("locked");
       dialog.showModal();
+      dialog.querySelectorAll('audio[preload="none"]').forEach((audio) => {
+        audio.preload = "metadata";
+        audio.load();
+      });
       dialog.querySelector(".ad-close")?.focus();
       updateAdScrollHint(dialog);
       dialog.onscroll = () => updateAdScrollHint(dialog);
@@ -384,9 +406,20 @@
     if (ev.target === dialog) dialog.close();
   });
   document.addEventListener(
+    "play",
+    (ev) => {
+      if (!ev.target.matches?.("#ad-modal audio")) return;
+      document.querySelectorAll("#ad-modal audio").forEach((audio) => {
+        if (audio !== ev.target) audio.pause();
+      });
+    },
+    true,
+  );
+  document.addEventListener(
     "close",
     (ev) => {
       if (ev.target.id !== "ad-modal") return;
+      ev.target.querySelectorAll("audio").forEach((audio) => audio.pause());
       document.body.classList.remove("locked");
       adOpener?.focus();
     },
